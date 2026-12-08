@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-07T13:00:05.023Z",
+  "asOf": "2026-12-08T02:30:33.518Z",
   "stale": false,
   "source": "upstox",
   "index": "BANKNIFTY",
@@ -8,13 +8,9 @@
   "lotSize": 30,
   "spot": {
     "price": 64265.6,
-    "prevClose": 64118.75,
-    "changePct": 0.23,
+    "prevClose": 64265.6,
+    "changePct": 0,
     "history": [
-      {
-        "t": "2025-10-10",
-        "v": 56609.75
-      },
       {
         "t": "2025-10-13",
         "v": 56625
@@ -1210,16 +1206,16 @@
       {
         "t": "2026-12-07",
         "v": 64265.6
+      },
+      {
+        "t": "2026-12-08",
+        "v": 64265.6
       }
     ]
   },
   "vix": {
     "value": 14.96,
     "history": [
-      {
-        "t": "2025-10-10",
-        "v": 10.1
-      },
       {
         "t": "2025-10-13",
         "v": 11.01
@@ -2415,6 +2411,10 @@
       {
         "t": "2026-12-07",
         "v": 14.96
+      },
+      {
+        "t": "2026-12-08",
+        "v": 14.96
       }
     ]
   },
@@ -2428,17 +2428,17 @@
   "horizons": {
     "1W": {
       "date": "2026-12-29",
-      "dte": 22,
+      "dte": 21,
       "fallback": true
     },
     "1M": {
       "date": "2026-12-29",
-      "dte": 22,
+      "dte": 21,
       "fallback": false
     },
     "2M": {
       "date": "2027-01-25",
-      "dte": 49,
+      "dte": 48,
       "fallback": false
     }
   },
@@ -2446,8 +2446,8 @@
     "2026-12-29": {
       "label": "monthly",
       "date": "2026-12-29",
-      "dte": 22,
-      "tYears": 0.05993,
+      "dte": 21,
+      "tYears": 0.05839,
       "metrics": {
         "pcrOi": 0.92,
         "pcrVolume": 0.96,
@@ -2491,12 +2491,12 @@
         "atmStrike": 64300,
         "atmIv": 0.1669,
         "ivRank": 2.5,
-        "ivPercentile": 84.4,
+        "ivPercentile": 84.5,
         "rv20": 0.2267,
-        "rv60": 0.1631,
-        "rv120": 0.1425,
-        "sigmaForecast": 0.1681,
-        "vrp": 0.99,
+        "rv60": 0.1637,
+        "rv120": 0.141,
+        "sigmaForecast": 0.1648,
+        "vrp": 1.01,
         "gapShare": 0.205,
         "cpIvSpread": 0.05,
         "smirk": 6.08,
@@ -2530,59 +2530,59 @@
           "delta": -0.092,
           "distancePct": 5.86,
           "cushionSigma": 1.79,
-          "probTouch": 0.212,
+          "probTouch": 0.206,
           "probProfit": 0.908,
-          "conviction": 51,
+          "conviction": 55,
           "band": "MEDIUM",
-          "edge": 64.9,
-          "edgePct": 0.0126,
-          "fair": 71.6,
-          "pProfit": 0.934,
-          "cushionSigmaF": 1.42,
-          "probTouchF": 0.142,
-          "tailReliance": 0.48,
+          "edge": 82.58,
+          "edgePct": 0.0161,
+          "fair": 53.92,
+          "pProfit": 0.949,
+          "cushionSigmaF": 1.47,
+          "probTouchF": 0.129,
+          "tailReliance": 0.6,
           "empirical": true,
-          "cvar": -1246.16,
-          "worst": -5534.35,
+          "cvar": -941.65,
+          "worst": -4775.21,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.32,
+              "s": 0.4,
               "weight": 0.267,
-              "reading": "1.26% of margin (fair ₹71.6)",
+              "reading": "1.61% of margin (fair ₹53.92)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.35,
+              "s": 0.4,
               "weight": 0.2,
-              "reading": "IV 19.8% vs forecast RV 16.8% (1.18×)",
+              "reading": "IV 19.8% vs forecast RV 16.5% (1.2×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.71,
+              "s": 0.74,
               "weight": 0.144,
-              "reading": "1.42σ away on forecast vol",
+              "reading": "1.47σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.81,
+              "s": 0.82,
               "weight": 0.111,
-              "reading": "P(touch) 14% · 26% stressed",
+              "reading": "P(touch) 13% · 24% stressed",
               "present": true
             },
             {
@@ -2603,289 +2603,8 @@
             }
           ],
           "notes": [
-            "put smirk 6.08 vol pts (−3)"
-          ]
-        },
-        {
-          "strike": 60300,
-          "type": "PE",
-          "ltp": 122.35,
-          "mark": 122.35,
-          "markSource": "ltp",
-          "iv": 0.1998,
-          "oi": 14790,
-          "volume": 24900,
-          "oiLots": 14790,
-          "spreadPct": 0.021,
-          "ivZ": 1,
-          "quoteQuality": 0.82,
-          "bid": 122.4,
-          "ask": 125,
-          "delta": -0.083,
-          "distancePct": 6.17,
-          "cushionSigma": 1.88,
-          "probTouch": 0.193,
-          "probProfit": 0.917,
-          "conviction": 50,
-          "band": "MEDIUM",
-          "edge": 62.88,
-          "edgePct": 0.0122,
-          "fair": 59.47,
-          "pProfit": 0.945,
-          "cushionSigmaF": 1.5,
-          "probTouchF": 0.122,
-          "tailReliance": 0.51,
-          "empirical": true,
-          "cvar": -1060.31,
-          "worst": -5348.5,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.31,
-              "weight": 0.267,
-              "reading": "1.22% of margin (fair ₹59.47)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.38,
-              "weight": 0.2,
-              "reading": "IV 20% vs forecast RV 16.8% (1.19×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.54,
-              "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.75,
-              "weight": 0.144,
-              "reading": "1.5σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.83,
-              "weight": 0.111,
-              "reading": "P(touch) 12% · 23% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 0.76,
-              "weight": 0.111,
-              "reading": "OI +15k (14790 lots) · vol +25k · 2% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 6.08 vol pts (−3)"
-          ]
-        },
-        {
-          "strike": 60600,
-          "type": "PE",
-          "ltp": 145.8,
-          "mark": 145.8,
-          "markSource": "ltp",
-          "iv": 0.1975,
-          "oi": 21000,
-          "volume": 29130,
-          "oiLots": 21000,
-          "spreadPct": 0.059,
-          "ivZ": 1,
-          "quoteQuality": 0.79,
-          "bid": 138.15,
-          "ask": 146.55,
-          "delta": -0.097,
-          "distancePct": 5.7,
-          "cushionSigma": 1.74,
-          "probTouch": 0.224,
-          "probProfit": 0.903,
-          "conviction": 49,
-          "band": "LOW",
-          "edge": 67.26,
-          "edgePct": 0.0131,
-          "fair": 78.54,
-          "pProfit": 0.928,
-          "cushionSigmaF": 1.39,
-          "probTouchF": 0.154,
-          "tailReliance": 0.46,
-          "empirical": true,
-          "cvar": -1336.86,
-          "worst": -5625.05,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.33,
-              "weight": 0.267,
-              "reading": "1.31% of margin (fair ₹78.54)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.35,
-              "weight": 0.2,
-              "reading": "IV 19.8% vs forecast RV 16.8% (1.17×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.54,
-              "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.69,
-              "weight": 0.144,
-              "reading": "1.39σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.8,
-              "weight": 0.111,
-              "reading": "P(touch) 15% · 27% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 0.79,
-              "weight": 0.111,
-              "reading": "OI +21k (21000 lots) · vol +29k · 6% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 6.08 vol pts (−3)"
-          ]
-        },
-        {
-          "strike": 60400,
-          "type": "PE",
-          "ltp": 130.05,
-          "mark": 130.05,
-          "markSource": "ltp",
-          "iv": 0.1991,
-          "oi": 10380,
-          "volume": 33990,
-          "oiLots": 10380,
-          "spreadPct": 0.069,
-          "ivZ": 1,
-          "quoteQuality": 0.78,
-          "bid": 123.7,
-          "ask": 132.6,
-          "delta": -0.088,
-          "distancePct": 6.02,
-          "cushionSigma": 1.83,
-          "probTouch": 0.203,
-          "probProfit": 0.912,
-          "conviction": 49,
-          "band": "LOW",
-          "edge": 64.79,
-          "edgePct": 0.0126,
-          "fair": 65.26,
-          "pProfit": 0.939,
-          "cushionSigmaF": 1.46,
-          "probTouchF": 0.132,
-          "tailReliance": 0.5,
-          "empirical": true,
-          "cvar": -1152.61,
-          "worst": -5440.8,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.32,
-              "weight": 0.267,
-              "reading": "1.26% of margin (fair ₹65.26)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.37,
-              "weight": 0.2,
-              "reading": "IV 19.9% vs forecast RV 16.8% (1.18×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.54,
-              "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.73,
-              "weight": 0.144,
-              "reading": "1.46σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.82,
-              "weight": 0.111,
-              "reading": "P(touch) 13% · 25% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 0.74,
-              "weight": 0.111,
-              "reading": "OI +10k (10380 lots) · vol +34k · 7% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 6.08 vol pts (−3)"
+            "backwardation 0.68 vol pts (−1)",
+            "put smirk 6.08 vol pts (−4)"
           ]
         },
         {
@@ -2906,59 +2625,59 @@
           "delta": -0.117,
           "distancePct": 5.08,
           "cushionSigma": 1.55,
-          "probTouch": 0.269,
+          "probTouch": 0.263,
           "probProfit": 0.883,
-          "conviction": 48,
-          "band": "LOW",
-          "edge": 68.12,
-          "edgePct": 0.0132,
-          "fair": 110.88,
-          "pProfit": 0.906,
-          "cushionSigmaF": 1.23,
-          "probTouchF": 0.205,
-          "tailReliance": 0.38,
+          "conviction": 53,
+          "band": "MEDIUM",
+          "edge": 93.44,
+          "edgePct": 0.0182,
+          "fair": 85.56,
+          "pProfit": 0.923,
+          "cushionSigmaF": 1.28,
+          "probTouchF": 0.19,
+          "tailReliance": 0.52,
           "empirical": true,
-          "cvar": -1703.66,
-          "worst": -5991.85,
+          "cvar": -1399.15,
+          "worst": -5232.71,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.33,
+              "s": 0.46,
               "weight": 0.267,
-              "reading": "1.32% of margin (fair ₹110.88)",
+              "reading": "1.82% of margin (fair ₹85.56)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.3,
+              "s": 0.34,
               "weight": 0.2,
-              "reading": "IV 19.3% vs forecast RV 16.8% (1.15×)",
+              "reading": "IV 19.3% vs forecast RV 16.5% (1.17×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.62,
+              "s": 0.64,
               "weight": 0.144,
-              "reading": "1.23σ away on forecast vol",
+              "reading": "1.28σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.75,
+              "s": 0.76,
               "weight": 0.111,
-              "reading": "P(touch) 21% · 33% stressed",
+              "reading": "P(touch) 19% · 31% stressed",
               "present": true
             },
             {
@@ -3000,59 +2719,59 @@
           "delta": -0.107,
           "distancePct": 5.39,
           "cushionSigma": 1.64,
-          "probTouch": 0.247,
+          "probTouch": 0.241,
           "probProfit": 0.893,
-          "conviction": 48,
-          "band": "LOW",
-          "edge": 69.86,
-          "edgePct": 0.0136,
-          "fair": 93.64,
-          "pProfit": 0.921,
-          "cushionSigmaF": 1.31,
-          "probTouchF": 0.178,
-          "tailReliance": 0.43,
+          "conviction": 53,
+          "band": "MEDIUM",
+          "edge": 92.25,
+          "edgePct": 0.0179,
+          "fair": 71.25,
+          "pProfit": 0.934,
+          "cushionSigmaF": 1.35,
+          "probTouchF": 0.164,
+          "tailReliance": 0.56,
           "empirical": true,
-          "cvar": -1519.16,
-          "worst": -5807.35,
+          "cvar": -1214.65,
+          "worst": -5048.21,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.34,
+              "s": 0.45,
               "weight": 0.267,
-              "reading": "1.36% of margin (fair ₹93.64)",
+              "reading": "1.79% of margin (fair ₹71.25)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.33,
+              "s": 0.38,
               "weight": 0.2,
-              "reading": "IV 19.6% vs forecast RV 16.8% (1.16×)",
+              "reading": "IV 19.6% vs forecast RV 16.5% (1.19×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.66,
+              "s": 0.68,
               "weight": 0.144,
-              "reading": "1.31σ away on forecast vol",
+              "reading": "1.35σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.77,
+              "s": 0.79,
               "weight": 0.111,
-              "reading": "P(touch) 18% · 30% stressed",
+              "reading": "P(touch) 16% · 28% stressed",
               "present": true
             },
             {
@@ -3077,76 +2796,76 @@
           ]
         },
         {
-          "strike": 60700,
+          "strike": 60600,
           "type": "PE",
-          "ltp": 151.95,
-          "mark": 151.95,
+          "ltp": 145.8,
+          "mark": 145.8,
           "markSource": "ltp",
-          "iv": 0.1958,
-          "oi": 23370,
-          "volume": 52320,
-          "oiLots": 23370,
-          "spreadPct": 0.069,
-          "ivZ": 0.99,
-          "quoteQuality": 0.8,
-          "bid": 144.75,
-          "ask": 155.05,
-          "delta": -0.101,
-          "distancePct": 5.55,
-          "cushionSigma": 1.69,
-          "probTouch": 0.234,
-          "probProfit": 0.899,
-          "conviction": 48,
-          "band": "LOW",
-          "edge": 66.05,
-          "edgePct": 0.0128,
-          "fair": 85.9,
-          "pProfit": 0.925,
-          "cushionSigmaF": 1.35,
-          "probTouchF": 0.165,
-          "tailReliance": 0.43,
+          "iv": 0.1975,
+          "oi": 21000,
+          "volume": 29130,
+          "oiLots": 21000,
+          "spreadPct": 0.059,
+          "ivZ": 1,
+          "quoteQuality": 0.79,
+          "bid": 138.15,
+          "ask": 146.55,
+          "delta": -0.097,
+          "distancePct": 5.7,
+          "cushionSigma": 1.74,
+          "probTouch": 0.218,
+          "probProfit": 0.903,
+          "conviction": 53,
+          "band": "MEDIUM",
+          "edge": 86.6,
+          "edgePct": 0.0168,
+          "fair": 59.2,
+          "pProfit": 0.946,
+          "cushionSigmaF": 1.43,
+          "probTouchF": 0.14,
+          "tailReliance": 0.59,
           "empirical": true,
-          "cvar": -1430.71,
-          "worst": -5718.9,
+          "cvar": -1032.35,
+          "worst": -4865.91,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.32,
+              "s": 0.42,
               "weight": 0.267,
-              "reading": "1.28% of margin (fair ₹85.9)",
+              "reading": "1.68% of margin (fair ₹59.2)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.33,
+              "s": 0.4,
               "weight": 0.2,
-              "reading": "IV 19.6% vs forecast RV 16.8% (1.16×)",
+              "reading": "IV 19.8% vs forecast RV 16.5% (1.2×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.67,
+              "s": 0.72,
               "weight": 0.144,
-              "reading": "1.35σ away on forecast vol",
+              "reading": "1.43σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.79,
+              "s": 0.81,
               "weight": 0.111,
-              "reading": "P(touch) 17% · 29% stressed",
+              "reading": "P(touch) 14% · 26% stressed",
               "present": true
             },
             {
@@ -3160,9 +2879,9 @@
             {
               "key": "liquidity",
               "label": "Strike liquidity",
-              "s": 0.8,
+              "s": 0.79,
               "weight": 0.111,
-              "reading": "OI +23k (23370 lots) · vol +52k · 7% wide",
+              "reading": "OI +21k (21000 lots) · vol +29k · 6% wide",
               "present": true
             }
           ],
@@ -3171,76 +2890,76 @@
           ]
         },
         {
-          "strike": 61100,
+          "strike": 60400,
           "type": "PE",
-          "ltp": 191.25,
-          "mark": 191.25,
+          "ltp": 130.05,
+          "mark": 130.05,
           "markSource": "ltp",
-          "iv": 0.1927,
-          "oi": 23550,
-          "volume": 39420,
-          "oiLots": 23550,
-          "spreadPct": 0.05,
+          "iv": 0.1991,
+          "oi": 10380,
+          "volume": 33990,
+          "oiLots": 10380,
+          "spreadPct": 0.069,
           "ivZ": 1,
-          "quoteQuality": 0.83,
-          "bid": 182.9,
-          "ask": 192.3,
-          "delta": -0.124,
-          "distancePct": 4.93,
-          "cushionSigma": 1.5,
-          "probTouch": 0.284,
-          "probProfit": 0.876,
-          "conviction": 47,
-          "band": "LOW",
-          "edge": 70.63,
-          "edgePct": 0.0137,
-          "fair": 120.62,
-          "pProfit": 0.898,
-          "cushionSigmaF": 1.2,
-          "probTouchF": 0.22,
-          "tailReliance": 0.37,
+          "quoteQuality": 0.78,
+          "bid": 123.7,
+          "ask": 132.6,
+          "delta": -0.088,
+          "distancePct": 6.02,
+          "cushionSigma": 1.83,
+          "probTouch": 0.197,
+          "probProfit": 0.912,
+          "conviction": 53,
+          "band": "MEDIUM",
+          "edge": 81.03,
+          "edgePct": 0.0158,
+          "fair": 49.02,
+          "pProfit": 0.953,
+          "cushionSigmaF": 1.51,
+          "probTouchF": 0.119,
+          "tailReliance": 0.62,
           "empirical": true,
-          "cvar": -1791.41,
-          "worst": -6079.6,
+          "cvar": -850.25,
+          "worst": -4681.66,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.34,
+              "s": 0.4,
               "weight": 0.267,
-              "reading": "1.37% of margin (fair ₹120.62)",
+              "reading": "1.58% of margin (fair ₹49.02)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.29,
+              "s": 0.42,
               "weight": 0.2,
-              "reading": "IV 19.3% vs forecast RV 16.8% (1.15×)",
+              "reading": "IV 19.9% vs forecast RV 16.5% (1.21×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.6,
+              "s": 0.76,
               "weight": 0.144,
-              "reading": "1.2σ away on forecast vol",
+              "reading": "1.51σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.73,
+              "s": 0.84,
               "weight": 0.111,
-              "reading": "P(touch) 22% · 35% stressed",
+              "reading": "P(touch) 12% · 23% stressed",
               "present": true
             },
             {
@@ -3254,9 +2973,103 @@
             {
               "key": "liquidity",
               "label": "Strike liquidity",
-              "s": 0.83,
+              "s": 0.74,
               "weight": 0.111,
-              "reading": "OI +24k (23550 lots) · vol +39k · 5% wide",
+              "reading": "OI +10k (10380 lots) · vol +34k · 7% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 6.08 vol pts (−3)"
+          ]
+        },
+        {
+          "strike": 60300,
+          "type": "PE",
+          "ltp": 122.35,
+          "mark": 122.35,
+          "markSource": "ltp",
+          "iv": 0.1998,
+          "oi": 14790,
+          "volume": 24900,
+          "oiLots": 14790,
+          "spreadPct": 0.021,
+          "ivZ": 1,
+          "quoteQuality": 0.82,
+          "bid": 122.4,
+          "ask": 125,
+          "delta": -0.083,
+          "distancePct": 6.17,
+          "cushionSigma": 1.88,
+          "probTouch": 0.187,
+          "probProfit": 0.917,
+          "conviction": 53,
+          "band": "MEDIUM",
+          "edge": 77.93,
+          "edgePct": 0.0152,
+          "fair": 44.42,
+          "pProfit": 0.956,
+          "cushionSigmaF": 1.55,
+          "probTouchF": 0.11,
+          "tailReliance": 0.64,
+          "empirical": true,
+          "cvar": -766.05,
+          "worst": -4589.36,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.38,
+              "weight": 0.267,
+              "reading": "1.52% of margin (fair ₹44.42)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.42,
+              "weight": 0.2,
+              "reading": "IV 20% vs forecast RV 16.5% (1.21×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.56,
+              "weight": 0.167,
+              "reading": "NEUTRAL +1.5 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.77,
+              "weight": 0.144,
+              "reading": "1.55σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.85,
+              "weight": 0.111,
+              "reading": "P(touch) 11% · 22% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.76,
+              "weight": 0.111,
+              "reading": "OI +15k (14790 lots) · vol +25k · 2% wide",
               "present": true
             }
           ],
@@ -3282,59 +3095,59 @@
           "delta": -0.112,
           "distancePct": 5.24,
           "cushionSigma": 1.6,
-          "probTouch": 0.258,
+          "probTouch": 0.252,
           "probProfit": 0.888,
-          "conviction": 47,
-          "band": "LOW",
-          "edge": 69.1,
-          "edgePct": 0.0134,
-          "fair": 101.9,
-          "pProfit": 0.914,
-          "cushionSigmaF": 1.27,
-          "probTouchF": 0.191,
-          "tailReliance": 0.4,
+          "conviction": 52,
+          "band": "MEDIUM",
+          "edge": 92.86,
+          "edgePct": 0.0181,
+          "fair": 78.14,
+          "pProfit": 0.929,
+          "cushionSigmaF": 1.32,
+          "probTouchF": 0.177,
+          "tailReliance": 0.54,
           "empirical": true,
-          "cvar": -1611.66,
-          "worst": -5899.85,
+          "cvar": -1307.15,
+          "worst": -5140.71,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.34,
+              "s": 0.45,
               "weight": 0.267,
-              "reading": "1.34% of margin (fair ₹101.9)",
+              "reading": "1.81% of margin (fair ₹78.14)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.31,
+              "s": 0.36,
               "weight": 0.2,
-              "reading": "IV 19.4% vs forecast RV 16.8% (1.16×)",
+              "reading": "IV 19.4% vs forecast RV 16.5% (1.18×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.64,
+              "s": 0.66,
               "weight": 0.144,
-              "reading": "1.27σ away on forecast vol",
+              "reading": "1.32σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.76,
+              "s": 0.77,
               "weight": 0.111,
-              "reading": "P(touch) 19% · 31% stressed",
+              "reading": "P(touch) 18% · 30% stressed",
               "present": true
             },
             {
@@ -3351,6 +3164,100 @@
               "s": 0.83,
               "weight": 0.111,
               "reading": "OI +21k (21450 lots) · vol +64k · 2% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 6.08 vol pts (−3)"
+          ]
+        },
+        {
+          "strike": 60700,
+          "type": "PE",
+          "ltp": 151.95,
+          "mark": 151.95,
+          "markSource": "ltp",
+          "iv": 0.1958,
+          "oi": 23370,
+          "volume": 52320,
+          "oiLots": 23370,
+          "spreadPct": 0.069,
+          "ivZ": 0.99,
+          "quoteQuality": 0.8,
+          "bid": 144.75,
+          "ask": 155.05,
+          "delta": -0.101,
+          "distancePct": 5.55,
+          "cushionSigma": 1.69,
+          "probTouch": 0.228,
+          "probProfit": 0.899,
+          "conviction": 52,
+          "band": "MEDIUM",
+          "edge": 87.02,
+          "edgePct": 0.0169,
+          "fair": 64.93,
+          "pProfit": 0.94,
+          "cushionSigmaF": 1.39,
+          "probTouchF": 0.152,
+          "tailReliance": 0.57,
+          "empirical": true,
+          "cvar": -1126.2,
+          "worst": -4959.76,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.42,
+              "weight": 0.267,
+              "reading": "1.69% of margin (fair ₹64.93)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.38,
+              "weight": 0.2,
+              "reading": "IV 19.6% vs forecast RV 16.5% (1.19×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.56,
+              "weight": 0.167,
+              "reading": "NEUTRAL +1.5 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.7,
+              "weight": 0.144,
+              "reading": "1.39σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.8,
+              "weight": 0.111,
+              "reading": "P(touch) 15% · 27% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.8,
+              "weight": 0.111,
+              "reading": "OI +23k (23370 lots) · vol +52k · 7% wide",
               "present": true
             }
           ],
@@ -3376,59 +3283,59 @@
           "delta": -0.149,
           "distancePct": 4.3,
           "cushionSigma": 1.31,
-          "probTouch": 0.339,
+          "probTouch": 0.333,
           "probProfit": 0.851,
-          "conviction": 45,
-          "band": "LOW",
-          "edge": 67.21,
-          "edgePct": 0.0131,
-          "fair": 166.79,
-          "pProfit": 0.873,
-          "cushionSigmaF": 1.05,
-          "probTouchF": 0.285,
-          "tailReliance": 0.29,
+          "conviction": 51,
+          "band": "MEDIUM",
+          "edge": 101.52,
+          "edgePct": 0.0197,
+          "fair": 132.48,
+          "pProfit": 0.892,
+          "cushionSigmaF": 1.08,
+          "probTouchF": 0.269,
+          "tailReliance": 0.43,
           "empirical": true,
-          "cvar": -2148.66,
-          "worst": -6436.85,
+          "cvar": -1844.15,
+          "worst": -5677.71,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.33,
+              "s": 0.49,
               "weight": 0.267,
-              "reading": "1.31% of margin (fair ₹166.79)",
+              "reading": "1.97% of margin (fair ₹132.48)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.24,
+              "s": 0.28,
               "weight": 0.2,
-              "reading": "IV 18.8% vs forecast RV 16.8% (1.12×)",
+              "reading": "IV 18.8% vs forecast RV 16.5% (1.14×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.52,
+              "s": 0.54,
               "weight": 0.144,
-              "reading": "1.05σ away on forecast vol",
+              "reading": "1.08σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.66,
+              "s": 0.68,
               "weight": 0.111,
-              "reading": "P(touch) 29% · 41% stressed",
+              "reading": "P(touch) 27% · 40% stressed",
               "present": true
             },
             {
@@ -3445,6 +3352,100 @@
               "s": 1,
               "weight": 0.111,
               "reading": "OI +3.6L (361320 lots) · vol +4.3L · 1% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 6.08 vol pts (−3)"
+          ]
+        },
+        {
+          "strike": 61100,
+          "type": "PE",
+          "ltp": 191.25,
+          "mark": 191.25,
+          "markSource": "ltp",
+          "iv": 0.1927,
+          "oi": 23550,
+          "volume": 39420,
+          "oiLots": 23550,
+          "spreadPct": 0.05,
+          "ivZ": 1,
+          "quoteQuality": 0.83,
+          "bid": 182.9,
+          "ask": 192.3,
+          "delta": -0.124,
+          "distancePct": 4.93,
+          "cushionSigma": 1.5,
+          "probTouch": 0.278,
+          "probProfit": 0.876,
+          "conviction": 51,
+          "band": "MEDIUM",
+          "edge": 97.47,
+          "edgePct": 0.019,
+          "fair": 93.78,
+          "pProfit": 0.914,
+          "cushionSigmaF": 1.24,
+          "probTouchF": 0.205,
+          "tailReliance": 0.51,
+          "empirical": true,
+          "cvar": -1486.9,
+          "worst": -5320.46,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.48,
+              "weight": 0.267,
+              "reading": "1.9% of margin (fair ₹93.78)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.34,
+              "weight": 0.2,
+              "reading": "IV 19.3% vs forecast RV 16.5% (1.17×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.56,
+              "weight": 0.167,
+              "reading": "NEUTRAL +1.5 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.62,
+              "weight": 0.144,
+              "reading": "1.24σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.75,
+              "weight": 0.111,
+              "reading": "P(touch) 20% · 33% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.83,
+              "weight": 0.111,
+              "reading": "OI +24k (23550 lots) · vol +39k · 5% wide",
               "present": true
             }
           ],
@@ -3470,59 +3471,59 @@
           "delta": -0.143,
           "distancePct": 4.46,
           "cushionSigma": 1.36,
-          "probTouch": 0.326,
+          "probTouch": 0.319,
           "probProfit": 0.857,
-          "conviction": 45,
-          "band": "LOW",
-          "edge": 69.38,
-          "edgePct": 0.0135,
-          "fair": 154.37,
-          "pProfit": 0.878,
-          "cushionSigmaF": 1.08,
-          "probTouchF": 0.268,
-          "tailReliance": 0.31,
+          "conviction": 50,
+          "band": "MEDIUM",
+          "edge": 101.82,
+          "edgePct": 0.0198,
+          "fair": 121.93,
+          "pProfit": 0.897,
+          "cushionSigmaF": 1.12,
+          "probTouchF": 0.252,
+          "tailReliance": 0.46,
           "empirical": true,
-          "cvar": -2058.91,
-          "worst": -6347.1,
+          "cvar": -1754.4,
+          "worst": -5587.96,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.34,
+              "s": 0.5,
               "weight": 0.267,
-              "reading": "1.35% of margin (fair ₹154.37)",
+              "reading": "1.98% of margin (fair ₹121.93)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.26,
+              "s": 0.3,
               "weight": 0.2,
-              "reading": "IV 19% vs forecast RV 16.8% (1.13×)",
+              "reading": "IV 19% vs forecast RV 16.5% (1.15×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.144,
-              "reading": "1.08σ away on forecast vol",
+              "reading": "1.12σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.68,
+              "s": 0.7,
               "weight": 0.111,
-              "reading": "P(touch) 27% · 39% stressed",
+              "reading": "P(touch) 25% · 38% stressed",
               "present": true
             },
             {
@@ -3564,59 +3565,59 @@
           "delta": -0.136,
           "distancePct": 4.61,
           "cushionSigma": 1.41,
-          "probTouch": 0.311,
+          "probTouch": 0.305,
           "probProfit": 0.864,
-          "conviction": 45,
-          "band": "LOW",
-          "edge": 67,
-          "edgePct": 0.013,
-          "fair": 142.45,
-          "pProfit": 0.883,
-          "cushionSigmaF": 1.12,
-          "probTouchF": 0.251,
-          "tailReliance": 0.32,
+          "conviction": 50,
+          "band": "MEDIUM",
+          "edge": 97.51,
+          "edgePct": 0.019,
+          "fair": 111.94,
+          "pProfit": 0.903,
+          "cushionSigmaF": 1.16,
+          "probTouchF": 0.235,
+          "tailReliance": 0.47,
           "empirical": true,
-          "cvar": -1973.21,
-          "worst": -6261.4,
+          "cvar": -1668.7,
+          "worst": -5502.26,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.32,
+              "s": 0.48,
               "weight": 0.267,
-              "reading": "1.3% of margin (fair ₹142.45)",
+              "reading": "1.9% of margin (fair ₹111.94)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.27,
+              "s": 0.31,
               "weight": 0.2,
-              "reading": "IV 19.1% vs forecast RV 16.8% (1.13×)",
+              "reading": "IV 19.1% vs forecast RV 16.5% (1.16×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.56,
+              "s": 0.58,
               "weight": 0.144,
-              "reading": "1.12σ away on forecast vol",
+              "reading": "1.16σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.7,
+              "s": 0.71,
               "weight": 0.111,
-              "reading": "P(touch) 25% · 38% stressed",
+              "reading": "P(touch) 24% · 36% stressed",
               "present": true
             },
             {
@@ -3658,59 +3659,59 @@
           "delta": -0.129,
           "distancePct": 4.77,
           "cushionSigma": 1.45,
-          "probTouch": 0.295,
+          "probTouch": 0.289,
           "probProfit": 0.871,
-          "conviction": 45,
-          "band": "LOW",
-          "edge": 67.12,
-          "edgePct": 0.0131,
-          "fair": 131.18,
-          "pProfit": 0.89,
-          "cushionSigmaF": 1.16,
-          "probTouchF": 0.235,
-          "tailReliance": 0.34,
+          "conviction": 50,
+          "band": "MEDIUM",
+          "edge": 95.69,
+          "edgePct": 0.0186,
+          "fair": 102.61,
+          "pProfit": 0.909,
+          "cushionSigmaF": 1.2,
+          "probTouchF": 0.22,
+          "tailReliance": 0.48,
           "empirical": true,
-          "cvar": -1884.36,
-          "worst": -6172.55,
+          "cvar": -1579.85,
+          "worst": -5413.41,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.33,
+              "s": 0.47,
               "weight": 0.267,
-              "reading": "1.31% of margin (fair ₹131.18)",
+              "reading": "1.86% of margin (fair ₹102.61)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.27,
+              "s": 0.31,
               "weight": 0.2,
-              "reading": "IV 19.1% vs forecast RV 16.8% (1.13×)",
+              "reading": "IV 19.1% vs forecast RV 16.5% (1.16×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.58,
+              "s": 0.6,
               "weight": 0.144,
-              "reading": "1.16σ away on forecast vol",
+              "reading": "1.2σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.71,
+              "s": 0.73,
               "weight": 0.111,
-              "reading": "P(touch) 23% · 36% stressed",
+              "reading": "P(touch) 22% · 35% stressed",
               "present": true
             },
             {
@@ -3727,194 +3728,6 @@
               "s": 0.84,
               "weight": 0.111,
               "reading": "OI +27k (26820 lots) · vol +45k · 5% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 6.08 vol pts (−3)"
-          ]
-        },
-        {
-          "strike": 61600,
-          "type": "PE",
-          "ltp": 248.4,
-          "mark": 248.4,
-          "markSource": "ltp",
-          "iv": 0.1875,
-          "oi": 17490,
-          "volume": 38640,
-          "oiLots": 17490,
-          "spreadPct": 0.012,
-          "ivZ": 1,
-          "quoteQuality": 0.88,
-          "bid": 244.6,
-          "ask": 247.5,
-          "delta": -0.157,
-          "distancePct": 4.15,
-          "cushionSigma": 1.26,
-          "probTouch": 0.356,
-          "probProfit": 0.843,
-          "conviction": 43,
-          "band": "LOW",
-          "edge": 68.56,
-          "edgePct": 0.0133,
-          "fair": 179.84,
-          "pProfit": 0.866,
-          "cushionSigmaF": 1.01,
-          "probTouchF": 0.303,
-          "tailReliance": 0.28,
-          "empirical": true,
-          "cvar": -2234.26,
-          "worst": -6522.45,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.33,
-              "weight": 0.267,
-              "reading": "1.33% of margin (fair ₹179.84)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.23,
-              "weight": 0.2,
-              "reading": "IV 18.8% vs forecast RV 16.8% (1.12×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.54,
-              "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.5,
-              "weight": 0.144,
-              "reading": "1.01σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.65,
-              "weight": 0.111,
-              "reading": "P(touch) 30% · 43% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 0.84,
-              "weight": 0.111,
-              "reading": "OI +17k (17490 lots) · vol +39k · 1% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 6.08 vol pts (−3)"
-          ]
-        },
-        {
-          "strike": 62000,
-          "type": "PE",
-          "ltp": 306.45,
-          "mark": 306.45,
-          "markSource": "ltp",
-          "iv": 0.1837,
-          "oi": 735390,
-          "volume": 1292820,
-          "oiLots": 735390,
-          "spreadPct": 0.012,
-          "ivZ": 0.99,
-          "quoteQuality": 0.98,
-          "bid": 302.5,
-          "ask": 306.15,
-          "delta": -0.188,
-          "distancePct": 3.53,
-          "cushionSigma": 1.08,
-          "probTouch": 0.425,
-          "probProfit": 0.812,
-          "conviction": 42,
-          "band": "LOW",
-          "edge": 66.35,
-          "edgePct": 0.0129,
-          "fair": 240.1,
-          "pProfit": 0.834,
-          "cushionSigmaF": 0.86,
-          "probTouchF": 0.383,
-          "tailReliance": 0.22,
-          "empirical": true,
-          "cvar": -2576.21,
-          "worst": -6864.4,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.32,
-              "weight": 0.267,
-              "reading": "1.29% of margin (fair ₹240.1)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.19,
-              "weight": 0.2,
-              "reading": "IV 18.4% vs forecast RV 16.8% (1.09×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.54,
-              "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.43,
-              "weight": 0.144,
-              "reading": "0.86σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.57,
-              "weight": 0.111,
-              "reading": "P(touch) 38% · 50% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 1,
-              "weight": 0.111,
-              "reading": "OI +7.4L (735390 lots) · vol +12.9L · 1% wide",
               "present": true
             }
           ],
@@ -3940,59 +3753,59 @@
           "delta": -0.172,
           "distancePct": 3.84,
           "cushionSigma": 1.17,
-          "probTouch": 0.389,
+          "probTouch": 0.383,
           "probProfit": 0.828,
-          "conviction": 42,
+          "conviction": 49,
           "band": "LOW",
-          "edge": 67.93,
-          "edgePct": 0.0132,
-          "fair": 208.37,
-          "pProfit": 0.849,
-          "cushionSigmaF": 0.93,
-          "probTouchF": 0.342,
-          "tailReliance": 0.25,
+          "edge": 107.36,
+          "edgePct": 0.0209,
+          "fair": 168.94,
+          "pProfit": 0.864,
+          "cushionSigmaF": 0.96,
+          "probTouchF": 0.326,
+          "tailReliance": 0.39,
           "empirical": true,
-          "cvar": -2406.36,
-          "worst": -6694.55,
+          "cvar": -2101.85,
+          "worst": -5935.41,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.33,
+              "s": 0.52,
               "weight": 0.267,
-              "reading": "1.32% of margin (fair ₹208.37)",
+              "reading": "2.09% of margin (fair ₹168.94)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.21,
+              "s": 0.25,
               "weight": 0.2,
-              "reading": "IV 18.6% vs forecast RV 16.8% (1.1×)",
+              "reading": "IV 18.6% vs forecast RV 16.5% (1.13×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.47,
+              "s": 0.48,
               "weight": 0.144,
-              "reading": "0.93σ away on forecast vol",
+              "reading": "0.96σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.61,
+              "s": 0.62,
               "weight": 0.111,
-              "reading": "P(touch) 34% · 46% stressed",
+              "reading": "P(touch) 33% · 45% stressed",
               "present": true
             },
             {
@@ -4034,59 +3847,59 @@
           "delta": -0.164,
           "distancePct": 3.99,
           "cushionSigma": 1.22,
-          "probTouch": 0.372,
+          "probTouch": 0.366,
           "probProfit": 0.836,
-          "conviction": 42,
+          "conviction": 49,
           "band": "LOW",
-          "edge": 68,
-          "edgePct": 0.0132,
-          "fair": 193.7,
-          "pProfit": 0.858,
-          "cushionSigmaF": 0.97,
-          "probTouchF": 0.322,
-          "tailReliance": 0.26,
+          "edge": 105.91,
+          "edgePct": 0.0206,
+          "fair": 155.79,
+          "pProfit": 0.874,
+          "cushionSigmaF": 1,
+          "probTouchF": 0.306,
+          "tailReliance": 0.4,
           "empirical": true,
-          "cvar": -2320.96,
-          "worst": -6609.15,
+          "cvar": -2016.45,
+          "worst": -5850.01,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.33,
+              "s": 0.52,
               "weight": 0.267,
-              "reading": "1.32% of margin (fair ₹193.7)",
+              "reading": "2.06% of margin (fair ₹155.79)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.22,
+              "s": 0.26,
               "weight": 0.2,
-              "reading": "IV 18.7% vs forecast RV 16.8% (1.11×)",
+              "reading": "IV 18.7% vs forecast RV 16.5% (1.13×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.49,
+              "s": 0.5,
               "weight": 0.144,
-              "reading": "0.97σ away on forecast vol",
+              "reading": "1σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.63,
+              "s": 0.64,
               "weight": 0.111,
-              "reading": "P(touch) 32% · 45% stressed",
+              "reading": "P(touch) 31% · 43% stressed",
               "present": true
             },
             {
@@ -4103,6 +3916,194 @@
               "s": 0.85,
               "weight": 0.111,
               "reading": "OI +18k (17940 lots) · vol +71k · 1% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 6.08 vol pts (−3)"
+          ]
+        },
+        {
+          "strike": 61600,
+          "type": "PE",
+          "ltp": 248.4,
+          "mark": 248.4,
+          "markSource": "ltp",
+          "iv": 0.1875,
+          "oi": 17490,
+          "volume": 38640,
+          "oiLots": 17490,
+          "spreadPct": 0.012,
+          "ivZ": 1,
+          "quoteQuality": 0.88,
+          "bid": 244.6,
+          "ask": 247.5,
+          "delta": -0.157,
+          "distancePct": 4.15,
+          "cushionSigma": 1.26,
+          "probTouch": 0.35,
+          "probProfit": 0.843,
+          "conviction": 49,
+          "band": "LOW",
+          "edge": 104.73,
+          "edgePct": 0.0204,
+          "fair": 143.67,
+          "pProfit": 0.883,
+          "cushionSigmaF": 1.04,
+          "probTouchF": 0.287,
+          "tailReliance": 0.42,
+          "empirical": true,
+          "cvar": -1929.75,
+          "worst": -5763.31,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.51,
+              "weight": 0.267,
+              "reading": "2.04% of margin (fair ₹143.67)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.28,
+              "weight": 0.2,
+              "reading": "IV 18.8% vs forecast RV 16.5% (1.14×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.56,
+              "weight": 0.167,
+              "reading": "NEUTRAL +1.5 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.52,
+              "weight": 0.144,
+              "reading": "1.04σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.66,
+              "weight": 0.111,
+              "reading": "P(touch) 29% · 41% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.84,
+              "weight": 0.111,
+              "reading": "OI +17k (17490 lots) · vol +39k · 1% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 6.08 vol pts (−3)"
+          ]
+        },
+        {
+          "strike": 62000,
+          "type": "PE",
+          "ltp": 306.45,
+          "mark": 306.45,
+          "markSource": "ltp",
+          "iv": 0.1837,
+          "oi": 735390,
+          "volume": 1292820,
+          "oiLots": 735390,
+          "spreadPct": 0.012,
+          "ivZ": 0.99,
+          "quoteQuality": 0.98,
+          "bid": 302.5,
+          "ask": 306.15,
+          "delta": -0.188,
+          "distancePct": 3.53,
+          "cushionSigma": 1.08,
+          "probTouch": 0.419,
+          "probProfit": 0.812,
+          "conviction": 48,
+          "band": "LOW",
+          "edge": 108.41,
+          "edgePct": 0.0211,
+          "fair": 198.04,
+          "pProfit": 0.845,
+          "cushionSigmaF": 0.89,
+          "probTouchF": 0.367,
+          "tailReliance": 0.35,
+          "empirical": true,
+          "cvar": -2271.7,
+          "worst": -6105.26,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.53,
+              "weight": 0.267,
+              "reading": "2.11% of margin (fair ₹198.04)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.23,
+              "weight": 0.2,
+              "reading": "IV 18.4% vs forecast RV 16.5% (1.11×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.56,
+              "weight": 0.167,
+              "reading": "NEUTRAL +1.5 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.44,
+              "weight": 0.144,
+              "reading": "0.89σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.58,
+              "weight": 0.111,
+              "reading": "P(touch) 37% · 49% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 1,
+              "weight": 0.111,
+              "reading": "OI +7.4L (735390 lots) · vol +12.9L · 1% wide",
               "present": true
             }
           ],
@@ -4128,59 +4129,59 @@
           "delta": -0.18,
           "distancePct": 3.68,
           "cushionSigma": 1.12,
-          "probTouch": 0.407,
+          "probTouch": 0.401,
           "probProfit": 0.82,
-          "conviction": 41,
+          "conviction": 48,
           "band": "LOW",
-          "edge": 67.28,
-          "edgePct": 0.0131,
-          "fair": 223.87,
-          "pProfit": 0.841,
-          "cushionSigmaF": 0.89,
-          "probTouchF": 0.362,
-          "tailReliance": 0.23,
+          "edge": 108.09,
+          "edgePct": 0.021,
+          "fair": 183.06,
+          "pProfit": 0.855,
+          "cushionSigmaF": 0.92,
+          "probTouchF": 0.346,
+          "tailReliance": 0.37,
           "empirical": true,
-          "cvar": -2491.51,
-          "worst": -6779.7,
+          "cvar": -2187,
+          "worst": -6020.56,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.33,
+              "s": 0.53,
               "weight": 0.267,
-              "reading": "1.31% of margin (fair ₹223.87)",
+              "reading": "2.1% of margin (fair ₹183.06)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.2,
+              "s": 0.24,
               "weight": 0.2,
-              "reading": "IV 18.5% vs forecast RV 16.8% (1.1×)",
+              "reading": "IV 18.5% vs forecast RV 16.5% (1.12×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.45,
+              "s": 0.46,
               "weight": 0.144,
-              "reading": "0.89σ away on forecast vol",
+              "reading": "0.92σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.59,
+              "s": 0.6,
               "weight": 0.111,
-              "reading": "P(touch) 36% · 48% stressed",
+              "reading": "P(touch) 35% · 47% stressed",
               "present": true
             },
             {
@@ -4197,100 +4198,6 @@
               "s": 0.89,
               "weight": 0.111,
               "reading": "OI +28k (27510 lots) · vol +98k · 1% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 6.08 vol pts (−3)"
-          ]
-        },
-        {
-          "strike": 62100,
-          "type": "PE",
-          "ltp": 323,
-          "mark": 323,
-          "markSource": "ltp",
-          "iv": 0.1828,
-          "oi": 22770,
-          "volume": 44550,
-          "oiLots": 22770,
-          "spreadPct": 0.011,
-          "ivZ": 1,
-          "quoteQuality": 0.9,
-          "bid": 320.3,
-          "ask": 323.75,
-          "delta": -0.197,
-          "distancePct": 3.37,
-          "cushionSigma": 1.03,
-          "probTouch": 0.444,
-          "probProfit": 0.803,
-          "conviction": 40,
-          "band": "LOW",
-          "edge": 65.53,
-          "edgePct": 0.0127,
-          "fair": 257.47,
-          "pProfit": 0.821,
-          "cushionSigmaF": 0.82,
-          "probTouchF": 0.405,
-          "tailReliance": 0.2,
-          "empirical": true,
-          "cvar": -2659.66,
-          "worst": -6947.85,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.32,
-              "weight": 0.267,
-              "reading": "1.27% of margin (fair ₹257.47)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.17,
-              "weight": 0.2,
-              "reading": "IV 18.3% vs forecast RV 16.8% (1.09×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.54,
-              "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.41,
-              "weight": 0.144,
-              "reading": "0.82σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.55,
-              "weight": 0.111,
-              "reading": "P(touch) 40% · 52% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 0.88,
-              "weight": 0.111,
-              "reading": "OI +23k (22770 lots) · vol +45k · 1% wide",
               "present": true
             }
           ],
@@ -4316,59 +4223,59 @@
           "delta": -0.205,
           "distancePct": 3.21,
           "cushionSigma": 0.98,
-          "probTouch": 0.462,
+          "probTouch": 0.456,
           "probProfit": 0.795,
-          "conviction": 39,
+          "conviction": 46,
           "band": "LOW",
-          "edge": 61.89,
-          "edgePct": 0.012,
-          "fair": 275.86,
-          "pProfit": 0.811,
-          "cushionSigmaF": 0.78,
-          "probTouchF": 0.427,
-          "tailReliance": 0.18,
+          "edge": 106.67,
+          "edgePct": 0.0207,
+          "fair": 231.08,
+          "pProfit": 0.826,
+          "cushionSigmaF": 0.81,
+          "probTouchF": 0.412,
+          "tailReliance": 0.32,
           "empirical": true,
-          "cvar": -2744.91,
-          "worst": -7033.1,
+          "cvar": -2440.4,
+          "worst": -6273.96,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.3,
+              "s": 0.52,
               "weight": 0.267,
-              "reading": "1.2% of margin (fair ₹275.86)",
+              "reading": "2.07% of margin (fair ₹231.08)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.16,
+              "s": 0.2,
               "weight": 0.2,
-              "reading": "IV 18.1% vs forecast RV 16.8% (1.08×)",
+              "reading": "IV 18.1% vs forecast RV 16.5% (1.1×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.39,
+              "s": 0.4,
               "weight": 0.144,
-              "reading": "0.78σ away on forecast vol",
+              "reading": "0.81σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.53,
+              "s": 0.54,
               "weight": 0.111,
-              "reading": "P(touch) 43% · 54% stressed",
+              "reading": "P(touch) 41% · 53% stressed",
               "present": true
             },
             {
@@ -4385,6 +4292,100 @@
               "s": 0.9,
               "weight": 0.111,
               "reading": "OI +29k (29190 lots) · vol +60k · 1% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 6.08 vol pts (−3)"
+          ]
+        },
+        {
+          "strike": 62100,
+          "type": "PE",
+          "ltp": 323,
+          "mark": 323,
+          "markSource": "ltp",
+          "iv": 0.1828,
+          "oi": 22770,
+          "volume": 44550,
+          "oiLots": 22770,
+          "spreadPct": 0.011,
+          "ivZ": 1,
+          "quoteQuality": 0.9,
+          "bid": 320.3,
+          "ask": 323.75,
+          "delta": -0.197,
+          "distancePct": 3.37,
+          "cushionSigma": 1.03,
+          "probTouch": 0.438,
+          "probProfit": 0.803,
+          "conviction": 46,
+          "band": "LOW",
+          "edge": 108.87,
+          "edgePct": 0.0212,
+          "fair": 214.13,
+          "pProfit": 0.834,
+          "cushionSigmaF": 0.85,
+          "probTouchF": 0.389,
+          "tailReliance": 0.34,
+          "empirical": true,
+          "cvar": -2355.15,
+          "worst": -6188.71,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.53,
+              "weight": 0.267,
+              "reading": "2.12% of margin (fair ₹214.13)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.22,
+              "weight": 0.2,
+              "reading": "IV 18.3% vs forecast RV 16.5% (1.11×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.56,
+              "weight": 0.167,
+              "reading": "NEUTRAL +1.5 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.42,
+              "weight": 0.144,
+              "reading": "0.85σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.56,
+              "weight": 0.111,
+              "reading": "P(touch) 39% · 51% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.88,
+              "weight": 0.111,
+              "reading": "OI +23k (22770 lots) · vol +45k · 1% wide",
               "present": true
             }
           ],
@@ -4410,59 +4411,59 @@
           "delta": -0.215,
           "distancePct": 3.06,
           "cushionSigma": 0.93,
-          "probTouch": 0.483,
+          "probTouch": 0.477,
           "probProfit": 0.785,
-          "conviction": 38,
+          "conviction": 45,
           "band": "LOW",
-          "edge": 62.72,
-          "edgePct": 0.0122,
-          "fair": 295.28,
-          "pProfit": 0.801,
-          "cushionSigmaF": 0.74,
-          "probTouchF": 0.45,
-          "tailReliance": 0.18,
+          "edge": 108.71,
+          "edgePct": 0.0211,
+          "fair": 249.29,
+          "pProfit": 0.81,
+          "cushionSigmaF": 0.77,
+          "probTouchF": 0.435,
+          "tailReliance": 0.3,
           "empirical": true,
-          "cvar": -2824.66,
-          "worst": -7112.85,
+          "cvar": -2520.15,
+          "worst": -6353.71,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.31,
+              "s": 0.53,
               "weight": 0.267,
-              "reading": "1.22% of margin (fair ₹295.28)",
+              "reading": "2.11% of margin (fair ₹249.29)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.15,
+              "s": 0.2,
               "weight": 0.2,
-              "reading": "IV 18.1% vs forecast RV 16.8% (1.08×)",
+              "reading": "IV 18.1% vs forecast RV 16.5% (1.1×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.37,
+              "s": 0.38,
               "weight": 0.144,
-              "reading": "0.74σ away on forecast vol",
+              "reading": "0.77σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.51,
+              "s": 0.52,
               "weight": 0.111,
-              "reading": "P(touch) 45% · 56% stressed",
+              "reading": "P(touch) 44% · 55% stressed",
               "present": true
             },
             {
@@ -4483,7 +4484,7 @@
             }
           ],
           "notes": [
-            "put smirk 6.08 vol pts (−2)"
+            "put smirk 6.08 vol pts (−3)"
           ]
         },
         {
@@ -4504,59 +4505,59 @@
           "delta": -0.234,
           "distancePct": 2.75,
           "cushionSigma": 0.84,
-          "probTouch": 0.524,
+          "probTouch": 0.519,
           "probProfit": 0.766,
-          "conviction": 37,
+          "conviction": 44,
           "band": "LOW",
-          "edge": 57.4,
-          "edgePct": 0.0112,
-          "fair": 337.6,
-          "pProfit": 0.774,
-          "cushionSigmaF": 0.67,
-          "probTouchF": 0.498,
-          "tailReliance": 0.15,
+          "edge": 105.03,
+          "edgePct": 0.0204,
+          "fair": 289.97,
+          "pProfit": 0.784,
+          "cushionSigmaF": 0.69,
+          "probTouchF": 0.484,
+          "tailReliance": 0.27,
           "empirical": true,
-          "cvar": -2987.66,
-          "worst": -7275.85,
+          "cvar": -2683.15,
+          "worst": -6516.71,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.28,
+              "s": 0.51,
               "weight": 0.267,
-              "reading": "1.12% of margin (fair ₹337.6)",
+              "reading": "2.04% of margin (fair ₹289.97)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.13,
+              "s": 0.17,
               "weight": 0.2,
-              "reading": "IV 17.9% vs forecast RV 16.8% (1.06×)",
+              "reading": "IV 17.9% vs forecast RV 16.5% (1.08×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.33,
+              "s": 0.34,
               "weight": 0.144,
-              "reading": "0.67σ away on forecast vol",
+              "reading": "0.69σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.46,
+              "s": 0.47,
               "weight": 0.111,
-              "reading": "P(touch) 50% · 60% stressed",
+              "reading": "P(touch) 48% · 59% stressed",
               "present": true
             },
             {
@@ -4577,7 +4578,7 @@
             }
           ],
           "notes": [
-            "put smirk 6.08 vol pts (−2)"
+            "put smirk 6.08 vol pts (−3)"
           ]
         },
         {
@@ -4598,59 +4599,59 @@
           "delta": -0.224,
           "distancePct": 2.9,
           "cushionSigma": 0.89,
-          "probTouch": 0.503,
+          "probTouch": 0.497,
           "probProfit": 0.776,
-          "conviction": 37,
+          "conviction": 44,
           "band": "LOW",
-          "edge": 59.4,
-          "edgePct": 0.0116,
-          "fair": 315.7,
-          "pProfit": 0.789,
-          "cushionSigmaF": 0.71,
-          "probTouchF": 0.474,
-          "tailReliance": 0.16,
+          "edge": 106.12,
+          "edgePct": 0.0206,
+          "fair": 268.98,
+          "pProfit": 0.796,
+          "cushionSigmaF": 0.73,
+          "probTouchF": 0.459,
+          "tailReliance": 0.28,
           "empirical": true,
-          "cvar": -2907.56,
-          "worst": -7195.75,
+          "cvar": -2603.05,
+          "worst": -6436.61,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.29,
+              "s": 0.52,
               "weight": 0.267,
-              "reading": "1.16% of margin (fair ₹315.7)",
+              "reading": "2.06% of margin (fair ₹268.98)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.14,
+              "s": 0.18,
               "weight": 0.2,
-              "reading": "IV 18% vs forecast RV 16.8% (1.07×)",
+              "reading": "IV 18% vs forecast RV 16.5% (1.09×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.35,
+              "s": 0.36,
               "weight": 0.144,
-              "reading": "0.71σ away on forecast vol",
+              "reading": "0.73σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.48,
+              "s": 0.5,
               "weight": 0.111,
-              "reading": "P(touch) 47% · 58% stressed",
+              "reading": "P(touch) 46% · 57% stressed",
               "present": true
             },
             {
@@ -4671,7 +4672,7 @@
             }
           ],
           "notes": [
-            "put smirk 6.08 vol pts (−2)"
+            "put smirk 6.08 vol pts (−3)"
           ]
         },
         {
@@ -4692,59 +4693,59 @@
           "delta": -0.245,
           "distancePct": 2.59,
           "cushionSigma": 0.79,
-          "probTouch": 0.548,
+          "probTouch": 0.543,
           "probProfit": 0.755,
-          "conviction": 36,
+          "conviction": 43,
           "band": "LOW",
-          "edge": 55.4,
-          "edgePct": 0.0108,
-          "fair": 360.85,
-          "pProfit": 0.761,
-          "cushionSigmaF": 0.63,
-          "probTouchF": 0.523,
-          "tailReliance": 0.13,
+          "edge": 103.94,
+          "edgePct": 0.0202,
+          "fair": 312.31,
+          "pProfit": 0.769,
+          "cushionSigmaF": 0.65,
+          "probTouchF": 0.51,
+          "tailReliance": 0.25,
           "empirical": true,
-          "cvar": -3066.41,
-          "worst": -7354.6,
+          "cvar": -2761.9,
+          "worst": -6595.46,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.27,
+              "s": 0.51,
               "weight": 0.267,
-              "reading": "1.08% of margin (fair ₹360.85)",
+              "reading": "2.02% of margin (fair ₹312.31)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.12,
+              "s": 0.17,
               "weight": 0.2,
-              "reading": "IV 17.8% vs forecast RV 16.8% (1.06×)",
+              "reading": "IV 17.8% vs forecast RV 16.5% (1.08×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.54,
+              "s": 0.56,
               "weight": 0.167,
-              "reading": "NEUTRAL +1.1 · sell PE",
+              "reading": "NEUTRAL +1.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.31,
+              "s": 0.33,
               "weight": 0.144,
-              "reading": "0.63σ away on forecast vol",
+              "reading": "0.65σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.44,
+              "s": 0.45,
               "weight": 0.111,
-              "reading": "P(touch) 52% · 62% stressed",
+              "reading": "P(touch) 51% · 61% stressed",
               "present": true
             },
             {
@@ -4765,7 +4766,7 @@
             }
           ],
           "notes": [
-            "put smirk 6.08 vol pts (−2)"
+            "put smirk 6.08 vol pts (−3)"
           ]
         }
       ],
@@ -9536,7 +9537,7 @@
         }
       ],
       "verdict": {
-        "score": 1.1,
+        "score": 1.5,
         "confidence": 0.76,
         "verdict": "NEUTRAL",
         "structure": "Iron condor / short strangle (defined-risk)",
@@ -9546,15 +9547,15 @@
             "label": "Price vs 20/50-EMA",
             "s": 1,
             "weight": 0.2,
-            "reading": "20-EMA 62437 · 50-EMA 59896",
+            "reading": "20-EMA 62611 · 50-EMA 60067",
             "present": true
           },
           {
             "key": "momentum",
             "label": "Momentum (5d/20d)",
-            "s": 0.08,
+            "s": 0.46,
             "weight": 0.15,
-            "reading": "5d -0.8% · 20d 7.6%",
+            "reading": "5d 0.2% · 20d 7.6%",
             "present": true
           },
           {
@@ -9592,9 +9593,9 @@
           {
             "key": "vixSig",
             "label": "VIX trend (inverse)",
-            "s": 0.5,
+            "s": 0.34,
             "weight": 0.1,
-            "reading": "VIX 5d -7.4%",
+            "reading": "VIX 5d -5.1%",
             "present": true
           },
           {
@@ -9611,8 +9612,8 @@
     "2027-01-25": {
       "label": "monthly",
       "date": "2027-01-25",
-      "dte": 49,
-      "tYears": 0.1339,
+      "dte": 48,
+      "tYears": 0.13236,
       "metrics": {
         "pcrOi": 1.36,
         "pcrVolume": 1.14,
@@ -9657,11 +9658,11 @@
         "atmIv": 0.1601,
         "ivRank": null,
         "ivPercentile": null,
-        "rv20": 0.1871,
-        "rv60": 0.1631,
-        "rv120": 0.1425,
-        "sigmaForecast": 0.1583,
-        "vrp": 1.01,
+        "rv20": 0.1797,
+        "rv60": 0.1637,
+        "rv120": 0.141,
+        "sigmaForecast": 0.1558,
+        "vrp": 1.03,
         "gapShare": 0.205,
         "cpIvSpread": -1.16,
         "smirk": 5.96,
@@ -9695,59 +9696,59 @@
           "delta": -0.149,
           "distancePct": 6.17,
           "cushionSigma": 1.3,
-          "probTouch": 0.375,
+          "probTouch": 0.373,
           "probProfit": 0.851,
-          "conviction": 49,
-          "band": "LOW",
-          "edge": 94.55,
-          "edgePct": 0.0184,
-          "fair": 278.25,
-          "pProfit": 0.868,
-          "cushionSigmaF": 1.07,
-          "probTouchF": 0.272,
-          "tailReliance": 0.25,
+          "conviction": 52,
+          "band": "MEDIUM",
+          "edge": 112.26,
+          "edgePct": 0.0218,
+          "fair": 260.54,
+          "pProfit": 0.871,
+          "cushionSigmaF": 1.09,
+          "probTouchF": 0.261,
+          "tailReliance": 0.3,
           "empirical": true,
-          "cvar": -3584.6,
-          "worst": -9986.26,
+          "cvar": -3400.31,
+          "worst": -8453.55,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.46,
+              "s": 0.55,
               "weight": 0.267,
-              "reading": "1.84% of margin (fair ₹278.25)",
+              "reading": "2.18% of margin (fair ₹260.54)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.48,
+              "s": 0.52,
               "weight": 0.2,
-              "reading": "IV 19.6% vs forecast RV 15.8% (1.24×)",
+              "reading": "IV 19.6% vs forecast RV 15.6% (1.26×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.53,
+              "s": 0.54,
               "weight": 0.144,
-              "reading": "1.07σ away on forecast vol",
+              "reading": "1.09σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.111,
-              "reading": "P(touch) 27% · 40% stressed",
+              "reading": "P(touch) 26% · 39% stressed",
               "present": true
             },
             {
@@ -9789,59 +9790,59 @@
           "delta": -0.181,
           "distancePct": 5.24,
           "cushionSigma": 1.1,
-          "probTouch": 0.448,
+          "probTouch": 0.445,
           "probProfit": 0.819,
-          "conviction": 48,
-          "band": "LOW",
-          "edge": 100.77,
-          "edgePct": 0.0196,
-          "fair": 366.03,
-          "pProfit": 0.838,
-          "cushionSigmaF": 0.9,
-          "probTouchF": 0.353,
-          "tailReliance": 0.22,
+          "conviction": 51,
+          "band": "MEDIUM",
+          "edge": 120.85,
+          "edgePct": 0.0235,
+          "fair": 345.95,
+          "pProfit": 0.846,
+          "cushionSigmaF": 0.92,
+          "probTouchF": 0.343,
+          "tailReliance": 0.26,
           "empirical": true,
-          "cvar": -4090.6,
-          "worst": -10492.26,
+          "cvar": -3906.31,
+          "worst": -8959.55,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.49,
+              "s": 0.59,
               "weight": 0.267,
-              "reading": "1.96% of margin (fair ₹366.03)",
+              "reading": "2.35% of margin (fair ₹345.95)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.45,
+              "s": 0.49,
               "weight": 0.2,
-              "reading": "IV 19.4% vs forecast RV 15.8% (1.22×)",
+              "reading": "IV 19.4% vs forecast RV 15.6% (1.24×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.45,
+              "s": 0.46,
               "weight": 0.144,
-              "reading": "0.9σ away on forecast vol",
+              "reading": "0.92σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.6,
+              "s": 0.61,
               "weight": 0.111,
-              "reading": "P(touch) 35% · 48% stressed",
+              "reading": "P(touch) 34% · 47% stressed",
               "present": true
             },
             {
@@ -9883,59 +9884,59 @@
           "delta": -0.119,
           "distancePct": 7.1,
           "cushionSigma": 1.5,
-          "probTouch": 0.304,
+          "probTouch": 0.301,
           "probProfit": 0.881,
-          "conviction": 48,
-          "band": "LOW",
-          "edge": 72.22,
-          "edgePct": 0.014,
-          "fair": 207.78,
-          "pProfit": 0.897,
-          "cushionSigmaF": 1.23,
-          "probTouchF": 0.203,
-          "tailReliance": 0.26,
+          "conviction": 51,
+          "band": "MEDIUM",
+          "edge": 88.2,
+          "edgePct": 0.0172,
+          "fair": 191.8,
+          "pProfit": 0.902,
+          "cushionSigmaF": 1.25,
+          "probTouchF": 0.194,
+          "tailReliance": 0.31,
           "empirical": true,
-          "cvar": -3077.4,
-          "worst": -9479.06,
+          "cvar": -2893.11,
+          "worst": -7946.35,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.35,
+              "s": 0.43,
               "weight": 0.267,
-              "reading": "1.4% of margin (fair ₹207.78)",
+              "reading": "1.72% of margin (fair ₹191.8)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.48,
+              "s": 0.51,
               "weight": 0.2,
-              "reading": "IV 19.6% vs forecast RV 15.8% (1.24×)",
+              "reading": "IV 19.6% vs forecast RV 15.6% (1.26×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.61,
+              "s": 0.63,
               "weight": 0.144,
-              "reading": "1.23σ away on forecast vol",
+              "reading": "1.25σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.75,
+              "s": 0.76,
               "weight": 0.111,
-              "reading": "P(touch) 20% · 33% stressed",
+              "reading": "P(touch) 19% · 32% stressed",
               "present": true
             },
             {
@@ -9977,59 +9978,59 @@
           "delta": -0.123,
           "distancePct": 6.95,
           "cushionSigma": 1.47,
-          "probTouch": 0.315,
+          "probTouch": 0.312,
           "probProfit": 0.877,
-          "conviction": 47,
-          "band": "LOW",
-          "edge": 73.84,
-          "edgePct": 0.0144,
-          "fair": 218.41,
-          "pProfit": 0.891,
-          "cushionSigmaF": 1.2,
-          "probTouchF": 0.214,
-          "tailReliance": 0.25,
+          "conviction": 50,
+          "band": "MEDIUM",
+          "edge": 90.42,
+          "edgePct": 0.0176,
+          "fair": 201.83,
+          "pProfit": 0.898,
+          "cushionSigmaF": 1.23,
+          "probTouchF": 0.204,
+          "tailReliance": 0.31,
           "empirical": true,
-          "cvar": -3165.15,
-          "worst": -9566.81,
+          "cvar": -2980.86,
+          "worst": -8034.1,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.36,
+              "s": 0.44,
               "weight": 0.267,
-              "reading": "1.44% of margin (fair ₹218.41)",
+              "reading": "1.76% of margin (fair ₹201.83)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.47,
+              "s": 0.51,
               "weight": 0.2,
-              "reading": "IV 19.6% vs forecast RV 15.8% (1.24×)",
+              "reading": "IV 19.6% vs forecast RV 15.6% (1.26×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.6,
+              "s": 0.61,
               "weight": 0.144,
-              "reading": "1.2σ away on forecast vol",
+              "reading": "1.23σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.74,
+              "s": 0.75,
               "weight": 0.111,
-              "reading": "P(touch) 21% · 34% stressed",
+              "reading": "P(touch) 20% · 33% stressed",
               "present": true
             },
             {
@@ -10050,7 +10051,8 @@
             }
           ],
           "notes": [
-            "put smirk 5.96 vol pts (−3)"
+            "put smirk 5.96 vol pts (−3)",
+            "marginal quote: 15% spread (−1)"
           ]
         },
         {
@@ -10071,59 +10073,59 @@
           "delta": -0.148,
           "distancePct": 6.02,
           "cushionSigma": 1.27,
-          "probTouch": 0.372,
+          "probTouch": 0.369,
           "probProfit": 0.852,
-          "conviction": 44,
+          "conviction": 48,
           "band": "LOW",
-          "edge": 62.75,
-          "edgePct": 0.0122,
-          "fair": 291.7,
-          "pProfit": 0.863,
-          "cushionSigmaF": 1.04,
-          "probTouchF": 0.284,
-          "tailReliance": 0.18,
+          "edge": 80.77,
+          "edgePct": 0.0157,
+          "fair": 273.68,
+          "pProfit": 0.866,
+          "cushionSigmaF": 1.06,
+          "probTouchF": 0.274,
+          "tailReliance": 0.23,
           "empirical": true,
-          "cvar": -3702.95,
-          "worst": -10104.61,
+          "cvar": -3518.66,
+          "worst": -8571.9,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.31,
+              "s": 0.39,
               "weight": 0.267,
-              "reading": "1.22% of margin (fair ₹291.7)",
+              "reading": "1.57% of margin (fair ₹273.68)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.4,
+              "s": 0.44,
               "weight": 0.2,
-              "reading": "IV 19% vs forecast RV 15.8% (1.2×)",
+              "reading": "IV 19% vs forecast RV 15.6% (1.22×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.52,
+              "s": 0.53,
               "weight": 0.144,
-              "reading": "1.04σ away on forecast vol",
+              "reading": "1.06σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.67,
+              "s": 0.68,
               "weight": 0.111,
-              "reading": "P(touch) 28% · 41% stressed",
+              "reading": "P(touch) 27% · 40% stressed",
               "present": true
             },
             {
@@ -10165,59 +10167,59 @@
           "delta": -0.137,
           "distancePct": 6.33,
           "cushionSigma": 1.33,
-          "probTouch": 0.348,
+          "probTouch": 0.345,
           "probProfit": 0.863,
-          "conviction": 43,
+          "conviction": 47,
           "band": "LOW",
-          "edge": 59.28,
-          "edgePct": 0.0115,
-          "fair": 265.32,
-          "pProfit": 0.874,
-          "cushionSigmaF": 1.09,
-          "probTouchF": 0.259,
-          "tailReliance": 0.18,
+          "edge": 76.83,
+          "edgePct": 0.0149,
+          "fair": 247.77,
+          "pProfit": 0.875,
+          "cushionSigmaF": 1.12,
+          "probTouchF": 0.249,
+          "tailReliance": 0.24,
           "empirical": true,
-          "cvar": -3532.8,
-          "worst": -9934.46,
+          "cvar": -3348.51,
+          "worst": -8401.75,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.29,
+              "s": 0.37,
               "weight": 0.267,
-              "reading": "1.15% of margin (fair ₹265.32)",
+              "reading": "1.49% of margin (fair ₹247.77)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.41,
+              "s": 0.44,
               "weight": 0.2,
-              "reading": "IV 19% vs forecast RV 15.8% (1.2×)",
+              "reading": "IV 19% vs forecast RV 15.6% (1.22×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.55,
+              "s": 0.56,
               "weight": 0.144,
-              "reading": "1.09σ away on forecast vol",
+              "reading": "1.12σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.69,
+              "s": 0.7,
               "weight": 0.111,
-              "reading": "P(touch) 26% · 39% stressed",
+              "reading": "P(touch) 25% · 38% stressed",
               "present": true
             },
             {
@@ -10259,59 +10261,59 @@
           "delta": -0.13,
           "distancePct": 6.48,
           "cushionSigma": 1.37,
-          "probTouch": 0.332,
+          "probTouch": 0.329,
           "probProfit": 0.87,
-          "conviction": 43,
+          "conviction": 47,
           "band": "LOW",
-          "edge": 48.11,
-          "edgePct": 0.0094,
-          "fair": 252.89,
+          "edge": 65.58,
+          "edgePct": 0.0128,
+          "fair": 235.42,
           "pProfit": 0.878,
-          "cushionSigmaF": 1.12,
-          "probTouchF": 0.247,
-          "tailReliance": 0.16,
+          "cushionSigmaF": 1.14,
+          "probTouchF": 0.237,
+          "tailReliance": 0.22,
           "empirical": true,
-          "cvar": -3456.4,
-          "worst": -9858.06,
+          "cvar": -3272.11,
+          "worst": -8325.35,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.24,
+              "s": 0.32,
               "weight": 0.267,
-              "reading": "0.94% of margin (fair ₹252.89)",
+              "reading": "1.28% of margin (fair ₹235.42)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.39,
+              "s": 0.42,
               "weight": 0.2,
-              "reading": "IV 18.9% vs forecast RV 15.8% (1.19×)",
+              "reading": "IV 18.9% vs forecast RV 15.6% (1.21×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.56,
+              "s": 0.57,
               "weight": 0.144,
-              "reading": "1.12σ away on forecast vol",
+              "reading": "1.14σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.7,
+              "s": 0.71,
               "weight": 0.111,
-              "reading": "P(touch) 25% · 37% stressed",
+              "reading": "P(touch) 24% · 36% stressed",
               "present": true
             },
             {
@@ -10353,59 +10355,59 @@
           "delta": -0.122,
           "distancePct": 6.79,
           "cushionSigma": 1.43,
-          "probTouch": 0.313,
+          "probTouch": 0.31,
           "probProfit": 0.878,
-          "conviction": 43,
+          "conviction": 47,
           "band": "LOW",
-          "edge": 51.64,
-          "edgePct": 0.01,
-          "fair": 229.51,
-          "pProfit": 0.887,
-          "cushionSigmaF": 1.17,
-          "probTouchF": 0.225,
-          "tailReliance": 0.18,
+          "edge": 68.76,
+          "edgePct": 0.0134,
+          "fair": 212.39,
+          "pProfit": 0.892,
+          "cushionSigmaF": 1.2,
+          "probTouchF": 0.215,
+          "tailReliance": 0.24,
           "empirical": true,
-          "cvar": -3276.25,
-          "worst": -9677.91,
+          "cvar": -3091.96,
+          "worst": -8145.2,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.25,
+              "s": 0.34,
               "weight": 0.267,
-              "reading": "1% of margin (fair ₹229.51)",
+              "reading": "1.34% of margin (fair ₹212.39)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.41,
+              "s": 0.44,
               "weight": 0.2,
-              "reading": "IV 19% vs forecast RV 15.8% (1.2×)",
+              "reading": "IV 19% vs forecast RV 15.6% (1.22×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.59,
+              "s": 0.6,
               "weight": 0.144,
-              "reading": "1.17σ away on forecast vol",
+              "reading": "1.2σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.73,
+              "s": 0.74,
               "weight": 0.111,
-              "reading": "P(touch) 22% · 35% stressed",
+              "reading": "P(touch) 21% · 34% stressed",
               "present": true
             },
             {
@@ -10422,100 +10424,6 @@
               "s": 0.36,
               "weight": 0.111,
               "reading": "OI +390 (390 lots) · vol +180 · no live book",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 5.96 vol pts (−3)"
-          ]
-        },
-        {
-          "strike": 60500,
-          "type": "PE",
-          "ltp": 338.5,
-          "mark": 338.5,
-          "markSource": "ltp",
-          "iv": 0.1842,
-          "oi": 10440,
-          "volume": 2790,
-          "oiLots": 10440,
-          "spreadPct": 0.014,
-          "ivZ": 0.97,
-          "quoteQuality": 0.76,
-          "bid": 335.85,
-          "ask": 340.55,
-          "delta": -0.146,
-          "distancePct": 5.86,
-          "cushionSigma": 1.24,
-          "probTouch": 0.37,
-          "probProfit": 0.854,
-          "conviction": 42,
-          "band": "LOW",
-          "edge": 32.91,
-          "edgePct": 0.0064,
-          "fair": 305.59,
-          "pProfit": 0.86,
-          "cushionSigmaF": 1.01,
-          "probTouchF": 0.297,
-          "tailReliance": 0.1,
-          "empirical": true,
-          "cvar": -3818.9,
-          "worst": -10220.56,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.16,
-              "weight": 0.267,
-              "reading": "0.64% of margin (fair ₹305.59)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.33,
-              "weight": 0.2,
-              "reading": "IV 18.4% vs forecast RV 15.8% (1.16×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.68,
-              "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.51,
-              "weight": 0.144,
-              "reading": "1.01σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.65,
-              "weight": 0.111,
-              "reading": "P(touch) 30% · 42% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 0.74,
-              "weight": 0.111,
-              "reading": "OI +10k (10440 lots) · vol +3k · 1% wide",
               "present": true
             }
           ],
@@ -10541,43 +10449,43 @@
           "delta": -0.239,
           "distancePct": 3.68,
           "cushionSigma": 0.78,
-          "probTouch": 0.581,
+          "probTouch": 0.578,
           "probProfit": 0.761,
-          "conviction": 41,
+          "conviction": 46,
           "band": "LOW",
-          "edge": 77.67,
-          "edgePct": 0.0151,
-          "fair": 562.33,
-          "pProfit": 0.768,
-          "cushionSigmaF": 0.64,
-          "probTouchF": 0.517,
-          "tailReliance": 0.12,
+          "edge": 107.25,
+          "edgePct": 0.0209,
+          "fair": 532.75,
+          "pProfit": 0.775,
+          "cushionSigmaF": 0.65,
+          "probTouchF": 0.508,
+          "tailReliance": 0.17,
           "empirical": true,
-          "cvar": -4917.4,
-          "worst": -11319.06,
+          "cvar": -4733.11,
+          "worst": -9786.35,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.38,
+              "s": 0.52,
               "weight": 0.267,
-              "reading": "1.51% of margin (fair ₹562.33)",
+              "reading": "2.09% of margin (fair ₹532.75)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.34,
+              "s": 0.38,
               "weight": 0.2,
-              "reading": "IV 18.6% vs forecast RV 15.8% (1.17×)",
+              "reading": "IV 18.6% vs forecast RV 15.6% (1.19×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
@@ -10585,15 +10493,15 @@
               "label": "Cushion (forecast σ)",
               "s": 0.32,
               "weight": 0.144,
-              "reading": "0.64σ away on forecast vol",
+              "reading": "0.65σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.44,
+              "s": 0.45,
               "weight": 0.111,
-              "reading": "P(touch) 52% · 62% stressed",
+              "reading": "P(touch) 51% · 61% stressed",
               "present": true
             },
             {
@@ -10635,59 +10543,59 @@
           "delta": -0.173,
           "distancePct": 5.08,
           "cushionSigma": 1.07,
-          "probTouch": 0.433,
+          "probTouch": 0.43,
           "probProfit": 0.827,
-          "conviction": 41,
+          "conviction": 45,
           "band": "LOW",
-          "edge": 30.49,
-          "edgePct": 0.0059,
-          "fair": 382.51,
-          "pProfit": 0.832,
-          "cushionSigmaF": 0.88,
-          "probTouchF": 0.368,
-          "tailReliance": 0.07,
+          "edge": 51.43,
+          "edgePct": 0.01,
+          "fair": 361.57,
+          "pProfit": 0.842,
+          "cushionSigmaF": 0.9,
+          "probTouchF": 0.358,
+          "tailReliance": 0.12,
           "empirical": true,
-          "cvar": -4244.4,
-          "worst": -10646.06,
+          "cvar": -4060.11,
+          "worst": -9113.35,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.15,
+              "s": 0.25,
               "weight": 0.267,
-              "reading": "0.59% of margin (fair ₹382.51)",
+              "reading": "1% of margin (fair ₹361.57)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.3,
+              "s": 0.33,
               "weight": 0.2,
-              "reading": "IV 18.2% vs forecast RV 15.8% (1.15×)",
+              "reading": "IV 18.2% vs forecast RV 15.6% (1.17×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.44,
+              "s": 0.45,
               "weight": 0.144,
-              "reading": "0.88σ away on forecast vol",
+              "reading": "0.9σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.58,
+              "s": 0.59,
               "weight": 0.111,
-              "reading": "P(touch) 37% · 49% stressed",
+              "reading": "P(touch) 36% · 48% stressed",
               "present": true
             },
             {
@@ -10712,44 +10620,232 @@
           ]
         },
         {
-          "strike": 60600,
+          "strike": 60500,
           "type": "PE",
-          "ltp": 364.9,
-          "mark": 364.9,
+          "ltp": 338.5,
+          "mark": 338.5,
           "markSource": "ltp",
-          "iv": 0.1859,
-          "oi": 840,
-          "volume": 0,
-          "oiLots": 840,
-          "spreadPct": 0.015,
-          "ivZ": 1.01,
-          "quoteQuality": 0.67,
-          "bid": 350.85,
-          "ask": 356.1,
-          "delta": -0.154,
-          "distancePct": 5.7,
-          "cushionSigma": 1.2,
-          "probTouch": 0.388,
-          "probProfit": 0.846,
-          "conviction": 39,
+          "iv": 0.1842,
+          "oi": 10440,
+          "volume": 2790,
+          "oiLots": 10440,
+          "spreadPct": 0.014,
+          "ivZ": 0.97,
+          "quoteQuality": 0.76,
+          "bid": 335.85,
+          "ask": 340.55,
+          "delta": -0.146,
+          "distancePct": 5.86,
+          "cushionSigma": 1.24,
+          "probTouch": 0.368,
+          "probProfit": 0.854,
+          "conviction": 45,
           "band": "LOW",
-          "edge": 45.07,
-          "edgePct": 0.0088,
-          "fair": 319.83,
-          "pProfit": 0.855,
-          "cushionSigmaF": 0.98,
-          "probTouchF": 0.311,
-          "tailReliance": 0.12,
+          "edge": 51.24,
+          "edgePct": 0.01,
+          "fair": 287.26,
+          "pProfit": 0.862,
+          "cushionSigmaF": 1.03,
+          "probTouchF": 0.287,
+          "tailReliance": 0.15,
           "empirical": true,
-          "cvar": -3892.5,
-          "worst": -10294.16,
+          "cvar": -3634.61,
+          "worst": -8687.85,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.22,
+              "s": 0.25,
               "weight": 0.267,
-              "reading": "0.88% of margin (fair ₹319.83)",
+              "reading": "1% of margin (fair ₹287.26)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.36,
+              "weight": 0.2,
+              "reading": "IV 18.4% vs forecast RV 15.6% (1.18×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.69,
+              "weight": 0.167,
+              "reading": "BULLISH +4.8 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.52,
+              "weight": 0.144,
+              "reading": "1.03σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.66,
+              "weight": 0.111,
+              "reading": "P(touch) 29% · 41% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.74,
+              "weight": 0.111,
+              "reading": "OI +10k (10440 lots) · vol +3k · 1% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 5.96 vol pts (−3)"
+          ]
+        },
+        {
+          "strike": 61500,
+          "type": "PE",
+          "ltp": 499.3,
+          "mark": 499.3,
+          "markSource": "ltp",
+          "iv": 0.1792,
+          "oi": 19230,
+          "volume": 8280,
+          "oiLots": 19230,
+          "spreadPct": 0.012,
+          "ivZ": 0.99,
+          "quoteQuality": 0.84,
+          "bid": 497.45,
+          "ask": 503.65,
+          "delta": -0.203,
+          "distancePct": 4.3,
+          "cushionSigma": 0.91,
+          "probTouch": 0.5,
+          "probProfit": 0.797,
+          "conviction": 42,
+          "band": "LOW",
+          "edge": 50.18,
+          "edgePct": 0.0098,
+          "fair": 449.12,
+          "pProfit": 0.807,
+          "cushionSigmaF": 0.76,
+          "probTouchF": 0.438,
+          "tailReliance": 0.1,
+          "empirical": true,
+          "cvar": -4473.81,
+          "worst": -9527.05,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.25,
+              "weight": 0.267,
+              "reading": "0.98% of margin (fair ₹449.12)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.3,
+              "weight": 0.2,
+              "reading": "IV 17.9% vs forecast RV 15.6% (1.15×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.69,
+              "weight": 0.167,
+              "reading": "BULLISH +4.8 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.38,
+              "weight": 0.144,
+              "reading": "0.76σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.52,
+              "weight": 0.111,
+              "reading": "P(touch) 44% · 55% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.88,
+              "weight": 0.111,
+              "reading": "OI +19k (19230 lots) · vol +8k · 1% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 5.96 vol pts (−3)"
+          ]
+        },
+        {
+          "strike": 60800,
+          "type": "PE",
+          "ltp": 385.6,
+          "mark": 385.6,
+          "markSource": "ltp",
+          "iv": 0.1834,
+          "oi": 600,
+          "volume": 420,
+          "oiLots": 600,
+          "spreadPct": 0.016,
+          "ivZ": 0.99,
+          "quoteQuality": 0.67,
+          "bid": 379.1,
+          "ask": 385.25,
+          "delta": -0.162,
+          "distancePct": 5.39,
+          "cushionSigma": 1.14,
+          "probTouch": 0.406,
+          "probProfit": 0.838,
+          "conviction": 42,
+          "band": "LOW",
+          "edge": 54.81,
+          "edgePct": 0.0107,
+          "fair": 330.79,
+          "pProfit": 0.85,
+          "cushionSigmaF": 0.95,
+          "probTouchF": 0.328,
+          "tailReliance": 0.14,
+          "empirical": true,
+          "cvar": -3887.51,
+          "worst": -8940.75,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.27,
+              "weight": 0.267,
+              "reading": "1.07% of margin (fair ₹330.79)",
               "present": true
             },
             {
@@ -10757,15 +10853,109 @@
               "label": "IV vs forecast RV",
               "s": 0.35,
               "weight": 0.2,
-              "reading": "IV 18.6% vs forecast RV 15.8% (1.17×)",
+              "reading": "IV 18.3% vs forecast RV 15.6% (1.18×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.48,
+              "weight": 0.144,
+              "reading": "0.95σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.62,
+              "weight": 0.111,
+              "reading": "P(touch) 33% · 45% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.46,
+              "weight": 0.111,
+              "reading": "OI +600 (600 lots) · vol +420 · 2% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 5.96 vol pts (−3)"
+          ]
+        },
+        {
+          "strike": 60700,
+          "type": "PE",
+          "ltp": 375.25,
+          "mark": 375.25,
+          "markSource": "ltp",
+          "iv": 0.1847,
+          "oi": 420,
+          "volume": 90,
+          "oiLots": 420,
+          "spreadPct": 0.013,
+          "ivZ": 0.97,
+          "quoteQuality": 0.62,
+          "bid": 364.25,
+          "ask": 369.05,
+          "delta": -0.158,
+          "distancePct": 5.55,
+          "cushionSigma": 1.17,
+          "probTouch": 0.396,
+          "probProfit": 0.842,
+          "conviction": 42,
+          "band": "LOW",
+          "edge": 59.3,
+          "edgePct": 0.0115,
+          "fair": 315.95,
+          "pProfit": 0.853,
+          "cushionSigmaF": 0.98,
+          "probTouchF": 0.314,
+          "tailReliance": 0.16,
+          "empirical": true,
+          "cvar": -3797.86,
+          "worst": -8851.1,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.29,
+              "weight": 0.267,
+              "reading": "1.15% of margin (fair ₹315.95)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.37,
+              "weight": 0.2,
+              "reading": "IV 18.5% vs forecast RV 15.6% (1.19×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.69,
+              "weight": 0.167,
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
@@ -10795,288 +10985,6 @@
             {
               "key": "liquidity",
               "label": "Strike liquidity",
-              "s": 0.31,
-              "weight": 0.111,
-              "reading": "OI +840 (840 lots) · vol 0 · 2% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 5.96 vol pts (−2)"
-          ]
-        },
-        {
-          "strike": 61500,
-          "type": "PE",
-          "ltp": 499.3,
-          "mark": 499.3,
-          "markSource": "ltp",
-          "iv": 0.1792,
-          "oi": 19230,
-          "volume": 8280,
-          "oiLots": 19230,
-          "spreadPct": 0.012,
-          "ivZ": 0.99,
-          "quoteQuality": 0.84,
-          "bid": 497.45,
-          "ask": 503.65,
-          "delta": -0.203,
-          "distancePct": 4.3,
-          "cushionSigma": 0.91,
-          "probTouch": 0.502,
-          "probProfit": 0.797,
-          "conviction": 38,
-          "band": "LOW",
-          "edge": 23.79,
-          "edgePct": 0.0046,
-          "fair": 475.51,
-          "pProfit": 0.799,
-          "cushionSigmaF": 0.74,
-          "probTouchF": 0.448,
-          "tailReliance": 0.05,
-          "empirical": true,
-          "cvar": -4658.1,
-          "worst": -11059.76,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.12,
-              "weight": 0.267,
-              "reading": "0.46% of margin (fair ₹475.51)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.26,
-              "weight": 0.2,
-              "reading": "IV 17.9% vs forecast RV 15.8% (1.13×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.68,
-              "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.37,
-              "weight": 0.144,
-              "reading": "0.74σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.51,
-              "weight": 0.111,
-              "reading": "P(touch) 45% · 56% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 0.88,
-              "weight": 0.111,
-              "reading": "OI +19k (19230 lots) · vol +8k · 1% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 5.96 vol pts (−2)"
-          ]
-        },
-        {
-          "strike": 60800,
-          "type": "PE",
-          "ltp": 385.6,
-          "mark": 385.6,
-          "markSource": "ltp",
-          "iv": 0.1834,
-          "oi": 600,
-          "volume": 420,
-          "oiLots": 600,
-          "spreadPct": 0.016,
-          "ivZ": 0.99,
-          "quoteQuality": 0.67,
-          "bid": 379.1,
-          "ask": 385.25,
-          "delta": -0.162,
-          "distancePct": 5.39,
-          "cushionSigma": 1.14,
-          "probTouch": 0.409,
-          "probProfit": 0.838,
-          "conviction": 38,
-          "band": "LOW",
-          "edge": 35.5,
-          "edgePct": 0.0069,
-          "fair": 350.1,
-          "pProfit": 0.843,
-          "cushionSigmaF": 0.93,
-          "probTouchF": 0.339,
-          "tailReliance": 0.09,
-          "empirical": true,
-          "cvar": -4071.8,
-          "worst": -10473.46,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.17,
-              "weight": 0.267,
-              "reading": "0.69% of margin (fair ₹350.1)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.32,
-              "weight": 0.2,
-              "reading": "IV 18.3% vs forecast RV 15.8% (1.16×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.68,
-              "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.47,
-              "weight": 0.144,
-              "reading": "0.93σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.61,
-              "weight": 0.111,
-              "reading": "P(touch) 34% · 46% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 0.46,
-              "weight": 0.111,
-              "reading": "OI +600 (600 lots) · vol +420 · 2% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 5.96 vol pts (−2)"
-          ]
-        },
-        {
-          "strike": 60700,
-          "type": "PE",
-          "ltp": 375.25,
-          "mark": 375.25,
-          "markSource": "ltp",
-          "iv": 0.1847,
-          "oi": 420,
-          "volume": 90,
-          "oiLots": 420,
-          "spreadPct": 0.013,
-          "ivZ": 0.97,
-          "quoteQuality": 0.62,
-          "bid": 364.25,
-          "ask": 369.05,
-          "delta": -0.158,
-          "distancePct": 5.55,
-          "cushionSigma": 1.17,
-          "probTouch": 0.398,
-          "probProfit": 0.842,
-          "conviction": 38,
-          "band": "LOW",
-          "edge": 40.58,
-          "edgePct": 0.0079,
-          "fair": 334.67,
-          "pProfit": 0.849,
-          "cushionSigmaF": 0.96,
-          "probTouchF": 0.324,
-          "tailReliance": 0.11,
-          "empirical": true,
-          "cvar": -3982.15,
-          "worst": -10383.81,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.2,
-              "weight": 0.267,
-              "reading": "0.79% of margin (fair ₹334.67)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.33,
-              "weight": 0.2,
-              "reading": "IV 18.5% vs forecast RV 15.8% (1.17×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.68,
-              "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.48,
-              "weight": 0.144,
-              "reading": "0.96σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.63,
-              "weight": 0.111,
-              "reading": "P(touch) 32% · 45% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
               "s": 0.36,
               "weight": 0.111,
               "reading": "OI +420 (420 lots) · vol +90 · 1% wide",
@@ -11084,7 +10992,101 @@
             }
           ],
           "notes": [
-            "put smirk 5.96 vol pts (−2)"
+            "put smirk 5.96 vol pts (−3)"
+          ]
+        },
+        {
+          "strike": 60600,
+          "type": "PE",
+          "ltp": 364.9,
+          "mark": 364.9,
+          "markSource": "ltp",
+          "iv": 0.1859,
+          "oi": 840,
+          "volume": 0,
+          "oiLots": 840,
+          "spreadPct": 0.015,
+          "ivZ": 1.01,
+          "quoteQuality": 0.67,
+          "bid": 350.85,
+          "ask": 356.1,
+          "delta": -0.154,
+          "distancePct": 5.7,
+          "cushionSigma": 1.2,
+          "probTouch": 0.385,
+          "probProfit": 0.846,
+          "conviction": 42,
+          "band": "LOW",
+          "edge": 63.51,
+          "edgePct": 0.0124,
+          "fair": 301.39,
+          "pProfit": 0.856,
+          "cushionSigmaF": 1.01,
+          "probTouchF": 0.3,
+          "tailReliance": 0.17,
+          "empirical": true,
+          "cvar": -3708.21,
+          "worst": -8761.45,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.31,
+              "weight": 0.267,
+              "reading": "1.24% of margin (fair ₹301.39)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.39,
+              "weight": 0.2,
+              "reading": "IV 18.6% vs forecast RV 15.6% (1.19×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.69,
+              "weight": 0.167,
+              "reading": "BULLISH +4.8 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.5,
+              "weight": 0.144,
+              "reading": "1.01σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.65,
+              "weight": 0.111,
+              "reading": "P(touch) 30% · 43% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.31,
+              "weight": 0.111,
+              "reading": "OI +840 (840 lots) · vol 0 · 2% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 5.96 vol pts (−3)"
           ]
         },
         {
@@ -11105,51 +11107,51 @@
           "delta": -0.237,
           "distancePct": 3.53,
           "cushionSigma": 0.74,
-          "probTouch": 0.58,
+          "probTouch": 0.578,
           "probProfit": 0.763,
-          "conviction": 36,
+          "conviction": 41,
           "band": "LOW",
-          "edge": 21.15,
-          "edgePct": 0.0041,
-          "fair": 586.1,
-          "pProfit": 0.758,
-          "cushionSigmaF": 0.61,
-          "probTouchF": 0.536,
-          "tailReliance": 0.03,
+          "edge": 51.41,
+          "edgePct": 0.01,
+          "fair": 555.84,
+          "pProfit": 0.764,
+          "cushionSigmaF": 0.62,
+          "probTouchF": 0.527,
+          "tailReliance": 0.08,
           "empirical": true,
-          "cvar": -5050.15,
-          "worst": -11451.81,
+          "cvar": -4865.86,
+          "worst": -9919.1,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.1,
+              "s": 0.25,
               "weight": 0.267,
-              "reading": "0.41% of margin (fair ₹586.1)",
+              "reading": "1% of margin (fair ₹555.84)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.24,
+              "s": 0.27,
               "weight": 0.2,
-              "reading": "IV 17.7% vs forecast RV 15.8% (1.12×)",
+              "reading": "IV 17.7% vs forecast RV 15.6% (1.14×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.3,
+              "s": 0.31,
               "weight": 0.144,
-              "reading": "0.61σ away on forecast vol",
+              "reading": "0.62σ away on forecast vol",
               "present": true
             },
             {
@@ -11157,7 +11159,7 @@
               "label": "Path safety to expiry",
               "s": 0.43,
               "weight": 0.111,
-              "reading": "P(touch) 54% · 63% stressed",
+              "reading": "P(touch) 53% · 63% stressed",
               "present": true
             },
             {
@@ -11178,101 +11180,7 @@
             }
           ],
           "notes": [
-            "put smirk 5.96 vol pts (−2)"
-          ]
-        },
-        {
-          "strike": 61200,
-          "type": "PE",
-          "ltp": 452.8,
-          "mark": 452.8,
-          "markSource": "ltp",
-          "iv": 0.1818,
-          "oi": 660,
-          "volume": 240,
-          "oiLots": 660,
-          "spreadPct": 0.015,
-          "ivZ": 1,
-          "quoteQuality": 0.67,
-          "bid": 444.05,
-          "ask": 450.75,
-          "delta": -0.186,
-          "distancePct": 4.77,
-          "cushionSigma": 1.01,
-          "probTouch": 0.463,
-          "probProfit": 0.814,
-          "conviction": 36,
-          "band": "LOW",
-          "edge": 35.12,
-          "edgePct": 0.0068,
-          "fair": 417.68,
-          "pProfit": 0.816,
-          "cushionSigmaF": 0.82,
-          "probTouchF": 0.399,
-          "tailReliance": 0.08,
-          "empirical": true,
-          "cvar": -4404.6,
-          "worst": -10806.26,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.17,
-              "weight": 0.267,
-              "reading": "0.68% of margin (fair ₹417.68)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.3,
-              "weight": 0.2,
-              "reading": "IV 18.2% vs forecast RV 15.8% (1.15×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.68,
-              "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.41,
-              "weight": 0.144,
-              "reading": "0.82σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.55,
-              "weight": 0.111,
-              "reading": "P(touch) 40% · 52% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 0.46,
-              "weight": 0.111,
-              "reading": "OI +660 (660 lots) · vol +240 · 2% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 5.96 vol pts (−2)"
+            "put smirk 5.96 vol pts (−3)"
           ]
         },
         {
@@ -11293,59 +11201,59 @@
           "delta": -0.198,
           "distancePct": 4.46,
           "cushionSigma": 0.94,
-          "probTouch": 0.492,
+          "probTouch": 0.489,
           "probProfit": 0.802,
-          "conviction": 35,
+          "conviction": 40,
           "band": "LOW",
-          "edge": 35.67,
-          "edgePct": 0.0069,
-          "fair": 455.63,
-          "pProfit": 0.804,
-          "cushionSigmaF": 0.77,
-          "probTouchF": 0.431,
-          "tailReliance": 0.07,
+          "edge": 61.14,
+          "edgePct": 0.0119,
+          "fair": 430.16,
+          "pProfit": 0.815,
+          "cushionSigmaF": 0.79,
+          "probTouchF": 0.421,
+          "tailReliance": 0.12,
           "empirical": true,
-          "cvar": -4566.1,
-          "worst": -10967.76,
+          "cvar": -4381.81,
+          "worst": -9435.05,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.17,
+              "s": 0.3,
               "weight": 0.267,
-              "reading": "0.69% of margin (fair ₹455.63)",
+              "reading": "1.19% of margin (fair ₹430.16)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.29,
+              "s": 0.33,
               "weight": 0.2,
-              "reading": "IV 18.1% vs forecast RV 15.8% (1.15×)",
+              "reading": "IV 18.1% vs forecast RV 15.6% (1.16×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.38,
+              "s": 0.39,
               "weight": 0.144,
-              "reading": "0.77σ away on forecast vol",
+              "reading": "0.79σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.52,
+              "s": 0.53,
               "weight": 0.111,
-              "reading": "P(touch) 43% · 54% stressed",
+              "reading": "P(touch) 42% · 54% stressed",
               "present": true
             },
             {
@@ -11366,80 +11274,80 @@
             }
           ],
           "notes": [
-            "put smirk 5.96 vol pts (−2)"
+            "put smirk 5.96 vol pts (−3)"
           ]
         },
         {
-          "strike": 61100,
+          "strike": 61200,
           "type": "PE",
-          "ltp": 429.25,
-          "mark": 429.25,
+          "ltp": 452.8,
+          "mark": 452.8,
           "markSource": "ltp",
-          "iv": 0.1813,
-          "oi": 420,
+          "iv": 0.1818,
+          "oi": 660,
           "volume": 240,
-          "oiLots": 420,
-          "spreadPct": 0.01,
+          "oiLots": 660,
+          "spreadPct": 0.015,
           "ivZ": 1,
-          "quoteQuality": 0.65,
-          "bid": 427.55,
-          "ask": 431.95,
-          "delta": -0.178,
-          "distancePct": 4.93,
-          "cushionSigma": 1.04,
-          "probTouch": 0.446,
-          "probProfit": 0.822,
-          "conviction": 35,
+          "quoteQuality": 0.67,
+          "bid": 444.05,
+          "ask": 450.75,
+          "delta": -0.186,
+          "distancePct": 4.77,
+          "cushionSigma": 1.01,
+          "probTouch": 0.46,
+          "probProfit": 0.814,
+          "conviction": 40,
           "band": "LOW",
-          "edge": 29.55,
-          "edgePct": 0.0057,
-          "fair": 399.7,
-          "pProfit": 0.824,
-          "cushionSigmaF": 0.85,
-          "probTouchF": 0.383,
-          "tailReliance": 0.07,
+          "edge": 58.24,
+          "edgePct": 0.0113,
+          "fair": 394.56,
+          "pProfit": 0.828,
+          "cushionSigmaF": 0.84,
+          "probTouchF": 0.389,
+          "tailReliance": 0.13,
           "empirical": true,
-          "cvar": -4328.15,
-          "worst": -10729.81,
+          "cvar": -4220.31,
+          "worst": -9273.55,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.14,
+              "s": 0.28,
               "weight": 0.267,
-              "reading": "0.57% of margin (fair ₹399.7)",
+              "reading": "1.13% of margin (fair ₹394.56)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.29,
+              "s": 0.33,
               "weight": 0.2,
-              "reading": "IV 18.1% vs forecast RV 15.8% (1.15×)",
+              "reading": "IV 18.2% vs forecast RV 15.6% (1.17×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.43,
+              "s": 0.42,
               "weight": 0.144,
-              "reading": "0.85σ away on forecast vol",
+              "reading": "0.84σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.57,
+              "s": 0.56,
               "weight": 0.111,
-              "reading": "P(touch) 38% · 50% stressed",
+              "reading": "P(touch) 39% · 51% stressed",
               "present": true
             },
             {
@@ -11453,14 +11361,14 @@
             {
               "key": "liquidity",
               "label": "Strike liquidity",
-              "s": 0.42,
+              "s": 0.46,
               "weight": 0.111,
-              "reading": "OI +420 (420 lots) · vol +240 · 1% wide",
+              "reading": "OI +660 (660 lots) · vol +240 · 2% wide",
               "present": true
             }
           ],
           "notes": [
-            "put smirk 5.96 vol pts (−2)"
+            "put smirk 5.96 vol pts (−3)"
           ]
         },
         {
@@ -11481,59 +11389,59 @@
           "delta": -0.224,
           "distancePct": 3.84,
           "cushionSigma": 0.81,
-          "probTouch": 0.55,
+          "probTouch": 0.548,
           "probProfit": 0.776,
-          "conviction": 34,
+          "conviction": 39,
           "band": "LOW",
-          "edge": 28.61,
-          "edgePct": 0.0056,
-          "fair": 539.54,
-          "pProfit": 0.776,
-          "cushionSigmaF": 0.66,
-          "probTouchF": 0.499,
-          "tailReliance": 0.05,
+          "edge": 57.52,
+          "edgePct": 0.0112,
+          "fair": 510.63,
+          "pProfit": 0.784,
+          "cushionSigmaF": 0.68,
+          "probTouchF": 0.49,
+          "tailReliance": 0.1,
           "empirical": true,
-          "cvar": -4889.25,
-          "worst": -11290.91,
+          "cvar": -4704.96,
+          "worst": -9758.2,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.14,
+              "s": 0.28,
               "weight": 0.267,
-              "reading": "0.56% of margin (fair ₹539.54)",
+              "reading": "1.12% of margin (fair ₹510.63)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.26,
+              "s": 0.3,
               "weight": 0.2,
-              "reading": "IV 17.9% vs forecast RV 15.8% (1.13×)",
+              "reading": "IV 17.9% vs forecast RV 15.6% (1.15×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.33,
+              "s": 0.34,
               "weight": 0.144,
-              "reading": "0.66σ away on forecast vol",
+              "reading": "0.68σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.46,
+              "s": 0.47,
               "weight": 0.111,
-              "reading": "P(touch) 50% · 60% stressed",
+              "reading": "P(touch) 49% · 60% stressed",
               "present": true
             },
             {
@@ -11550,100 +11458,6 @@
               "s": 0.61,
               "weight": 0.111,
               "reading": "OI +2k (1590 lots) · vol +750 · 1% wide",
-              "present": true
-            }
-          ],
-          "notes": [
-            "put smirk 5.96 vol pts (−2)"
-          ]
-        },
-        {
-          "strike": 61600,
-          "type": "PE",
-          "ltp": 518,
-          "mark": 518,
-          "markSource": "ltp",
-          "iv": 0.1786,
-          "oi": 900,
-          "volume": 900,
-          "oiLots": 900,
-          "spreadPct": 0.014,
-          "ivZ": 1,
-          "quoteQuality": 0.75,
-          "bid": 518.75,
-          "ask": 526,
-          "delta": -0.209,
-          "distancePct": 4.15,
-          "cushionSigma": 0.87,
-          "probTouch": 0.517,
-          "probProfit": 0.791,
-          "conviction": 34,
-          "band": "LOW",
-          "edge": 22.01,
-          "edgePct": 0.0043,
-          "fair": 495.99,
-          "pProfit": 0.79,
-          "cushionSigmaF": 0.72,
-          "probTouchF": 0.465,
-          "tailReliance": 0.04,
-          "empirical": true,
-          "cvar": -4739.4,
-          "worst": -11141.06,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0.11,
-              "weight": 0.267,
-              "reading": "0.43% of margin (fair ₹495.99)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0.26,
-              "weight": 0.2,
-              "reading": "IV 17.9% vs forecast RV 15.8% (1.13×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.68,
-              "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.36,
-              "weight": 0.144,
-              "reading": "0.72σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.49,
-              "weight": 0.111,
-              "reading": "P(touch) 46% · 57% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 0.57,
-              "weight": 0.111,
-              "reading": "OI +900 (900 lots) · vol +900 · 1% wide",
               "present": true
             }
           ],
@@ -11669,59 +11483,59 @@
           "delta": -0.19,
           "distancePct": 4.61,
           "cushionSigma": 0.97,
-          "probTouch": 0.474,
+          "probTouch": 0.472,
           "probProfit": 0.81,
-          "conviction": 34,
+          "conviction": 39,
           "band": "LOW",
-          "edge": 27.32,
-          "edgePct": 0.0053,
-          "fair": 436.38,
-          "pProfit": 0.81,
-          "cushionSigmaF": 0.8,
-          "probTouchF": 0.415,
-          "tailReliance": 0.06,
+          "edge": 51.7,
+          "edgePct": 0.0101,
+          "fair": 412,
+          "pProfit": 0.822,
+          "cushionSigmaF": 0.81,
+          "probTouchF": 0.405,
+          "tailReliance": 0.11,
           "empirical": true,
-          "cvar": -4493.7,
-          "worst": -10895.36,
+          "cvar": -4309.41,
+          "worst": -9362.65,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.13,
+              "s": 0.25,
               "weight": 0.267,
-              "reading": "0.53% of margin (fair ₹436.38)",
+              "reading": "1.01% of margin (fair ₹412)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.28,
+              "s": 0.32,
               "weight": 0.2,
-              "reading": "IV 18% vs forecast RV 15.8% (1.14×)",
+              "reading": "IV 18% vs forecast RV 15.6% (1.16×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.4,
+              "s": 0.41,
               "weight": 0.144,
-              "reading": "0.8σ away on forecast vol",
+              "reading": "0.81σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.54,
+              "s": 0.55,
               "weight": 0.111,
-              "reading": "P(touch) 41% · 53% stressed",
+              "reading": "P(touch) 40% · 52% stressed",
               "present": true
             },
             {
@@ -11738,6 +11552,100 @@
               "s": 0.43,
               "weight": 0.111,
               "reading": "OI +480 (480 lots) · vol +210 · 1% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 5.96 vol pts (−2)"
+          ]
+        },
+        {
+          "strike": 61100,
+          "type": "PE",
+          "ltp": 429.25,
+          "mark": 429.25,
+          "markSource": "ltp",
+          "iv": 0.1813,
+          "oi": 420,
+          "volume": 240,
+          "oiLots": 420,
+          "spreadPct": 0.01,
+          "ivZ": 1,
+          "quoteQuality": 0.65,
+          "bid": 427.55,
+          "ask": 431.95,
+          "delta": -0.178,
+          "distancePct": 4.93,
+          "cushionSigma": 1.04,
+          "probTouch": 0.444,
+          "probProfit": 0.822,
+          "conviction": 39,
+          "band": "LOW",
+          "edge": 51.52,
+          "edgePct": 0.01,
+          "fair": 377.73,
+          "pProfit": 0.835,
+          "cushionSigmaF": 0.87,
+          "probTouchF": 0.373,
+          "tailReliance": 0.12,
+          "empirical": true,
+          "cvar": -4143.86,
+          "worst": -9197.1,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.25,
+              "weight": 0.267,
+              "reading": "1% of margin (fair ₹377.73)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.33,
+              "weight": 0.2,
+              "reading": "IV 18.1% vs forecast RV 15.6% (1.16×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.69,
+              "weight": 0.167,
+              "reading": "BULLISH +4.8 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.43,
+              "weight": 0.144,
+              "reading": "0.87σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.58,
+              "weight": 0.111,
+              "reading": "P(touch) 37% · 49% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.42,
+              "weight": 0.111,
+              "reading": "OI +420 (420 lots) · vol +240 · 1% wide",
               "present": true
             }
           ],
@@ -11763,51 +11671,51 @@
           "delta": -0.216,
           "distancePct": 3.99,
           "cushionSigma": 0.84,
-          "probTouch": 0.533,
+          "probTouch": 0.53,
           "probProfit": 0.784,
-          "conviction": 33,
+          "conviction": 38,
           "band": "LOW",
-          "edge": 22.66,
-          "edgePct": 0.0044,
-          "fair": 517.34,
-          "pProfit": 0.783,
-          "cushionSigmaF": 0.69,
-          "probTouchF": 0.482,
-          "tailReliance": 0.04,
+          "edge": 50.6,
+          "edgePct": 0.0098,
+          "fair": 489.4,
+          "pProfit": 0.791,
+          "cushionSigmaF": 0.7,
+          "probTouchF": 0.472,
+          "tailReliance": 0.09,
           "empirical": true,
-          "cvar": -4817.4,
-          "worst": -11219.06,
+          "cvar": -4633.11,
+          "worst": -9686.35,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.11,
+              "s": 0.25,
               "weight": 0.267,
-              "reading": "0.44% of margin (fair ₹517.34)",
+              "reading": "0.98% of margin (fair ₹489.4)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.26,
+              "s": 0.29,
               "weight": 0.2,
-              "reading": "IV 17.8% vs forecast RV 15.8% (1.13×)",
+              "reading": "IV 17.8% vs forecast RV 15.6% (1.15×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.34,
+              "s": 0.35,
               "weight": 0.144,
-              "reading": "0.69σ away on forecast vol",
+              "reading": "0.7σ away on forecast vol",
               "present": true
             },
             {
@@ -11815,7 +11723,7 @@
               "label": "Path safety to expiry",
               "s": 0.48,
               "weight": 0.111,
-              "reading": "P(touch) 48% · 59% stressed",
+              "reading": "P(touch) 47% · 58% stressed",
               "present": true
             },
             {
@@ -11832,6 +11740,100 @@
               "s": 0.53,
               "weight": 0.111,
               "reading": "OI +930 (930 lots) · vol +390 · 1% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "put smirk 5.96 vol pts (−2)"
+          ]
+        },
+        {
+          "strike": 61600,
+          "type": "PE",
+          "ltp": 518,
+          "mark": 518,
+          "markSource": "ltp",
+          "iv": 0.1786,
+          "oi": 900,
+          "volume": 900,
+          "oiLots": 900,
+          "spreadPct": 0.014,
+          "ivZ": 1,
+          "quoteQuality": 0.75,
+          "bid": 518.75,
+          "ask": 526,
+          "delta": -0.209,
+          "distancePct": 4.15,
+          "cushionSigma": 0.87,
+          "probTouch": 0.514,
+          "probProfit": 0.791,
+          "conviction": 38,
+          "band": "LOW",
+          "edge": 49.1,
+          "edgePct": 0.0096,
+          "fair": 468.9,
+          "pProfit": 0.799,
+          "cushionSigmaF": 0.73,
+          "probTouchF": 0.455,
+          "tailReliance": 0.09,
+          "empirical": true,
+          "cvar": -4555.11,
+          "worst": -9608.35,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0.24,
+              "weight": 0.267,
+              "reading": "0.96% of margin (fair ₹468.9)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0.29,
+              "weight": 0.2,
+              "reading": "IV 17.9% vs forecast RV 15.6% (1.15×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.69,
+              "weight": 0.167,
+              "reading": "BULLISH +4.8 · sell PE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.37,
+              "weight": 0.144,
+              "reading": "0.73σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.5,
+              "weight": 0.111,
+              "reading": "P(touch) 45% · 57% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 0.57,
+              "weight": 0.111,
+              "reading": "OI +900 (900 lots) · vol +900 · 1% wide",
               "present": true
             }
           ],
@@ -11857,59 +11859,59 @@
           "delta": -0.244,
           "distancePct": 3.37,
           "cushionSigma": 0.71,
-          "probTouch": 0.595,
+          "probTouch": 0.593,
           "probProfit": 0.756,
-          "conviction": 31,
+          "conviction": 36,
           "band": "LOW",
-          "edge": 12.27,
-          "edgePct": 0.0024,
-          "fair": 610.78,
-          "pProfit": 0.749,
-          "cushionSigmaF": 0.58,
-          "probTouchF": 0.554,
-          "tailReliance": 0.02,
+          "edge": 43.1,
+          "edgePct": 0.0084,
+          "fair": 579.95,
+          "pProfit": 0.756,
+          "cushionSigmaF": 0.59,
+          "probTouchF": 0.545,
+          "tailReliance": 0.07,
           "empirical": true,
-          "cvar": -5134.35,
-          "worst": -11536.01,
+          "cvar": -4950.06,
+          "worst": -10003.3,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.06,
+              "s": 0.21,
               "weight": 0.267,
-              "reading": "0.24% of margin (fair ₹610.78)",
+              "reading": "0.84% of margin (fair ₹579.95)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.23,
+              "s": 0.26,
               "weight": 0.2,
-              "reading": "IV 17.6% vs forecast RV 15.8% (1.11×)",
+              "reading": "IV 17.6% vs forecast RV 15.6% (1.13×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.68,
+              "s": 0.69,
               "weight": 0.167,
-              "reading": "BULLISH +4.4 · sell PE",
+              "reading": "BULLISH +4.8 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.29,
+              "s": 0.3,
               "weight": 0.144,
-              "reading": "0.58σ away on forecast vol",
+              "reading": "0.59σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.41,
+              "s": 0.42,
               "weight": 0.111,
-              "reading": "P(touch) 55% · 65% stressed",
+              "reading": "P(touch) 55% · 64% stressed",
               "present": true
             },
             {
@@ -15693,8 +15695,8 @@
         }
       ],
       "verdict": {
-        "score": 4.4,
-        "confidence": 0.8,
+        "score": 4.8,
+        "confidence": 0.81,
         "verdict": "BULLISH",
         "structure": "Sell put / put spread below support",
         "factors": [
@@ -15703,15 +15705,15 @@
             "label": "Price vs 20/50-EMA",
             "s": 1,
             "weight": 0.2,
-            "reading": "20-EMA 62437 · 50-EMA 59896",
+            "reading": "20-EMA 62611 · 50-EMA 60067",
             "present": true
           },
           {
             "key": "momentum",
             "label": "Momentum (5d/20d)",
-            "s": 0.08,
+            "s": 0.46,
             "weight": 0.15,
-            "reading": "5d -0.8% · 20d 7.6%",
+            "reading": "5d 0.2% · 20d 7.6%",
             "present": true
           },
           {
@@ -15749,9 +15751,9 @@
           {
             "key": "vixSig",
             "label": "VIX trend (inverse)",
-            "s": 0.5,
+            "s": 0.34,
             "weight": 0.1,
-            "reading": "VIX 5d -7.4%",
+            "reading": "VIX 5d -5.1%",
             "present": true
           },
           {
@@ -15768,8 +15770,8 @@
     "2027-02-23": {
       "label": "monthly",
       "date": "2027-02-23",
-      "dte": 78,
-      "tYears": 0.21336,
+      "dte": 77,
+      "tYears": 0.21181,
       "metrics": {
         "pcrOi": 1.58,
         "pcrVolume": 1.1,
@@ -15814,11 +15816,11 @@
         "atmIv": 0.1901,
         "ivRank": null,
         "ivPercentile": null,
-        "rv20": 0.1871,
-        "rv60": 0.1631,
-        "rv120": 0.1425,
-        "sigmaForecast": 0.1533,
-        "vrp": 1.24,
+        "rv20": 0.1797,
+        "rv60": 0.1637,
+        "rv120": 0.141,
+        "sigmaForecast": 0.1512,
+        "vrp": 1.26,
         "gapShare": 0.205,
         "cpIvSpread": -4.31,
         "smirk": 0.78,
@@ -15852,59 +15854,59 @@
           "delta": -0.125,
           "distancePct": 8.19,
           "cushionSigma": 1.15,
-          "probTouch": 0.349,
+          "probTouch": 0.347,
           "probProfit": 0.875,
-          "conviction": 53,
+          "conviction": 58,
           "band": "MEDIUM",
-          "edge": 81.67,
-          "edgePct": 0.0159,
-          "fair": 304.58,
-          "pProfit": 0.882,
-          "cushionSigmaF": 1.16,
-          "probTouchF": 0.227,
-          "tailReliance": 0.21,
+          "edge": 112.39,
+          "edgePct": 0.0219,
+          "fair": 273.86,
+          "pProfit": 0.891,
+          "cushionSigmaF": 1.18,
+          "probTouchF": 0.219,
+          "tailReliance": 0.29,
           "empirical": true,
-          "cvar": -4214.71,
-          "worst": -12833.84,
+          "cvar": -3911.65,
+          "worst": -11513.59,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.4,
+              "s": 0.55,
               "weight": 0.267,
-              "reading": "1.59% of margin (fair ₹304.58)",
+              "reading": "2.19% of margin (fair ₹273.86)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.58,
+              "s": 0.61,
               "weight": 0.2,
-              "reading": "IV 19.8% vs forecast RV 15.3% (1.29×)",
+              "reading": "IV 19.8% vs forecast RV 15.1% (1.31×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.66,
+              "s": 0.68,
               "weight": 0.167,
-              "reading": "BULLISH +4 · sell PE",
+              "reading": "BULLISH +4.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.58,
+              "s": 0.59,
               "weight": 0.144,
-              "reading": "1.16σ away on forecast vol",
+              "reading": "1.18σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.72,
+              "s": 0.73,
               "weight": 0.111,
-              "reading": "P(touch) 23% · 35% stressed",
+              "reading": "P(touch) 22% · 34% stressed",
               "present": true
             },
             {
@@ -15924,7 +15926,9 @@
               "present": true
             }
           ],
-          "notes": []
+          "notes": [
+            "backwardation 0.68 vol pts (−1)"
+          ]
         },
         {
           "strike": 58000,
@@ -15944,51 +15948,51 @@
           "delta": -0.092,
           "distancePct": 9.75,
           "cushionSigma": 1.36,
-          "probTouch": 0.262,
+          "probTouch": 0.26,
           "probProfit": 0.908,
-          "conviction": 53,
+          "conviction": 57,
           "band": "MEDIUM",
-          "edge": 62.12,
-          "edgePct": 0.0121,
-          "fair": 202.88,
-          "pProfit": 0.916,
-          "cushionSigmaF": 1.38,
-          "probTouchF": 0.147,
-          "tailReliance": 0.23,
+          "edge": 84.4,
+          "edgePct": 0.0164,
+          "fair": 180.6,
+          "pProfit": 0.922,
+          "cushionSigmaF": 1.4,
+          "probTouchF": 0.14,
+          "tailReliance": 0.32,
           "empirical": true,
-          "cvar": -3335.96,
-          "worst": -11955.09,
+          "cvar": -3032.9,
+          "worst": -10634.84,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.3,
+              "s": 0.41,
               "weight": 0.267,
-              "reading": "1.21% of margin (fair ₹202.88)",
+              "reading": "1.64% of margin (fair ₹180.6)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.58,
+              "s": 0.62,
               "weight": 0.2,
-              "reading": "IV 19.8% vs forecast RV 15.3% (1.29×)",
+              "reading": "IV 19.8% vs forecast RV 15.1% (1.31×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.66,
+              "s": 0.68,
               "weight": 0.167,
-              "reading": "BULLISH +4 · sell PE",
+              "reading": "BULLISH +4.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.69,
+              "s": 0.7,
               "weight": 0.144,
-              "reading": "1.38σ away on forecast vol",
+              "reading": "1.4σ away on forecast vol",
               "present": true
             },
             {
@@ -15996,7 +16000,7 @@
               "label": "Path safety to expiry",
               "s": 0.81,
               "weight": 0.111,
-              "reading": "P(touch) 15% · 27% stressed",
+              "reading": "P(touch) 14% · 26% stressed",
               "present": true
             },
             {
@@ -16016,7 +16020,9 @@
               "present": true
             }
           ],
-          "notes": []
+          "notes": [
+            "backwardation 0.68 vol pts (−1)"
+          ]
         },
         {
           "strike": 60000,
@@ -16036,59 +16042,59 @@
           "delta": -0.161,
           "distancePct": 6.64,
           "cushionSigma": 0.93,
-          "probTouch": 0.435,
+          "probTouch": 0.434,
           "probProfit": 0.839,
-          "conviction": 49,
-          "band": "LOW",
-          "edge": 54.27,
-          "edgePct": 0.0106,
-          "fair": 444.73,
-          "pProfit": 0.839,
-          "cushionSigmaF": 0.94,
-          "probTouchF": 0.332,
-          "tailReliance": 0.11,
+          "conviction": 56,
+          "band": "MEDIUM",
+          "edge": 94.47,
+          "edgePct": 0.0184,
+          "fair": 404.53,
+          "pProfit": 0.846,
+          "cushionSigmaF": 0.95,
+          "probTouchF": 0.324,
+          "tailReliance": 0.19,
           "empirical": true,
-          "cvar": -5101.96,
-          "worst": -13721.09,
+          "cvar": -4798.9,
+          "worst": -12400.84,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.27,
+              "s": 0.46,
               "weight": 0.267,
-              "reading": "1.06% of margin (fair ₹444.73)",
+              "reading": "1.84% of margin (fair ₹404.53)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.49,
+              "s": 0.52,
               "weight": 0.2,
-              "reading": "IV 19.1% vs forecast RV 15.3% (1.24×)",
+              "reading": "IV 19.1% vs forecast RV 15.1% (1.26×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.66,
+              "s": 0.68,
               "weight": 0.167,
-              "reading": "BULLISH +4 · sell PE",
+              "reading": "BULLISH +4.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.47,
+              "s": 0.48,
               "weight": 0.144,
-              "reading": "0.94σ away on forecast vol",
+              "reading": "0.95σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.62,
+              "s": 0.63,
               "weight": 0.111,
-              "reading": "P(touch) 33% · 46% stressed",
+              "reading": "P(touch) 32% · 45% stressed",
               "present": true
             },
             {
@@ -16108,7 +16114,9 @@
               "present": true
             }
           ],
-          "notes": []
+          "notes": [
+            "backwardation 0.68 vol pts (−1)"
+          ]
         },
         {
           "strike": 61500,
@@ -16128,51 +16136,51 @@
           "delta": -0.237,
           "distancePct": 4.3,
           "cushionSigma": 0.6,
-          "probTouch": 0.615,
+          "probTouch": 0.614,
           "probProfit": 0.763,
-          "conviction": 45,
-          "band": "LOW",
-          "edge": 85.99,
-          "edgePct": 0.0167,
-          "fair": 744.01,
-          "pProfit": 0.757,
-          "cushionSigmaF": 0.61,
-          "probTouchF": 0.534,
-          "tailReliance": 0.1,
+          "conviction": 53,
+          "band": "MEDIUM",
+          "edge": 139.45,
+          "edgePct": 0.0271,
+          "fair": 690.55,
+          "pProfit": 0.768,
+          "cushionSigmaF": 0.62,
+          "probTouchF": 0.527,
+          "tailReliance": 0.17,
           "empirical": true,
-          "cvar": -6270.96,
-          "worst": -14890.09,
+          "cvar": -5967.9,
+          "worst": -13569.84,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.42,
+              "s": 0.68,
               "weight": 0.267,
-              "reading": "1.67% of margin (fair ₹744.01)",
+              "reading": "2.71% of margin (fair ₹690.55)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.47,
+              "s": 0.51,
               "weight": 0.2,
-              "reading": "IV 19% vs forecast RV 15.3% (1.24×)",
+              "reading": "IV 19% vs forecast RV 15.1% (1.25×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.66,
+              "s": 0.68,
               "weight": 0.167,
-              "reading": "BULLISH +4 · sell PE",
+              "reading": "BULLISH +4.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.3,
+              "s": 0.31,
               "weight": 0.144,
-              "reading": "0.61σ away on forecast vol",
+              "reading": "0.62σ away on forecast vol",
               "present": true
             },
             {
@@ -16220,59 +16228,59 @@
           "delta": -0.139,
           "distancePct": 7.42,
           "cushionSigma": 1.04,
-          "probTouch": 0.382,
+          "probTouch": 0.381,
           "probProfit": 0.861,
-          "conviction": 43,
+          "conviction": 49,
           "band": "LOW",
-          "edge": 54.17,
-          "edgePct": 0.0105,
-          "fair": 369.08,
-          "pProfit": 0.86,
-          "cushionSigmaF": 1.05,
-          "probTouchF": 0.277,
-          "tailReliance": 0.13,
+          "edge": 89.76,
+          "edgePct": 0.0175,
+          "fair": 333.49,
+          "pProfit": 0.869,
+          "cushionSigmaF": 1.07,
+          "probTouchF": 0.268,
+          "tailReliance": 0.21,
           "empirical": true,
-          "cvar": -4677.71,
-          "worst": -13296.84,
+          "cvar": -4374.65,
+          "worst": -11976.59,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.26,
+              "s": 0.44,
               "weight": 0.267,
-              "reading": "1.05% of margin (fair ₹369.08)",
+              "reading": "1.75% of margin (fair ₹333.49)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.49,
+              "s": 0.53,
               "weight": 0.2,
-              "reading": "IV 19.1% vs forecast RV 15.3% (1.25×)",
+              "reading": "IV 19.1% vs forecast RV 15.1% (1.26×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.66,
+              "s": 0.68,
               "weight": 0.167,
-              "reading": "BULLISH +4 · sell PE",
+              "reading": "BULLISH +4.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.52,
+              "s": 0.53,
               "weight": 0.144,
-              "reading": "1.05σ away on forecast vol",
+              "reading": "1.07σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.67,
+              "s": 0.68,
               "weight": 0.111,
-              "reading": "P(touch) 28% · 40% stressed",
+              "reading": "P(touch) 27% · 39% stressed",
               "present": true
             },
             {
@@ -16312,59 +16320,59 @@
           "delta": -0.203,
           "distancePct": 5.08,
           "cushionSigma": 0.71,
-          "probTouch": 0.542,
+          "probTouch": 0.54,
           "probProfit": 0.797,
-          "conviction": 40,
+          "conviction": 47,
           "band": "LOW",
-          "edge": 31.54,
-          "edgePct": 0.0061,
-          "fair": 630.91,
-          "pProfit": 0.79,
-          "cushionSigmaF": 0.72,
-          "probTouchF": 0.461,
-          "tailReliance": 0.05,
+          "edge": 79.97,
+          "edgePct": 0.0156,
+          "fair": 582.48,
+          "pProfit": 0.798,
+          "cushionSigmaF": 0.73,
+          "probTouchF": 0.454,
+          "tailReliance": 0.12,
           "empirical": true,
-          "cvar": -5938.51,
-          "worst": -14557.64,
+          "cvar": -5635.45,
+          "worst": -13237.39,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.15,
+              "s": 0.39,
               "weight": 0.267,
-              "reading": "0.61% of margin (fair ₹630.91)",
+              "reading": "1.56% of margin (fair ₹582.48)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.41,
+              "s": 0.45,
               "weight": 0.2,
-              "reading": "IV 18.5% vs forecast RV 15.3% (1.21×)",
+              "reading": "IV 18.5% vs forecast RV 15.1% (1.22×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.66,
+              "s": 0.68,
               "weight": 0.167,
-              "reading": "BULLISH +4 · sell PE",
+              "reading": "BULLISH +4.5 · sell PE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.36,
+              "s": 0.37,
               "weight": 0.144,
-              "reading": "0.72σ away on forecast vol",
+              "reading": "0.73σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.49,
+              "s": 0.5,
               "weight": 0.111,
-              "reading": "P(touch) 46% · 57% stressed",
+              "reading": "P(touch) 45% · 56% stressed",
               "present": true
             },
             {
@@ -16404,59 +16412,59 @@
           "delta": 0.186,
           "distancePct": 8.92,
           "cushionSigma": 1.25,
-          "probTouch": 0.26,
+          "probTouch": 0.258,
           "probProfit": 0.814,
-          "conviction": 38,
+          "conviction": 40,
           "band": "LOW",
-          "edge": 35.12,
-          "edgePct": 0.0068,
-          "fair": 450.88,
-          "pProfit": 0.863,
-          "cushionSigmaF": 1.26,
-          "probTouchF": 0.227,
-          "tailReliance": 0.07,
+          "edge": 47.02,
+          "edgePct": 0.0091,
+          "fair": 438.98,
+          "pProfit": 0.869,
+          "cushionSigmaF": 1.28,
+          "probTouchF": 0.219,
+          "tailReliance": 0.1,
           "empirical": true,
-          "cvar": -5913.72,
-          "worst": -18765.86,
+          "cvar": -5791.44,
+          "worst": -20832.88,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.17,
+              "s": 0.23,
               "weight": 0.267,
-              "reading": "0.68% of margin (fair ₹450.88)",
+              "reading": "0.91% of margin (fair ₹438.98)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.14,
+              "s": 0.17,
               "weight": 0.2,
-              "reading": "IV 16.4% vs forecast RV 15.3% (1.07×)",
+              "reading": "IV 16.4% vs forecast RV 15.1% (1.09×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.34,
+              "s": 0.32,
               "weight": 0.167,
-              "reading": "BULLISH +4 · sell CE",
+              "reading": "BULLISH +4.5 · sell CE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.63,
+              "s": 0.64,
               "weight": 0.144,
-              "reading": "1.26σ away on forecast vol",
+              "reading": "1.28σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.72,
+              "s": 0.73,
               "weight": 0.111,
-              "reading": "P(touch) 23% · 35% stressed",
+              "reading": "P(touch) 22% · 34% stressed",
               "present": true
             },
             {
@@ -16496,59 +16504,59 @@
           "delta": 0.236,
           "distancePct": 7.37,
           "cushionSigma": 1.03,
-          "probTouch": 0.335,
+          "probTouch": 0.333,
           "probProfit": 0.764,
-          "conviction": 30,
+          "conviction": 33,
           "band": "LOW",
-          "edge": 31.76,
-          "edgePct": 0.0062,
-          "fair": 609.89,
-          "pProfit": 0.818,
-          "cushionSigmaF": 1.04,
-          "probTouchF": 0.315,
-          "tailReliance": 0.05,
+          "edge": 49.81,
+          "edgePct": 0.0097,
+          "fair": 591.84,
+          "pProfit": 0.824,
+          "cushionSigmaF": 1.06,
+          "probTouchF": 0.307,
+          "tailReliance": 0.08,
           "empirical": true,
-          "cvar": -6758.07,
-          "worst": -19610.21,
+          "cvar": -6635.79,
+          "worst": -21677.23,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
-              "s": 0.16,
+              "s": 0.24,
               "weight": 0.267,
-              "reading": "0.62% of margin (fair ₹609.89)",
+              "reading": "0.97% of margin (fair ₹591.84)",
               "present": true
             },
             {
               "key": "vrp",
               "label": "IV vs forecast RV",
-              "s": 0.08,
+              "s": 0.11,
               "weight": 0.2,
-              "reading": "IV 16% vs forecast RV 15.3% (1.04×)",
+              "reading": "IV 16% vs forecast RV 15.1% (1.06×)",
               "present": true
             },
             {
               "key": "direction",
               "label": "Direction alignment",
-              "s": 0.34,
+              "s": 0.32,
               "weight": 0.167,
-              "reading": "BULLISH +4 · sell CE",
+              "reading": "BULLISH +4.5 · sell CE",
               "present": true
             },
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.52,
+              "s": 0.53,
               "weight": 0.144,
-              "reading": "1.04σ away on forecast vol",
+              "reading": "1.06σ away on forecast vol",
               "present": true
             },
             {
               "key": "survival",
               "label": "Path safety to expiry",
-              "s": 0.63,
+              "s": 0.64,
               "weight": 0.111,
-              "reading": "P(touch) 32% · 44% stressed",
+              "reading": "P(touch) 31% · 43% stressed",
               "present": true
             },
             {
@@ -17582,7 +17590,7 @@
         }
       ],
       "verdict": {
-        "score": 4,
+        "score": 4.5,
         "confidence": 0.79,
         "verdict": "BULLISH",
         "structure": "Sell put / put spread below support",
@@ -17592,15 +17600,15 @@
             "label": "Price vs 20/50-EMA",
             "s": 1,
             "weight": 0.2,
-            "reading": "20-EMA 62437 · 50-EMA 59896",
+            "reading": "20-EMA 62611 · 50-EMA 60067",
             "present": true
           },
           {
             "key": "momentum",
             "label": "Momentum (5d/20d)",
-            "s": 0.08,
+            "s": 0.46,
             "weight": 0.15,
-            "reading": "5d -0.8% · 20d 7.6%",
+            "reading": "5d 0.2% · 20d 7.6%",
             "present": true
           },
           {
@@ -17638,9 +17646,9 @@
           {
             "key": "vixSig",
             "label": "VIX trend (inverse)",
-            "s": 0.5,
+            "s": 0.34,
             "weight": 0.1,
-            "reading": "VIX 5d -7.4%",
+            "reading": "VIX 5d -5.1%",
             "present": true
           },
           {
@@ -18091,10 +18099,14 @@
     {
       "t": "2026-12-07",
       "v": 0.1669
+    },
+    {
+      "t": "2026-12-08",
+      "v": 0.1669
     }
   ],
   "verdict": {
-    "score": 1.1,
+    "score": 1.5,
     "confidence": 0.76,
     "verdict": "NEUTRAL",
     "structure": "Iron condor / short strangle (defined-risk)",
@@ -18104,15 +18116,15 @@
         "label": "Price vs 20/50-EMA",
         "s": 1,
         "weight": 0.2,
-        "reading": "20-EMA 62437 · 50-EMA 59896",
+        "reading": "20-EMA 62611 · 50-EMA 60067",
         "present": true
       },
       {
         "key": "momentum",
         "label": "Momentum (5d/20d)",
-        "s": 0.08,
+        "s": 0.46,
         "weight": 0.15,
-        "reading": "5d -0.8% · 20d 7.6%",
+        "reading": "5d 0.2% · 20d 7.6%",
         "present": true
       },
       {
@@ -18150,9 +18162,9 @@
       {
         "key": "vixSig",
         "label": "VIX trend (inverse)",
-        "s": 0.5,
+        "s": 0.34,
         "weight": 0.1,
-        "reading": "VIX 5d -7.4%",
+        "reading": "VIX 5d -5.1%",
         "present": true
       },
       {
@@ -18166,12 +18178,12 @@
     ]
   },
   "structure": {
-    "priceChgPct": 0.0023,
-    "oiChgPct": 0.2104,
-    "label": "Long buildup",
-    "bias": "bullish",
-    "strength": "strong",
-    "why": "Price rising with fresh open interest — new longs are entering; the up-move has conviction and fuel.",
-    "howToTrade": "Trend has backing — favour selling puts below support; risky to sell calls into strength."
+    "priceChgPct": 0,
+    "oiChgPct": -0.0014,
+    "label": "Indecisive",
+    "bias": "neutral",
+    "strength": "weak",
+    "why": "Price barely moved — no clear directional commitment from the day's flow.",
+    "howToTrade": "No structural edge — range-sell (condor/strangle) or stand aside for a signal."
   }
 }
