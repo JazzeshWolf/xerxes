@@ -1049,13 +1049,41 @@ function premSection(){
   var bySym={}; rows.filter(function(z){return !z.c.st}).forEach(function(z){var k=SYM[z.c.s];bySym[k]=(bySym[k]||0)+1});
   var top=Object.keys(bySym).sort(function(a,b){return bySym[b]-bySym[a]}).slice(0,4)
     .map(function(k){return k+' '+bySym[k]}).join(' · ');
+  /* the same yardsticks as the top of the page: broker margin (20% of notional), fills 9% under
+     the card price, Rs50 a leg; capital counted for the days each card actually held it */
+  var nT=withX.length, netSum=0, rupDays=0, pctSum=0;
+  withX.forEach(function(z){var bm=BROKER*z.r[CO.spot]*lot(z);
+    netSum+=z.x.rs*FILL-2*LEG; rupDays+=bm*Math.max(1,z.x.days); pctSum+=z.x.roi;});
+  var perMonth=rupDays?netSum/rupDays*100*30:0;
+  /* a Rs5L account taking the premium cards as they came: at most `pw` new cards a week (richest
+     ROM first on a day), 60% deployment cap, one lot each, margin freed on the exit date */
+  var lastMk=PREM.reduce(function(a,r){var l=r.prem.live;return l&&l.at>a?l.at:a},M.lastDay).slice(0,10);
+  function exitDate(z){var x=z.x; if(!x) return null;
+    if(x.how==='take') return x.when?x.when.slice(0,10):(x.d!=null?DAY[x.d]:lastMk);
+    if(x.how==='expiry') return EXP[z.c.e]; return lastMk;}
+  function walkPrem(pw){
+    var limit=CAP*0.6,used=0,open=[],wk={},pnl=0,n=0;
+    rows.filter(function(z){return z.x}).slice().sort(function(a,b){
+      return a.r.prem.at<b.r.prem.at?-1:a.r.prem.at>b.r.prem.at?1:b.r[CO.rom]-a.r[CO.rom]}).forEach(function(z){
+      var d=z.r.prem.at.slice(0,10);
+      for(var i=open.length-1;i>=0;i--) if(open[i].out<=d){used-=open[i].m;open.splice(i,1);}
+      var w=monday(d); if((wk[w]||0)>=pw) return;
+      var m=BROKER*z.r[CO.spot]*lot(z); if(used+m>limit) return;
+      used+=m; open.push({m:m,out:exitDate(z)}); wk[w]=(wk[w]||0)+1; n++; pnl+=z.x.rs*FILL-2*LEG;});
+    var months=Math.max(1,dayDiff(PREM[0].prem.at.slice(0,10),lastMk))/30.44, pm=pnl/CAP*100/months;
+    return {n:n,pnl:pnl,pm:pm,py:(Math.pow(1+pm/100,12)-1)*100,months:months};
+  }
+  var w1=walkPrem(1), w2=walkPrem(2);
   var cards=[
     {v:String(rows.length),k:'cards sent',x:PREM[0].prem.at.slice(0,10)+' to '+PREM[PREM.length-1].prem.at.slice(0,10)},
     {v:String(settled.length),k:'settled',x:(rows.length-settled.length)+' still open'},
     {v:String(took.length),k:'reached the '+F.take+'% take',x:'archived closes, the bot\'s snapshots or the live price'},
     {v:String(itm.length),k:'settled in the money',x:'if held to expiry',cls:itm.length?'flag':'okk'},
     {v:(rs<0?'−':'')+inr(Math.abs(rs)).replace('₹','₹'),k:'on one lot of each',x:pc(mg?rs/mg*100:0,2)+' of the margin they tie up',cls:rs<0?'flag':'okk'},
-    {v:String(losing.length),k:'losing at the latest mark',x:'open names: '+top,cls:losing.length?'flag':''}
+    {v:String(losing.length),k:'losing at the latest mark',x:'open names: '+top,cls:losing.length?'flag':''},
+    {v:pc(nT?pctSum/nT:0,2),k:'average per trade',x:inr(nT?netSum/nT:0)+' a lot after costs · '+nT+' cards with a result',cls:pctSum<0?'flag':'okk'},
+    {v:pc(w2.pm,2),k:'a month on a ₹5L account',x:'2 cards a week: '+inr(w2.pnl/w2.months)+' a month · '+w2.n+' cards taken · 1 a week: '+pc(w1.pm,2),cls:w2.pm<0?'flag':'okk'},
+    {v:pc(w2.py,0),k:'a year, compounded',x:'from the 2-a-week figure over '+w2.months.toFixed(1)+' months · capital in use earns '+pc(perMonth,1)+' a month',cls:w2.py<0?'flag':'okk'}
   ];
   document.getElementById('premstats').innerHTML=cards.map(function(c){
     return '<div class="stat '+(c.cls||'')+'"><div class="v">'+c.v+'</div><div class="k">'+c.k+'</div><div class="x">'+esc(c.x)+'</div></div>'}).join('');
