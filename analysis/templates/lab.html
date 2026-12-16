@@ -1015,6 +1015,12 @@ var PSORT={k:'sent',dir:-1};
 /* A card's result: archived closes first; where they run out (the archive's last close, or
    lost days), the bot's own 15-minute snapshots decide whether the 50% GTT would have filled,
    and the latest live price marks what is still open. */
+/* "if held": settlement when settled, else the newest price we have */
+function premHold(r){
+  var p=r.prem,c=CT[r[CO.ci]];
+  var mk=p.live&&(!p.seen||p.live.at>=p.seen.at)?p.live:p.seen;
+  return c.st?r[CO.out]:(mk&&mk.at.slice(0,10)>M.lastDay&&mk.ltp!=null?(p.ltp-mk.ltp)/(MP*p.spot)*100:r[CO.out]);
+}
 function premResult(r){
   var p=r.prem,c=CT[r[CO.ci]],x=exitOf(r),take=F.take/100,credit=p.ltp,m=MP*p.spot*p.lot;
   if(x&&(x.how==='take'||x.how==='expiry'||x.how==='stop')) return x;
@@ -1031,7 +1037,7 @@ function premResult(r){
 }
 function premSection(){
   var sec=document.getElementById('premsec'); if(!PREM.length){sec.hidden=true;return;}
-  var rows=PREM.map(function(r){return {r:r,x:premResult(r),c:CT[r[CO.ci]]}});
+  var rows=PREM.map(function(r){return {r:r,x:premResult(r),hold:premHold(r),c:CT[r[CO.ci]]}});
   var lot=function(z){return z.r.prem.lot};
   var settled=rows.filter(function(z){return z.c.st});
   var took=rows.filter(function(z){return z.x&&z.x.how==='take'});
@@ -1070,8 +1076,8 @@ function premSection(){
       fmt:function(z){return z.x?'<span class="'+(z.x.roi<0?'neg':'pos')+'">'+pc(z.x.roi,2)+'</span>':'–'}},
     {k:'rs',t:'₹ on one lot',get:function(z){return z.x?z.x.rs:null},
       fmt:function(z){return z.x?'<span class="'+(z.x.rs<0?'neg':'pos')+'">'+inr(z.x.rs)+'</span>':'–'}},
-    {k:'atx',t:'At expiry',get:function(z){return z.r[CO.out]},
-      fmt:function(z){var v=z.r[CO.out],s2=v==null?'–':'<span class="'+(v<0?'neg':'pos')+'">'+pc(v)+'</span>';
+    {k:'atx',t:'If held',get:function(z){return z.hold},
+      fmt:function(z){var v=z.hold,s2=v==null?'–':'<span class="'+(v<0?'neg':'pos')+'">'+pc(v)+'</span>';
         var itm=z.c.st?z.c.itm:(z.x&&z.x.spot!=null?(z.c.c?z.x.spot>z.c.k:z.x.spot<z.c.k):z.c.itm);
         if(itm) s2+=' <span class="pill bad">'+(z.c.st?'ITM':'ITM now')+'</span>'; return s2}}
   ];
