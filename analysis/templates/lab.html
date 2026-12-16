@@ -1012,9 +1012,26 @@ function drawJourney(){
 })();
 
 var PSORT={k:'sent',dir:-1};
+/* A card's result: archived closes first; where they run out (the archive's last close, or
+   lost days), the bot's own 15-minute snapshots decide whether the 50% GTT would have filled,
+   and the latest live price marks what is still open. */
+function premResult(r){
+  var p=r.prem,c=CT[r[CO.ci]],x=exitOf(r),take=F.take/100,credit=p.ltp,m=MP*p.spot*p.lot;
+  if(x&&(x.how==='take'||x.how==='expiry'||x.how==='stop')) return x;
+  if(c.st) return x;
+  if(take===0.5&&p.takeAt) return {roi:take*credit*p.lot/m*100,rs:take*credit*p.lot,d:null,how:'take',src:'bot',
+    days:Math.max(0,dayDiff(p.at.slice(0,10),p.takeAt.slice(0,10))),px:credit*(1-take),when:p.takeAt};
+  var mk=p.live&&(!p.seen||p.live.at>=p.seen.at)?p.live:p.seen;
+  if(mk&&mk.at.slice(0,10)>M.lastDay&&mk.ltp!=null){
+    var days=Math.max(0,dayDiff(p.at.slice(0,10),mk.at.slice(0,10)));
+    if((credit-mk.ltp)/credit>=take) return {roi:take*credit*p.lot/m*100,rs:take*credit*p.lot,d:null,how:'take',src:'mark',days:days,px:credit*(1-take),when:mk.at};
+    return {roi:(credit-mk.ltp)/(MP*p.spot)*100,rs:(credit-mk.ltp)*p.lot,d:null,how:'open',src:'mark',days:days,px:mk.ltp,when:mk.at,spot:mk.spot};
+  }
+  return x;
+}
 function premSection(){
   var sec=document.getElementById('premsec'); if(!PREM.length){sec.hidden=true;return;}
-  var rows=PREM.map(function(r){return {r:r,x:exitOf(r),c:CT[r[CO.ci]]}});
+  var rows=PREM.map(function(r){return {r:r,x:premResult(r),c:CT[r[CO.ci]]}});
   var lot=function(z){return z.r.prem.lot};
   var settled=rows.filter(function(z){return z.c.st});
   var took=rows.filter(function(z){return z.x&&z.x.how==='take'});
@@ -1029,10 +1046,10 @@ function premSection(){
   var cards=[
     {v:String(rows.length),k:'cards sent',x:PREM[0].prem.at.slice(0,10)+' to '+PREM[PREM.length-1].prem.at.slice(0,10)},
     {v:String(settled.length),k:'settled',x:(rows.length-settled.length)+' still open'},
-    {v:String(took.length),k:'reached the '+F.take+'% take',x:'on a close after the card'},
+    {v:String(took.length),k:'reached the '+F.take+'% take',x:'archived closes, the bot\'s snapshots or the live price'},
     {v:String(itm.length),k:'settled in the money',x:'if held to expiry',cls:itm.length?'flag':'okk'},
     {v:(rs<0?'−':'')+inr(Math.abs(rs)).replace('₹','₹'),k:'on one lot of each',x:pc(mg?rs/mg*100:0,2)+' of the margin they tie up',cls:rs<0?'flag':'okk'},
-    {v:String(losing.length),k:'losing at '+dshort(M.lastDay),x:'open names: '+top,cls:losing.length?'flag':''}
+    {v:String(losing.length),k:'losing at the latest mark',x:'open names: '+top,cls:losing.length?'flag':''}
   ];
   document.getElementById('premstats').innerHTML=cards.map(function(c){
     return '<div class="stat '+(c.cls||'')+'"><div class="v">'+c.v+'</div><div class="k">'+c.k+'</div><div class="x">'+esc(c.x)+'</div></div>'}).join('');
@@ -1046,8 +1063,8 @@ function premSection(){
     {k:'rom',t:'ROM',get:function(z){return z.r[CO.rom]},fmt:function(z){return z.r[CO.rom].toFixed(1)+'%'}},
     {k:'credit',t:'Credit/lot',get:function(z){return z.r.prem.ltp*z.r.prem.lot},fmt:function(z){return inr(z.r.prem.ltp*z.r.prem.lot)}},
     {k:'exit',t:'Exit',al:'l',get:function(z){return !z.x?'0':z.x.how==='take'?'4':z.x.how==='stop'?'3':z.x.how==='expiry'?'2':'1'},
-      fmt:function(z){var x=z.x;return !x?'<span class="pill neu">no close yet</span>':x.how==='take'?'<span class="pill ok">took '+F.take+'%</span>':
-        x.how==='stop'?'<span class="pill acc">time stop</span>':x.how==='expiry'?'<span class="pill neu">to expiry</span>':'<span class="pill neu">still open</span>'}},
+      fmt:function(z){var x=z.x;return !x?'<span class="pill neu">no close yet</span>':x.how==='take'?'<span class="pill ok" title="'+(x.when?'by '+x.when+' IST':'')+'">took '+F.take+'%'+(x.src?' *':'')+'</span>':
+        x.how==='stop'?'<span class="pill acc">time stop</span>':x.how==='expiry'?'<span class="pill neu">to expiry</span>':'<span class="pill neu" title="'+(x.when?'marked '+x.when+' IST':'')+'">still open'+(x.src?' *':'')+'</span>'}},
     {k:'held',t:'Held',get:function(z){return z.x?z.x.days:null},fmt:function(z){return z.x?z.x.days+'d':'–'}},
     {k:'ret',t:'Return',get:function(z){return z.x?z.x.roi:null},
       fmt:function(z){return z.x?'<span class="'+(z.x.roi<0?'neg':'pos')+'">'+pc(z.x.roi,2)+'</span>':'–'}},
@@ -1055,7 +1072,8 @@ function premSection(){
       fmt:function(z){return z.x?'<span class="'+(z.x.rs<0?'neg':'pos')+'">'+inr(z.x.rs)+'</span>':'–'}},
     {k:'atx',t:'At expiry',get:function(z){return z.r[CO.out]},
       fmt:function(z){var v=z.r[CO.out],s2=v==null?'–':'<span class="'+(v<0?'neg':'pos')+'">'+pc(v)+'</span>';
-        if(z.c.itm) s2+=' <span class="pill bad">'+(z.c.st?'ITM':'ITM now')+'</span>'; return s2}}
+        var itm=z.c.st?z.c.itm:(z.x&&z.x.spot!=null?(z.c.c?z.x.spot>z.c.k:z.x.spot<z.c.k):z.c.itm);
+        if(itm) s2+=' <span class="pill bad">'+(z.c.st?'ITM':'ITM now')+'</span>'; return s2}}
   ];
   var col=PC.filter(function(c){return c.k===PSORT.k})[0]||PC[1];
   var sorted=rows.slice().sort(function(p,q){
@@ -1085,7 +1103,10 @@ function premSection(){
       if(PSORT.k===k) PSORT.dir=-PSORT.dir; else {PSORT.k=k; PSORT.dir=(k==='card')?1:-1;}
       premSection();});
   });
-  document.getElementById('premnote').textContent='Marks are closing prices from the archive, through '+M.lastDay+
+  var lm=PREM.reduce(function(a,r){var l=r.prem.live;return l&&l.at>a?l.at:a},'');
+  document.getElementById('premnote').textContent='* After '+M.lastDay+' (the archive\'s last close; 9–15 Dec were lost) results come from the bot\'s own 15-minute price snapshots, '+
+    'which show whether a 50% GTT would have filled, and the live chain'+(lm?' at '+lm+' IST':'')+' for what is still open. '+
+    'Marks before that are closing prices from the archive, through '+M.lastDay+
     '. A card sent intraday counts that day’s close toward the take; a card sent after the last archived close has no result yet. '+
     'Rupees are one lot at the card price, before brokerage and slippage. Several strikes on one name are one bet: they move together.';
 }

@@ -198,16 +198,20 @@ function build(kind) {
     premium = [];
     for (const p of PREM) {
       const k = ckey(p.s, p.e, p.k, p.t);
-      if (!sI.has(p.s) || !eI.has(p.e) || !bySeries.has(k)) { console.log('premium card not in archive, skipped:', k); continue; }
+      if (!sI.has(p.s) || !eI.has(p.e)) { console.log('premium card for a symbol/expiry the archive never scored, skipped:', k); continue; }
       let ci = cIx.get(k);
-      if (ci == null) { const c = newContract(p.s, p.e, p.k, p.t, p.lot), pth = mkPath(k); openItm(c, pth); ci = contracts.length; cIx.set(k, ci); contracts.push(c); paths.push(pth); }
+      // a contract first listed after the archive's last close has no archived path; the
+      // page marks it from the bot's snapshots and the live chain instead
+      if (ci == null) { const c = newContract(p.s, p.e, p.k, p.t, p.lot), pth = bySeries.has(k) ? mkPath(k) : []; openItm(c, pth); ci = contracts.length; cIx.set(k, ci); contracts.push(c); paths.push(pth); }
       const di = DAY.indexOf(p.day);
       let day, incl;
       if (di >= 0 && !HOL.has(di)) { day = di; incl = 1; } else { day = REAL.filter((i) => DAY[i] < p.day).pop(); incl = 0; }
       const c = contracts[ci], after = paths[ci].filter((q) => incl ? q[0] >= day : q[0] > day);
       const exitV = c.st ? c.set[1] : (after.length ? after[after.length - 1][1] : null);
       premium.push({ ci, day, incl, at: p.at, ltp: p.ltp, spot: p.spot, lot: p.lot, conv: p.conv, cush: p.cush, pop: p.pop, dte: p.dte,
-        out: exitV == null ? null : r21((p.ltp - exitV) / (MP * p.spot) * 100) });
+        out: exitV == null ? null : r21((p.ltp - exitV) / (MP * p.spot) * 100),
+        // after the archive's last close: the bot's own snapshots and the live chain (cards.mjs)
+        takeAt: p.takeAt ?? null, seen: p.seen ?? null, live: p.live ?? null });
     }
   }
   const J = { meta: { ...meta(MP), pool: poolN }, dict: { day: DAY, sym: SYM, exp: EXP, sector: SEC }, hol: [...HOL], cols, contracts, scored, paths, events: {} };

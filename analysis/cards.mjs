@@ -1,30 +1,62 @@
-// Every card the premium Telegram feed has sent, at the price on the card.
+// Every card the premium Telegram feed has sent, at the price on the card, with what
+// happened since from two sources the archive does not have:
 //
-//   node analysis/cards.mjs <out.json> [repoDir] [--until "YYYY-MM-DD HH:MM"]
+//   node analysis/cards.mjs <out.json> [repoDir] [--until "YYYY-MM-DD HH:MM"] [--live]
 //
-// Reads the history of stocks-sharp.json on the alerts-state branch (fetch it first:
-//   git fetch --depth=20000 origin alerts-state). A card is the first commit in which a
-// contract appears under `announced`; its price is `cards[key].ltp` when the bot recorded
-// one (from 4 Nov), else the tracked snapshot's ltp. Times are IST.
+// - the bot's own snapshots: every run (~15 min) stores the current ltp of each contract
+//   it is following in stocks-sharp.json on alerts-state. From those, `takeAt` is the first
+//   snapshot after the card at or below half the card price (where a 50% GTT would have
+//   filled), and `seen` the last snapshot. They cover days the EOD archive missed.
+// - --live: the latest published chain on stocks-data, one file per stock, as `live`.
+// Reads the history of stocks-sharp.json on alerts-state (fetch it first:
+//   git fetch --depth=20000 origin alerts-state). Times are IST.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const out = process.argv[2];
 const repo = process.argv[3] && !process.argv[3].startsWith('--') ? process.argv[3] : '.';
 const ui = process.argv.indexOf('--until'), until = ui > 0 ? process.argv[ui + 1] : null;
+const wantLive = process.argv.includes('--live');
 const git = (...a) => execFileSync('git', a, { cwd: repo, maxBuffer: 1e9, encoding: 'utf8' });
+const ist = (t) => new Date(Date.parse(t) + 5.5 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
 const commits = git('log', '--reverse', '--format=%H %cI', 'origin/alerts-state', '--', 'stocks-sharp.json').trim().split('\n').map((l) => l.split(' '));
-const first = {};
+const first = {}, obs = {};
 for (const [h, t] of commits) {
   let j; try { j = JSON.parse(git('show', h + ':stocks-sharp.json')); } catch { continue; }
   for (const k of Object.keys(j.announced || {})) if (!first[k] && j.tracked?.[k]) first[k] = { t, tr: j.tracked[k], card: j.cards?.[k] };
+  for (const [k, tr] of Object.entries(j.tracked || {})) {
+    if (!first[k] || !(tr?.ltp > 0)) continue;
+    (obs[k] ??= []).push([ist(t), tr.ltp, tr.spot ?? null]);
+  }
 }
-const ist = (t) => new Date(Date.parse(t) + 5.5 * 3600e3).toISOString();
 let cards = Object.entries(first).map(([k, v]) => {
-  const [s, e, K, T] = k.split('|'), tr = v.tr, at = ist(v.t);
-  return { s, e, k: +K, t: T, day: at.slice(0, 10), at: at.slice(0, 16).replace('T', ' '), ltp: v.card?.ltp ?? tr.ltp,
-    spot: tr.spot, lot: tr.lot, conv: tr.conviction, cush: tr.cushion, pop: tr.pop, dte: tr.dte };
-}).sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
+  const [s, e, K, T] = k.split('|'), tr = v.tr, at = ist(v.t), ltp = v.card?.ltp ?? tr.ltp;
+  const o = (obs[k] || []).filter((x) => x[0] > at);
+  const hit = o.find((x) => x[1] <= ltp / 2);
+  const last = o[o.length - 1];
+  return { s, e, k: +K, t: T, day: at.slice(0, 10), at, ltp, spot: tr.spot, lot: tr.lot, conv: tr.conviction, cush: tr.cushion, pop: tr.pop, dte: tr.dte,
+    takeAt: hit ? hit[0] : null, seen: last ? { at: last[0], ltp: last[1], spot: last[2] } : null };
+}).sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
 if (until) cards = cards.filter((c) => c.at <= until);
+
+if (wantLive) {
+  const BASE = 'https://raw.githubusercontent.com/JazzeshWolf/xerxes/stocks-data/';
+  const files = {};
+  for (const s of [...new Set(cards.map((c) => c.s))]) {
+    try { const r = await fetch(BASE + s.replace(/[&-]/g, '_') + '.json'); files[s] = r.ok ? await r.json() : null; }
+    catch { files[s] = null; }
+    if (!files[s]) { try { const r = await fetch(BASE + s + '.json'); files[s] = r.ok ? await r.json() : null; } catch { /* keep null */ } }
+  }
+  let n = 0;
+  for (const c of cards) {
+    const f = files[c.s]; if (!f) continue;
+    const ex = f.expiries?.[c.e] || Object.values(f.expiries || {}).find((x) => x.date === c.e);
+    const leg = ex?.chain?.find((x) => x.strike === c.k && x.type === c.t);
+    const spot = typeof f.spot === 'object' ? f.spot?.price : f.spot;
+    if (leg && leg.ltp != null && f.asOf) { c.live = { at: ist(f.quotedAt || f.asOf), ltp: leg.ltp, bid: leg.bid ?? null, spot: spot ?? null }; n++; }
+  }
+  console.log('live marks', n, 'of', cards.length);
+}
 fs.writeFileSync(out, JSON.stringify(cards));
-console.log('cards', cards.length, cards.length ? cards[0].at + ' … ' + cards[cards.length - 1].at : '');
+console.log('cards', cards.length, cards.length ? cards[0].at + ' … ' + cards[cards.length - 1].at : '',
+  '| took 50% per the bot\'s snapshots:', cards.filter((c) => c.takeAt).length);

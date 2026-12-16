@@ -12,7 +12,7 @@ git -C "$ARCH" pull -q --ff-only origin main
 (cd "$ARCH" && node scripts/rebuild.mjs >/dev/null 2>&1)
 git fetch -q --depth=20000 origin alerts-state
 mkdir -p "$OUT"
-node analysis/cards.mjs "$OUT/cards.json" .
+node analysis/cards.mjs "$OUT/cards.json" . --live
 node analysis/build.mjs "$ARCH" "$OUT" "$OUT/cards.json" 2>&1 | grep -v -i experimental || true
 node analysis/assemble.mjs lab "$OUT/lab.json" "$OUT/lab.html"
 node analysis/assemble.mjs ilab "$OUT/ilab.json" "$OUT/ilab.html"
