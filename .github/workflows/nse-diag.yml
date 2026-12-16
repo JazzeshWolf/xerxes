@@ -1,0 +1,21 @@
+# TEMPORARY diagnostic (runs only on pushes to this feature branch). Delete after use.
+name: NSE/BSE reachability diagnostic
+on:
+  push:
+    branches: [claude/top-selling-candidates-performance-rkpkce]
+    paths: [analysis/nse-diag.mjs, .github/workflows/nse-diag.yml]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node analysis/nse-diag.mjs
+      - name: Same NSE request with curl (HTTP/2, different TLS stack)
+        run: |
+          curl -sS -m 20 -o /dev/null -w "curl nse /option-chain: %{http_code} %{http_version} %{size_download}B\n" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36" https://www.nseindia.com/option-chain || true
+          curl -sS -m 20 -o /dev/null -w "curl nse /api/event-calendar: %{http_code}\n" -A "Mozilla/5.0" "https://www.nseindia.com/api/event-calendar?symbol=SBIN" || true
