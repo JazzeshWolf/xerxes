@@ -31,6 +31,7 @@ async function primeOnce() {
   try {
     const r = await fetch("https://www.nseindia.com/option-chain", {
       headers: { ...HEADERS, Accept: "text/html,*/*" },
+      signal: AbortSignal.timeout(15000),
     });
     const cookies = (r.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]);
     return cookies.length ? cookies.join("; ") : null;
@@ -51,9 +52,18 @@ async function primeCookies() {
 /** GET an NSE /api path as JSON with a primed session. Throws on failure. */
 async function nseJson(path) {
   const cookie = await primeCookies();
-  const res = await fetch(`https://www.nseindia.com/api/${path}`, {
-    headers: cookie ? { ...HEADERS, Cookie: cookie } : HEADERS,
-  });
+  // Since mid-Nov 2026 the /api/* endpoints hang from GitHub runners instead of
+  // answering; without a timeout each call waited until the socket died. The
+  // cause is kept in the message so the run log says why, not just "fetch failed".
+  let res;
+  try {
+    res = await fetch(`https://www.nseindia.com/api/${path}`, {
+      headers: cookie ? { ...HEADERS, Cookie: cookie } : HEADERS,
+      signal: AbortSignal.timeout(10000),
+    });
+  } catch (e) {
+    throw new Error(e?.name === "TimeoutError" ? "timeout" : `${e.message}${e.cause?.code ? ` (${e.cause.code})` : ""}`);
+  }
   if (!res.ok) throw new Error(String(res.status));
   return res.json();
 }
