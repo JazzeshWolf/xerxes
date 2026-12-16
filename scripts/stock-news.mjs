@@ -204,7 +204,7 @@ export function pruneEvents(events, now = Date.now(), keepPastMs = 7 * 86400000)
 /** Merge event lists, keeping the most precise entry per (kind, date). */
 export function mergeEvents(...lists) {
   const out = new Map();
-  const rank = { nse: 3, news: 2, options: 1 };
+  const rank = { nse: 3, bse: 3, news: 2, options: 1 };
   for (const ev of lists.flat()) {
     if (!ev || !ev.kind) continue;
     const key = `${ev.kind}|${ev.date ?? "?"}`;
@@ -529,6 +529,17 @@ export async function fetchCompanyBundle(symbol, name, { now = Date.now() } = {}
  * `calendarOk` existed is treated as a failed calendar: keeping a date is the
  * safe error for a seller, losing one is not. mergeEvents dedupes the overlap.
  */
+/**
+ * Previously known BSE results dates, kept on every run until they pass
+ * (pruneEvents drops them a week after). BSE is fetched once per run for the
+ * whole universe, so a run where it fails, or where a date has dropped off its
+ * forthcoming list, must not erase a date a seller is relying on. mergeEvents
+ * dedupes against the fresh list.
+ */
+export function carryBseEvents(prevEvents) {
+  return (Array.isArray(prevEvents) ? prevEvents : []).filter((e) => e?.source === "bse" && e.kind === "Results" && e.date);
+}
+
 export function carryNseEvents(bundle, prevEvents) {
   if (!bundle) return [];
   if (bundle.nseOk && bundle.calendarOk === true) return [];

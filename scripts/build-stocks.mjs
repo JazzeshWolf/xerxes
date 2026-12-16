@@ -24,7 +24,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as upstox from "./upstox.mjs";
 import * as A from "./analytics.mjs";
-import { fetchCompanyBundle, mergeEvents, impliedEvent, pruneEvents, pruneNews, pruneFilings, priceEvents, nextResults, carryNseEvents } from "./stock-news.mjs";
+import { fetchCompanyBundle, mergeEvents, impliedEvent, pruneEvents, pruneNews, pruneFilings, priceEvents, nextResults, carryNseEvents, carryBseEvents } from "./stock-news.mjs";
+import { loadBseResults } from "./bse.mjs";
 import { STOCKS } from "./stocks-universe.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -553,6 +554,11 @@ function buildStock(name, raw, vix, prevIvHistory = [], newsBundle = null, bench
       // dates we already had: a failed fetch is not evidence that the results
       // date went away.
       pruneEvents(carryNseEvents(newsBundle, raw.prevEvents)),
+      // BSE's forthcoming-results list, fetched once per run for every name
+      // (NSE's calendar no longer answers from CI), plus the BSE dates already
+      // known, which are kept until they pass. See scripts/bse.mjs.
+      pruneEvents(raw.bseEvents ?? []),
+      pruneEvents(carryBseEvents(raw.prevEvents)),
       [impliedEvent(term?.slopePts ?? null, defaultExpiry)].filter(Boolean),
     ).slice(0, 10),
     // Cached news is re-filtered every build, so tightening the relevance guard
@@ -804,6 +810,7 @@ async function buildOneSymbol(token, symbol, instruments, nameBySym, equityKeys,
   raw.prevEvents = prev.events;
   raw.prevNewsAsOf = prev.newsAsOf;
   raw.prevFilings = prev.filings;
+  raw.bseEvents = BSE_BY_SYMBOL[symbol] ?? [];
   const { snap } = buildStock(name, raw, vix, prev.ivHistory, newsBundle, bench);
   await writeFile(resolve(STOCKS_DIR, `${slug}.json`), JSON.stringify(snap));
 
@@ -843,6 +850,9 @@ async function buildOneSymbol(token, symbol, instruments, nameBySym, equityKeys,
   console.log(`stocks(single): refreshed ${symbol} spot=${snap.spot.price} verdict=${snap.verdict.verdict} ${snap.verdict.score}`);
 }
 
+/** Results dates from BSE for this run, by NSE symbol (set once in main). */
+let BSE_BY_SYMBOL = {};
+
 async function main() {
   const token = process.env.UPSTOX_ACCESS_TOKEN;
   if (!token) {
@@ -860,7 +870,11 @@ async function main() {
   const nameBySym = Object.fromEntries(STOCKS.map(([s, n]) => [s, n]));
   const sectorBySym = Object.fromEntries(STOCKS.map(([s, , sec]) => [s, sec ?? null]));
   const equityKeys = upstox.pickEquityKeys(instruments, symbols);
-  const [vix, bench] = await Promise.all([fetchVix(token), fetchBenchmark(token)]);
+  const [vix, bench, bse] = await Promise.all([fetchVix(token), fetchBenchmark(token), loadBseResults(equityKeys)]);
+  console.log(bse.ok
+    ? `bse results: ${bse.dates} upcoming dates for ${Object.keys(bse.bySymbol).length} of our names (${bse.listed} on BSE's list)`
+    : "bse results: BSE did not answer — known BSE dates are carried forward");
+  BSE_BY_SYMBOL = bse.bySymbol;
 
   // On-demand single-stock refresh path.
   if (ONLY_SYMBOL) {
@@ -924,6 +938,7 @@ async function main() {
     raw.prevEvents = prev.events;
     raw.prevNewsAsOf = prev.newsAsOf;
     raw.prevFilings = prev.filings;
+    raw.bseEvents = BSE_BY_SYMBOL[symbol] ?? [];
     const newsBundle = newsQueue.has(symbol) ? await fetchNewsBundle(symbol, name) : null;
     const { snap, liquidityRaw, liquidityByExpiry, dfltMetrics, gate } = buildStock(name, raw, vix, prev.ivHistory, newsBundle, bench);
     await writeFile(resolve(STOCKS_DIR, `${slug}.json`), JSON.stringify(snap));
