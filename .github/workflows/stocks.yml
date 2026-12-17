@@ -125,44 +125,18 @@ jobs:
           force_orphan: true
           commit_message: "stocks data (force-pushed, no history)"
 
-      # Telegram conviction alerts (scripts/alerts.mjs). Full runs only, and only
-      # on data the guard above confirmed is fresh — a stale seeded snapshot must
-      # never raise an alert. Deliberately NOT continue-on-error: a broken alert
-      # path should turn the run red, and the daily heartbeat going missing is
-      # the second tripwire. The data is already published by this point, so a
-      # failure here cannot hold the screener back.
-      - name: Conviction alerts
-        if: steps.check.outputs.ok == 'true' && !github.event.inputs.symbol
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ALERT_MIN_CONV_STOCK: ${{ vars.ALERT_MIN_CONV_STOCK }}
-          ALERT_MIN_ROM_STOCK: ${{ vars.ALERT_MIN_ROM_STOCK }}
-          ALERT_MIN_DTE_STOCK: ${{ vars.ALERT_MIN_DTE_STOCK }}
-          ALERT_MIN_CONV_INDEX: ${{ vars.ALERT_MIN_CONV_INDEX }}
-          ALERT_MIN_ROM_INDEX: ${{ vars.ALERT_MIN_ROM_INDEX }}
-          ALERT_MIN_CUSHION_INDEX: ${{ vars.ALERT_MIN_CUSHION_INDEX }}
-          ALERT_MIN_CUSHION_STOCK: ${{ vars.ALERT_MIN_CUSHION_STOCK }}
-          ALERT_MIN_CONV_SHARP: ${{ vars.ALERT_MIN_CONV_SHARP }}
-          ALERT_MIN_ROM_SHARP: ${{ vars.ALERT_MIN_ROM_SHARP }}
-          ALERT_MIN_CUSHION_SHARP: ${{ vars.ALERT_MIN_CUSHION_SHARP }}
-          ALERT_MIN_DTE_SHARP: ${{ vars.ALERT_MIN_DTE_SHARP }}
-        run: |
-          scripts/alerts-state.sh pull
-          node scripts/alerts.mjs --source stocks --state-dir _alerts --data public/data/stocks
-          scripts/alerts-state.sh push stocks
-
-      # Premium alerts (owner's gate, 2026-11-01): a SECOND stock feed, in addition
-      # to the one above, never instead. Same data and machinery (alerts.mjs with
-      # --source stocks-sharp), its own state file (stocks-sharp.json on
-      # alerts-state — never force-pushed, both feeds write there), a stricter
-      # entry gate (conviction 70+ · ROM 5%+ · cushion 1.25σ+ · 5+ days · no
-      # results before expiry), and each NEW sent as a premium image card.
-      # A separate step so it can't disturb the existing feed, which has already
-      # sent and saved by now. resvg goes into a temp dir (RESVG_DIR) rather than
-      # installing the repo's dependencies; if that fails the cards go out as
-      # text instead of being lost.
+      # Premium alerts: the ONLY stock feed since Dec 2026 (the plain "Conviction alerts"
+      # step was retired for noise; its state file stays on alerts-state untouched).
+      # alerts.mjs --source stocks-sharp with its own state (stocks-sharp.json on
+      # alerts-state — never force-pushed, the index feed writes there too). Entry gate =
+      # the Gate Lab's Recommended: conviction 65+ · cushion 1.2σ+ · ROM 3%+ · 5–20 days
+      # · no known results before expiry · traded today · best strike per stock+expiry.
+      # Each NEW goes out as a premium image card. This step also sends the end-of-day
+      # report (first run at/after 15:30 IST), which used to ride the retired step.
+      # Full runs only, and only on data the guard above confirmed is fresh. NOT
+      # continue-on-error: a broken alert path should turn the run red, and the daily
+      # report going missing is the second tripwire. resvg goes into a temp dir
+      # (RESVG_DIR); if that fails the cards go out as text instead of being lost.
       - name: Premium alerts
         if: steps.check.outputs.ok == 'true' && !github.event.inputs.symbol
         env:
@@ -173,6 +147,12 @@ jobs:
           ALERT_MIN_ROM_SHARP: ${{ vars.ALERT_MIN_ROM_SHARP }}
           ALERT_MIN_CUSHION_SHARP: ${{ vars.ALERT_MIN_CUSHION_SHARP }}
           ALERT_MIN_DTE_SHARP: ${{ vars.ALERT_MIN_DTE_SHARP }}
+          ALERT_MAX_DTE_SHARP: ${{ vars.ALERT_MAX_DTE_SHARP }}
+          ALERT_MIN_CONV_INDEX: ${{ vars.ALERT_MIN_CONV_INDEX }}
+          ALERT_MIN_ROM_INDEX: ${{ vars.ALERT_MIN_ROM_INDEX }}
+          ALERT_MIN_CUSHION_INDEX: ${{ vars.ALERT_MIN_CUSHION_INDEX }}
+          ALERT_MIN_DTE_INDEX: ${{ vars.ALERT_MIN_DTE_INDEX }}
+          ALERT_MAX_DTE_INDEX: ${{ vars.ALERT_MAX_DTE_INDEX }}
         run: |
           npm i --silent --no-audit --no-fund --prefix "$RUNNER_TEMP/resvg" @resvg/resvg-js@2 \
             || echo "::warning::resvg install failed — premium cards will go out as text"

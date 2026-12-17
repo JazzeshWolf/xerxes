@@ -43,13 +43,24 @@ export const FEEDS = {
   [SHARP]: { data: "stocks", title: "Premium", icon: "💎" },
 };
 
-export const DEFAULT_THRESHOLDS = { stocks: 70, indices: 60, [SHARP]: 70 };
+// Dec 2026 rework (owner's call): Premium and Indices run the Gate Lab's "Recommended"
+// gates, each of which passed a five-part out-of-sample test on the EOD archive
+// (neighbouring settings, a time split, forward trades after the gate was frozen, random
+// baskets, concentration). The plain Stocks feed is retired (its step was removed from
+// stocks.yml); its defaults stay only so old state and tests still read.
+//   Premium: conviction 65+ · cushion 1.2σ+ · ROM 3%+ · 5–20 days · no known results
+//            before expiry · traded today · best strike per stock + expiry
+//            (archive to 16 Dec: 55 alerts, 1 in the money, worst −2.7%)
+//   Indices: conviction 40+ · cushion 1.5σ+ · ROM 2%+ · 7–16 days · traded today ·
+//            best strike per index + expiry · not on expiry day. Both sides alert, puts
+//            highlighted: in the archive all 7 in-the-money results were calls.
+export const DEFAULT_THRESHOLDS = { stocks: 70, indices: 40, [SHARP]: 65 };
 // Minimum return on capital (ROM %, see romPct) for a contract to START being
 // tracked. Owner's call (2026-10-01) to cut alert volume: a 70+ stock must
 // also return 5%+. (Indices had a 3% bar until 2026-10-03; cushion replaced
 // it — see below.) Entry only — ROM shrinks as the
 // option decays in the seller's favour, so using it to exit would spam drops.
-export const DEFAULT_MIN_ROM = { stocks: 5, indices: 0, [SHARP]: 5 };
+export const DEFAULT_MIN_ROM = { stocks: 5, indices: 2, [SHARP]: 3 };
 // Index gate (2026-10-03, owner's rule, measured on the EOD archive): an index
 // contract qualifies on CUSHION IN FORECAST SIGMAS, not days or percent — sigma
 // already contains the horizon. Archive outcomes to 2 Oct, settled index trades at
@@ -62,14 +73,22 @@ export const DEFAULT_MIN_ROM = { stocks: 5, indices: 0, [SHARP]: 5 };
 // Premium: 1.25σ on stocks is the owner's floor (2026-11-01). Unlike the index
 // 1.5σ it is NOT calibrated on the archive — nobody has run the cushion cut on
 // the stock book yet.
-export const DEFAULT_MIN_CUSHION = { stocks: 0, indices: 1.5, [SHARP]: 1.25 };
+export const DEFAULT_MIN_CUSHION = { stocks: 0, indices: 1.5, [SHARP]: 1.2 };
 // Stocks need at least this many days to expiry (owner's existing rule).
-export const DEFAULT_MIN_DTE = { stocks: 5, indices: 0, [SHARP]: 5 };
+export const DEFAULT_MIN_DTE = { stocks: 5, indices: 7, [SHARP]: 5 };
+// A ceiling on days to expiry (0 = none). Near-expiry premium is where the archive's
+// sellers made money: 11–20 days was the only horizon positive on its own, and both
+// gates collapse past ~25-30 days (stocks) / ~18 days (indices).
+export const DEFAULT_MAX_DTE = { stocks: 0, indices: 16, [SHARP]: 20 };
+// The contract must have traded in the session (volume > 0): a quote nobody traded is
+// the stale-price trap the screener's quote gate exists for.
+export const DEFAULT_REQUIRE_TRADED = { stocks: false, indices: true, [SHARP]: true };
 // Premium skips any contract with a Results date already known on the entry day
 // that falls inside its life (entry day → expiry). Entry only, like every gate.
 export const DEFAULT_SKIP_RESULTS = { stocks: false, indices: false, [SHARP]: true };
 /** Every default gate in the shape thresholdsFromEnv() returns. */
-export const DEFAULT_GATES = { ...DEFAULT_THRESHOLDS, rom: DEFAULT_MIN_ROM, cushion: DEFAULT_MIN_CUSHION, dte: DEFAULT_MIN_DTE, results: DEFAULT_SKIP_RESULTS };
+export const DEFAULT_GATES = { ...DEFAULT_THRESHOLDS, rom: DEFAULT_MIN_ROM, cushion: DEFAULT_MIN_CUSHION, dte: DEFAULT_MIN_DTE,
+  maxDte: DEFAULT_MAX_DTE, traded: DEFAULT_REQUIRE_TRADED, results: DEFAULT_SKIP_RESULTS };
 // Anti-noise rules, indices only (owner's call, 2026-10-01). Index scores sit
 // around the 60 bar and move a point most 10-minute runs, which produced
 // ~40-60 messages a day. Stocks keep every move (their volume is low).
@@ -85,7 +104,7 @@ export const DEFAULT_GATES = { ...DEFAULT_THRESHOLDS, rom: DEFAULT_MIN_ROM, cush
 // `announced`); a re-cross after DROPPED is tracked again silently.
 export const RULES = {
   stocks: { moveMin: 1, exitBuffer: 0, leftAfter: 1, bestPerCard: false, noExpiryDay: false },
-  [SHARP]: { moveMin: 1, exitBuffer: 0, leftAfter: 1, bestPerCard: false, noExpiryDay: false },
+  [SHARP]: { moveMin: 1, exitBuffer: 0, leftAfter: 1, bestPerCard: true, noExpiryDay: false },
   indices: { moveMin: 3, exitBuffer: 3, leftAfter: 2, bestPerCard: true, noExpiryDay: true },
 };
 // The scorer's own margin proxies (analytics.mjs / INDEX_SELL_OPTS): capital
@@ -95,7 +114,10 @@ export const MARGIN_PCT = { stocks: 0.15, indices: 0.08 };
 const SCREENER_URL = "https://jazzeshwolf.github.io/xerxes/";
 const TG_LIMIT = 3900; // Telegram caps a message at 4096 chars; leave headroom.
 const INDEX_FILES = { nifty: "NIFTY", banknifty: "BANKNIFTY", sensex: "SENSEX" };
-// The heartbeat goes out on the first stock run at or after the close.
+// The heartbeat goes out on the first premium run at or after the close. It rode the
+// plain Stocks feed until that was retired (Dec 2026); the premium step runs in the same
+// stock job, so it still lands on the real scheduler (cron-job.org).
+export const HEARTBEAT_FEED = SHARP;
 const CLOSE_IST_MINUTES = 15 * 60 + 30;
 // Scores are only compared while the market is open. Outside it a rebuild
 // re-prices the SAME closing quotes with less time to expiry (time is measured
@@ -281,7 +303,7 @@ export function collectStocks(candidates, stockFiles, sinceAsOf = null) {
         rows.set(key(sym, e.date, c.strike, c.type), {
           source: "stocks", symbol: sym, name: f.name, expiry: e.date, dte: e.dte,
           strike: c.strike, type: c.type, conviction: c.conviction, ltp: c.ltp,
-          lot: f.lotSize, credit: Math.round(c.ltp * f.lotSize), kind: "Monthly", displayed: false,
+          lot: f.lotSize, credit: Math.round(c.ltp * f.lotSize), kind: "Monthly", displayed: false, volume: c.volume ?? null,
           spot: spotOf[sym], pop: c.pProfit ?? null, cushion: cushionOf(c),
           earnings: earnOf[sym], quotedAt: f.quotedAt ?? f.asOf ?? null,
         });
@@ -299,6 +321,7 @@ export function collectStocks(candidates, stockFiles, sinceAsOf = null) {
         lot, credit: c.creditPerLot ?? Math.round(c.ltp * (lot ?? 0)), kind: "Monthly",
         spot: spotOf[c.symbol] ?? rows.get(k)?.spot ?? null, pop: c.pProfit ?? rows.get(k)?.pop ?? null,
         cushion: cushionOf(c) ?? rows.get(k)?.cushion ?? null,
+        volume: c.volume ?? rows.get(k)?.volume ?? null,
         earnings: earnOf[c.symbol] ?? rows.get(k)?.earnings ?? [],
         // Stamped by build-stocks.mjs; undefined on a candidates.json older than
         // the stamp, which resultsInLife() then covers from `earnings`.
@@ -336,7 +359,7 @@ export function collectIndices(indexFiles, lastAsOf = {}) {
           strike: c.strike, type: c.type, conviction: c.conviction, ltp: c.ltp,
           lot: f.lotSize, credit: Math.round(c.ltp * f.lotSize),
           spot: f.spot?.price ?? null, pop: c.pProfit ?? null, cushion: cushionOf(c),
-          kind: isMonthly(e.date, listed) ? "Monthly" : "Weekly", displayed: true,
+          kind: isMonthly(e.date, listed) ? "Monthly" : "Weekly", displayed: true, volume: c.volume ?? null,
         });
       }
     }
@@ -376,15 +399,17 @@ export function resultsInLife(r, today) {
 
 /** The entry gate: may this contract START being tracked? A missing input that a
  *  gate needs means no — the bot never fires on something it can't verify. */
-export function qualifies(r, { threshold, minRom = 0, minCushion = 0, minDte = 0, skipResults = false }, today) {
+export function qualifies(r, { threshold, minRom = 0, minCushion = 0, minDte = 0, maxDte = 0, requireTraded = false, skipResults = false }, today) {
   if (!(r.conviction >= threshold)) return false;
   if (skipResults && resultsInLife(r, today)) return false;
   if (minRom > 0 && !(romPct(r) >= minRom)) return false;
   if (minCushion > 0 && !(r.cushion >= minCushion)) return false;
-  if (minDte > 0) {
+  if (minDte > 0 || maxDte > 0) {
     const dte = r.dte ?? (today ? daysLeft(r.expiry, today) : null);
-    if (!(dte >= minDte)) return false;
+    if (minDte > 0 && !(dte >= minDte)) return false;
+    if (maxDte > 0 && !(dte <= maxDte)) return false;
   }
+  if (requireTraded && !(r.volume > 0)) return false;
   return true;
 }
 
@@ -393,7 +418,7 @@ export function qualifies(r, { threshold, minRom = 0, minCushion = 0, minDte = 0
  * the next tracked map, never mutates its inputs.
  */
 export function diff(tracked, current, {
-  threshold, today, isFresh, minRom = 0, minCushion = 0, minDte = 0, skipResults = false,
+  threshold, today, isFresh, minRom = 0, minCushion = 0, minDte = 0, maxDte = 0, requireTraded = false, skipResults = false,
   moveMin = 1, exitBuffer = 0, leftAfter = 1, announced = null, bestPerCard = false, noExpiryDay = false,
 }) {
   const next = {};
@@ -428,14 +453,14 @@ export function diff(tracked, current, {
   // announce winners as drops.
   let entries = [...current].filter(([k, r]) => !(k in tracked) && r.displayed && r.expiry >= today
     && !(noExpiryDay && r.expiry === today)
-    && qualifies(r, { threshold, minRom, minCushion, minDte, skipResults }, today));
+    && qualifies(r, { threshold, minRom, minCushion, minDte, maxDte, requireTraded, skipResults }, today));
   if (bestPerCard) {
     // One strike per underlying + expiry: the highest conviction, then the most
     // cushion. Neighbouring strikes on one ladder are the same trade.
     const best = new Map();
     const better = (a, b) => a.conviction - b.conviction || (a.cushion ?? 0) - (b.cushion ?? 0) || a.strike - b.strike;
     for (const [k, r] of current) {
-      if (!r.displayed || !qualifies(r, { threshold, minRom, minCushion, minDte, skipResults }, today)) continue;
+      if (!r.displayed || !qualifies(r, { threshold, minRom, minCushion, minDte, maxDte, requireTraded, skipResults }, today)) continue;
       const g = `${r.symbol}|${r.expiry}`;
       if (!best.has(g) || better(r, best.get(g)[1]) > 0) best.set(g, [k, r]);
     }
@@ -519,7 +544,9 @@ function card(events, { threshold, today }) {
   const warn = earn
     ? `\n⚠️ <b>${esc(earn.kind)} ${dm(earn.date)}</b> (${inDays === 0 ? "today" : inDays === 1 ? "tomorrow" : `in ${inDays} days`}) — before expiry`
     : "";
-  const head = `<b>${esc(r0.symbol)} · ${dm(r0.expiry)}</b>\n${kind}${left} · lot ${lakh(r0.lot)}${warn}`;
+  const isIndexCard = r0.source === "indices";
+  const putNew = isIndexCard && events.some((e) => e.kind === "NEW" && e.row.type === "PE");
+  const head = `<b>${esc(r0.symbol)} · ${dm(r0.expiry)}</b>${putNew ? " · 🟢 put" : ""}\n${kind}${left} · lot ${lakh(r0.lot)}${warn}`;
 
   const romOf = (r) => {
     const v = romPct(r);
@@ -532,8 +559,12 @@ function card(events, { threshold, today }) {
 
   // Sections, in reading order. Exits are split by reason so the reason is the
   // section title rather than a column — one column fewer on a phone.
+  // Index NEW entries are split by side, puts first: the side the archive favours.
+  const newEv = events.filter((e) => e.kind === "NEW");
   const sections = [
-    [`NEW`, events.filter((e) => e.kind === "NEW")],
+    ...(isIndexCard
+      ? [[`NEW PE`, newEv.filter((e) => e.row.type === "PE")], [`NEW CE`, newEv.filter((e) => e.row.type !== "PE")]]
+      : [[`NEW`, newEv]]),
     [`ABOVE`, events.filter((e) => e.kind === "HELD").sort((a, b) => b.row.conviction - a.row.conviction)],
     [`MOVED`, events.filter((e) => e.kind === "MOVED")],
     [`DROPPED`, events.filter((e) => e.kind === "DROPPED")],
@@ -573,8 +604,10 @@ function cards(events, opts) {
     groups.get(k).push(e);
   }
   const top = (evs) => Math.max(-1, ...evs.filter((e) => e.kind === "NEW").map((e) => e.row.conviction));
+  // Index cards holding a new PUT lead (the highlighted side), then the rest as before.
+  const put = (evs) => (evs.some((e) => e.kind === "NEW" && e.row.source === "indices" && e.row.type === "PE") ? 1 : 0);
   return [...groups.values()]
-    .sort((x, y) => top(y) - top(x) || x[0].row.expiry.localeCompare(y[0].row.expiry) || x[0].row.symbol.localeCompare(y[0].row.symbol))
+    .sort((x, y) => put(y) - put(x) || top(y) - top(x) || x[0].row.expiry.localeCompare(y[0].row.expiry) || x[0].row.symbol.localeCompare(y[0].row.symbol))
     .flatMap((evs) => {
       // A very large group is split so no <pre> ever straddles two messages.
       const parts = [];
@@ -585,20 +618,21 @@ function cards(events, opts) {
 
 /** One message per run (split only if Telegram's length cap forces it). */
 /** "conviction 40+ · cushion 1.5σ+" — the entry gate in words, for headers. */
-export function gateText({ threshold, minRom = 0, minCushion = 0, minDte = 0, skipResults = false }, source = null) {
+export function gateText({ threshold, minRom = 0, minCushion = 0, minDte = 0, maxDte = 0, requireTraded = false, skipResults = false }, source = null) {
+  const days = minDte && maxDte ? `${minDte}–${maxDte} days` : maxDte ? `≤ ${maxDte} days` : minDte ? `${minDte}+ days` : null;
   return [`conviction ${threshold}+`, minCushion ? `cushion ${minCushion}σ+` : null,
-    minRom ? `ROM ${minRom}%+` : null, minDte ? `${minDte}+ days` : null,
-    skipResults ? "no results before expiry" : null,
+    minRom ? `ROM ${minRom}%+` : null, days,
+    skipResults ? "no results before expiry" : null, requireTraded ? "traded today" : null,
     RULES[source]?.bestPerCard ? "best strike" : null].filter(Boolean).join(" · ");
 }
 // Settled index trades in the EOD archive (outcomes.jsonl, to 2 Oct 2026).
-const INDEX_BASIS = "<i>Archive, index trades sold at 1.5σ+: 136 at conviction 40+, none finished in the money — only 7 so far at 60+</i>";
+const INDEX_BASIS = "<i>Archive (to 16 Dec), this gate: puts 178 trades, none finished in the money · calls 25, 7 in the money. 🟢 = put</i>";
 
-export function formatMessages(events, { source, threshold, minRom = 0, minCushion = 0, minDte = 0, skipResults = false, when, today = istDate(), armed = false }) {
+export function formatMessages(events, { source, threshold, minRom = 0, minCushion = 0, minDte = 0, maxDte = 0, requireTraded = false, skipResults = false, when, today = istDate(), armed = false }) {
   if (!events.length && !armed) return [];
   const feed = FEEDS[source] ?? FEEDS.stocks;
   const header = [`${feed.icon} <b>Xerxes · ${feed.title}</b> · ${when} IST`];
-  header.push(`<i>Alert level: ${gateText({ threshold, minRom, minCushion, minDte, skipResults }, source)}</i>`);
+  header.push(`<i>Alert level: ${gateText({ threshold, minRom, minCushion, minDte, maxDte, requireTraded, skipResults }, source)}</i>`);
   if (armed)
     header.push(events.length
       ? `✅ Alerts armed — already above the bar, now tracked (${events.length})`
@@ -631,21 +665,22 @@ export function formatHeartbeat(stocksState, indicesState, today, sharpState = u
     return { cells: [label, d.runs, d.NEW, d.MOVED, d.DROPPED + d.LEFT, Object.keys(s?.tracked ?? {}).length] };
   };
   const last = (s) => (s?.day?.date === today && s.lastRunAt ? istTime(new Date(s.lastRunAt)) : "—");
+  const withStocks = stocksState !== null;   // null = the Stocks feed is retired
   const s = stocksState?.day?.date === today ? stocksState.day.runs : 0;
   const i = indicesState?.day?.date === today ? indicesState.day.runs : 0;
   const withSharp = sharpState !== undefined;
   // The premium step runs right after the stock step in the same job, so it can
   // only be at zero while stocks ran if that step itself is failing.
   const p = withSharp && sharpState?.day?.date === today ? sharpState.day.runs : 0;
-  const sharpDown = withSharp && s > 0 && p === 0;
-  const ok = s > 0 && i > 0 && !sharpDown;
-  const rows = [row("Stocks", stocksState), row("Indices", indicesState), ...(withSharp ? [row("Premium", sharpState)] : [])];
+  const sharpDown = withStocks && withSharp && s > 0 && p === 0;
+  const ok = withStocks ? s > 0 && i > 0 && !sharpDown : i > 0 && (!withSharp || p > 0);
+  const rows = [...(withStocks ? [row("Stocks", stocksState)] : []), row("Indices", indicesState), ...(withSharp ? [row("Premium", sharpState)] : [])];
   const t = table(["", "Runs", "New", "Moves", "Exits", "Now"], rows, ["l", "r", "r", "r", "r", "r"]);
   return [
     `${ok ? "✓" : "⚠️"} <b>Xerxes alerts · end of day ${dm(today)}</b>`,
     `<pre>${esc(t)}</pre>`,
-    `Last run: stocks ${last(stocksState)} · indices ${last(indicesState)}${withSharp ? ` · premium ${last(sharpState)}` : ""} IST`,
-    s > 0 && i > 0 ? "" : "\nOne feed ran zero times today — check cron-job.org and the Actions tab.",
+    `Last run: ${withStocks ? `stocks ${last(stocksState)} · ` : ""}indices ${last(indicesState)}${withSharp ? ` · premium ${last(sharpState)}` : ""} IST`,
+    ok || sharpDown ? "" : "\nOne feed ran zero times today — check cron-job.org and the Actions tab.",
     sharpDown ? "\nThe premium feed ran zero times while stocks ran — check the Premium alerts step in Actions." : "",
   ].join("\n").trimEnd();
 }
@@ -666,7 +701,7 @@ export function formatEod(stocksState, indicesState, date, thresholds = DEFAULT_
   // of the premium feed's previous run (its time is on the "Last run" line).
   const feeds = [
     ...(sharpState !== undefined ? [[SHARP, sharpState]] : []),
-    ["stocks", stocksState],
+    ...(stocksState !== null ? [["stocks", stocksState]] : []),
     ["indices", indicesState],
   ];
   for (const [source, st] of feeds) {
@@ -674,6 +709,7 @@ export function formatEod(stocksState, indicesState, date, thresholds = DEFAULT_
     const t = thresholds[source];
     const rom = thresholds.rom?.[source];
     const gate = { threshold: t, minRom: rom ?? 0, minCushion: thresholds.cushion?.[source] ?? 0, minDte: thresholds.dte?.[source] ?? 0,
+      maxDte: thresholds.maxDte?.[source] ?? 0, requireTraded: thresholds.traded?.[source] ?? false,
       skipResults: thresholds.results?.[source] ?? false };
     // Contracts in the drop buffer (e.g. index 37–39) stay tracked but are not "at 40+".
     // A snapshot re-applies the whole entry gate (a tracked contract can slip under
@@ -810,9 +846,15 @@ function thresholdsFromEnv() {
     },
     dte: {
       stocks: pick("ALERT_MIN_DTE_STOCK", DEFAULT_MIN_DTE.stocks),
-      indices: DEFAULT_MIN_DTE.indices,
+      indices: pick("ALERT_MIN_DTE_INDEX", DEFAULT_MIN_DTE.indices),
       [SHARP]: pick("ALERT_MIN_DTE_SHARP", DEFAULT_MIN_DTE[SHARP]),
     },
+    maxDte: {
+      stocks: pick("ALERT_MAX_DTE_STOCK", DEFAULT_MAX_DTE.stocks),
+      indices: pick("ALERT_MAX_DTE_INDEX", DEFAULT_MAX_DTE.indices),
+      [SHARP]: pick("ALERT_MAX_DTE_SHARP", DEFAULT_MAX_DTE[SHARP]),
+    },
+    traded: DEFAULT_REQUIRE_TRADED,
     results: DEFAULT_SKIP_RESULTS,
   };
 }
@@ -820,7 +862,7 @@ function thresholdsFromEnv() {
 /** The full entry gate for one source. */
 function gateFor(source, th = thresholdsFromEnv()) {
   return { threshold: th[source], minRom: th.rom[source], minCushion: th.cushion[source], minDte: th.dte[source],
-    skipResults: th.results?.[source] ?? false };
+    maxDte: th.maxDte?.[source] ?? 0, requireTraded: th.traded?.[source] ?? false, skipResults: th.results?.[source] ?? false };
 }
 
 async function main() {
@@ -849,10 +891,10 @@ async function main() {
   if (process.argv.includes("--eod")) {
     // Resend the end-of-day report on demand, from the saved state.
     const dir = arg("state-dir", "_alerts");
-    const st = readJson(resolve(dir, "stocks.json"));
+    const st = null; // the Stocks feed is retired
     const ix = readJson(resolve(dir, "indices.json"));
     const sharp = readJson(resolve(dir, `${SHARP}.json`));
-    const date = st?.day?.date ?? ix?.day?.date ?? istDate();
+    const date = sharp?.day?.date ?? ix?.day?.date ?? istDate();
     for (const m of formatEod(st, ix, date, thresholdsFromEnv(), { sharpState: sharp })) await sendTelegram(m);
     console.log(`End-of-day report for ${date} sent.`);
     return;
@@ -860,10 +902,10 @@ async function main() {
   if (process.argv.includes("--snapshot")) {
     // What currently passes the alert rules: the tracked sets from the last run.
     const dir = arg("state-dir", "_alerts");
-    const st = readJson(resolve(dir, "stocks.json"));
+    const st = null; // the Stocks feed is retired
     const ix = readJson(resolve(dir, "indices.json"));
     const sharp = readJson(resolve(dir, `${SHARP}.json`));
-    const last = [st?.lastRunAt, ix?.lastRunAt, sharp?.lastRunAt].filter(Boolean).sort().pop();
+    const last = [ix?.lastRunAt, sharp?.lastRunAt].filter(Boolean).sort().pop();
     const at = last ? istTime(new Date(last)) : istTime();
     for (const m of formatEod(st, ix, istDate(), thresholdsFromEnv(), { snapshotAt: at, sharpState: sharp })) await sendTelegram(m);
     console.log(`Snapshot as of ${at} IST sent.`);
@@ -889,10 +931,10 @@ async function main() {
   if (!inAlertWindow(now)) {
     console.log(`Outside market hours (${istTime(now)} IST) — scores not compared, nothing sent.`);
     // The end-of-day summary still goes out if a stock run lands after the window.
-    if (source === "stocks" && prev && istMinutes(now) >= CLOSE_IST_MINUTES && prev.heartbeatDate !== today
+    if (source === HEARTBEAT_FEED && prev && istMinutes(now) >= CLOSE_IST_MINUTES && prev.heartbeatDate !== today
         && ![0, 6].includes(new Date(now.getTime() + IST_OFFSET_MS).getUTCDay())) {
-      for (const m of formatEod(prev, readJson(resolve(stateDir, "indices.json")), today, thresholdsFromEnv(),
-        { sharpState: readJson(resolve(stateDir, `${SHARP}.json`)) })) await sendTelegram(m);
+      for (const m of formatEod(null, readJson(resolve(stateDir, "indices.json")), today, thresholdsFromEnv(),
+        { sharpState: prev })) await sendTelegram(m);
       writeFileSync(statePath, JSON.stringify({ ...prev, heartbeatDate: today }, null, 1) + "\n");
       console.log("Heartbeat sent.");
     }
@@ -1015,10 +1057,9 @@ async function main() {
   // End-of-day heartbeat, piggybacking on the stock job so it runs on the real
   // scheduler (cron-job.org) rather than GitHub's unreliable cron. If the
   // stock job stops, the heartbeat stops too — which is the signal.
-  if (source === "stocks" && istMinutes(now) >= CLOSE_IST_MINUTES && state.heartbeatDate !== today) {
+  if (source === HEARTBEAT_FEED && istMinutes(now) >= CLOSE_IST_MINUTES && state.heartbeatDate !== today) {
     const indicesState = readJson(resolve(stateDir, "indices.json"));
-    for (const m of formatEod(state, indicesState, today, thresholdsFromEnv(),
-      { sharpState: readJson(resolve(stateDir, `${SHARP}.json`)) })) await sendTelegram(m);
+    for (const m of formatEod(null, indicesState, today, thresholdsFromEnv(), { sharpState: state })) await sendTelegram(m);
     state.heartbeatDate = today;
     console.log("Heartbeat sent.");
   }

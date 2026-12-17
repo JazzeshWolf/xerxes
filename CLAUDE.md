@@ -591,6 +591,25 @@ name that shows up in the stock screener without a peer group.
 
 ## Telegram conviction alerts (`scripts/alerts.mjs`, `alerts-state` branch)
 
+> **Dec 2026 rework (owner's call) — read this first; parts of the history below are superseded.**
+> - **The plain 📈 Stocks feed is retired** (its "Conviction alerts" step was removed from
+>   `stocks.yml`; `stocks.json` stays on `alerts-state`, unread). 💎 **Premium is the only stock feed.**
+> - **Premium gate** = the Gate Lab's stock *Recommended*: conviction 65+ · cushion 1.2σ+ · ROM 3%+ ·
+>   **5–20 days** · no known results before expiry · **traded today** (volume > 0) · **best strike per
+>   stock + expiry** (`RULES[SHARP].bestPerCard`). Archive to 16 Dec: 55 alerts, 1 in the money.
+> - **Index gate** = the index *Recommended*: conviction 40+ · cushion 1.5σ+ · ROM 2%+ · **7–16 days** ·
+>   traded today · best strike per index + expiry · not on expiry day. **Both sides alert; puts are
+>   highlighted** (own `NEW PE` section, ` · 🟢 put` on the card, put cards first) because every
+>   in-the-money result in the archive came from calls. DROPPED below 37 (exitBuffer 3).
+> - New gate pieces: `DEFAULT_MAX_DTE`, `DEFAULT_REQUIRE_TRADED`; repo variables `ALERT_MAX_DTE_SHARP`,
+>   `ALERT_MAX_DTE_INDEX`, `ALERT_MIN_DTE_INDEX` (data.yml / stocks.yml pass them). Any old `ALERT_MIN_*`
+>   **repository variable still set overrides these defaults** — clear them in Settings if present.
+> - **The end-of-day report now rides the premium step** (`HEARTBEAT_FEED`); `formatEod`/`formatHeartbeat`
+>   take `stocksState = null` to mean "Stocks retired".
+> - Both gates passed a five-part out-of-sample test (`analysis/test-gate.mjs` on the
+>   `claude/top-selling-candidates-performance-rkpkce` branch). Weights and bars are archive-fitted:
+>   re-test after each monthly expiry.
+
 A step at the end of `stocks.yml` and of `data.yml` messages the owner's
 Telegram bot when a contract crosses the bar, and follows it afterwards:
 

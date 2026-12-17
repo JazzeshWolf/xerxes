@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   isMonthly, DEFAULT_THRESHOLDS, DEFAULT_GATES, RULES, qualifies, cushionOf, mockEvents, loadAnnounced, table, inAlertWindow, formatEod, romPct, collectStocks, collectIndices, diff, formatMessages, formatHeartbeat, bumpDay,
   earningsDates, earningsBefore, SHARP, FEEDS, resultsInLife, gateText,
-  resultsWarnings, chainQuote, formatResultsWarnings, rememberResults, applyKnownResults,
+  resultsWarnings, chainQuote, formatResultsWarnings, rememberResults, applyKnownResults, HEARTBEAT_FEED,
 } from "./alerts.mjs";
 
 const TODAY = "2026-09-16";
@@ -169,9 +169,10 @@ describe("firing gates (2026-10-03)", () => {
   const st = (over = {}) => row({ conviction: 72, spot: 167, credit: 4500, dte: 5, ...over });
   const go = (r, gate) => diff({}, cur(r), { today: TODAY, isFresh: always, ...gate }).events.map((e) => e.kind);
 
-  it("defaults: index conviction 60 + cushion 1.5σ, stock conviction 70 + ROM 5% + 5 days, no index ROM bar", () => {
-    expect(DEFAULT_GATES).toMatchObject({ stocks: 70, indices: 60, rom: { stocks: 5, indices: 0 },
-      cushion: { stocks: 0, indices: 1.5 }, dte: { stocks: 5, indices: 0 } });
+  it("defaults (Dec 2026): index conviction 40 · cushion 1.5σ · ROM 2% · 7–16 days · traded; stock feed unchanged (retired)", () => {
+    expect(DEFAULT_GATES).toMatchObject({ stocks: 70, indices: 40, rom: { stocks: 5, indices: 2 },
+      cushion: { stocks: 0, indices: 1.5 }, dte: { stocks: 5, indices: 7 }, maxDte: { stocks: 0, indices: 16 },
+      traded: { stocks: false, indices: true } });
   });
 
   it("index: cushion 1.50 enters, 1.49 does not, whatever the ROM", () => {
@@ -383,7 +384,7 @@ describe("formatting", () => {
   it("cites the archive basis on new index alerts only", () => {
     const idx = formatMessages([{ kind: "NEW", row: row({ source: "indices", symbol: "NIFTY", kind: "Monthly", cushion: 1.8 }) }],
       { source: "indices", threshold: 40, minCushion: 1.5, when: "10:40" });
-    expect(idx[0]).toContain("index trades sold at 1.5σ+: 136 at conviction 40+, none finished in the money — only 7 so far at 60+");
+    expect(idx[0]).toContain("puts 178 trades, none finished in the money · calls 25, 7 in the money");
     expect(idx[0]).not.toContain("unproven");
     const stk = formatMessages([{ kind: "NEW", row: row() }], { source: "stocks", threshold: 70, when: "10:40" });
     expect(stk[0]).not.toContain("index trades");
@@ -453,7 +454,7 @@ describe("formatting", () => {
       conviction: 43, ltp: 48.7, lot: 65, credit: 3166, spot: 23100, pop: 0.96, cushion: 1.82 });
     const [m] = formatMessages([{ kind: "NEW", row: r }, { kind: "MOVED", from: 44, row: { ...r, strike: 55000, type: "CE", ltp: 1234.5, conviction: 48, cushion: null } }],
       { source: "indices", threshold: 40, minCushion: 1.5, when: "10:40", today: "2026-09-26" });
-    expect(m).toMatch(/NEW +CONV CUSH +PREM ROM POP/);
+    expect(m).toMatch(/NEW PE +CONV CUSH +PREM ROM POP/);
     // ROM: 3,166 ÷ (8% × 23,100 × 65 = 120,120) = 2.64%.
     expect(m).toMatch(/21600PE +43 +1\.82 +48\.7 +2\.6 +96/);
     expect(m).toMatch(/55000CE +44→48 +– +1,235/);
@@ -480,7 +481,7 @@ describe("formatting", () => {
     expect(m).toContain("Stocks · conviction 70+ · ROM 5%+ · 5+ days · at the close (1)");
     expect(m).toMatch(/1040PE +72/);
     expect(m).not.toContain("900CE");
-    expect(m).toMatch(/Indices · conviction 60\+ · cushion 1\.5σ\+ · at the close \(0\)<\/b>\nNone\./);
+    expect(m).toMatch(/Indices · conviction 40\+ · cushion 1\.5σ\+ · ROM 2%\+ · 7–16 days · traded today · at the close \(0\)<\/b>\nNone\./);
   });
 
   it("snapshot mode lists the same contracts under a snapshot heading, without run counts", () => {
@@ -571,35 +572,47 @@ describe("results warning on stock cards", () => {
 });
 
 describe("premium feed (stocks-sharp, 2026-11-01)", () => {
-  // WIPRO lot 3,000 at spot 167: 4,500 credit = 6% ROM; 1.30σ cushion; 41 days.
-  const ok = (over = {}) => row({ spot: 167, credit: 4500, cushion: 1.3, nextResults: null, ...over });
+  // WIPRO lot 3,000 at spot 167: 4,500 credit = 6% ROM; 1.30σ cushion; 15 days; traded.
+  const ok = (over = {}) => row({ spot: 167, credit: 4500, cushion: 1.3, nextResults: null, dte: 15, volume: 90000, ...over });
   const SHARP_GATE = { threshold: DEFAULT_GATES[SHARP], minRom: DEFAULT_GATES.rom[SHARP],
-    minCushion: DEFAULT_GATES.cushion[SHARP], minDte: DEFAULT_GATES.dte[SHARP], skipResults: DEFAULT_GATES.results[SHARP] };
+    minCushion: DEFAULT_GATES.cushion[SHARP], minDte: DEFAULT_GATES.dte[SHARP], maxDte: DEFAULT_GATES.maxDte[SHARP],
+    requireTraded: DEFAULT_GATES.traded[SHARP], skipResults: DEFAULT_GATES.results[SHARP] };
   const STOCK_GATE = { threshold: 70, minRom: 5, minDte: 5 };
   const go = (r, gate) => diff({}, cur(r), { today: TODAY, isFresh: always, ...gate }).events.map((e) => e.kind);
 
-  it("defaults to conviction 70 · ROM 5% · cushion 1.25σ · 5 days · no results before expiry", () => {
-    expect(SHARP_GATE).toEqual({ threshold: 70, minRom: 5, minCushion: 1.25, minDte: 5, skipResults: true });
-    expect(gateText(SHARP_GATE, SHARP)).toBe("conviction 70+ · cushion 1.25σ+ · ROM 5%+ · 5+ days · no results before expiry");
+  it("defaults (Dec 2026) to the Gate Lab's Recommended: 65 · 1.2σ · ROM 3% · 5–20 days · no results · traded", () => {
+    expect(SHARP_GATE).toEqual({ threshold: 65, minRom: 3, minCushion: 1.2, minDte: 5, maxDte: 20, requireTraded: true, skipResults: true });
+    expect(gateText(SHARP_GATE, SHARP)).toBe("conviction 65+ · cushion 1.2σ+ · ROM 3%+ · 5–20 days · no results before expiry · traded today · best strike");
   });
 
-  it("leaves the existing stock and index gates untouched", () => {
-    expect(DEFAULT_GATES).toMatchObject({ stocks: 70, indices: 60, rom: { stocks: 5, indices: 0 },
-      cushion: { stocks: 0, indices: 1.5 }, dte: { stocks: 5, indices: 0 }, results: { stocks: false, indices: false } });
-    expect(RULES[SHARP]).toEqual(RULES.stocks);
+  it("keeps the retired stock feed's defaults; premium takes the best strike per stock + expiry", () => {
+    expect(DEFAULT_GATES).toMatchObject({ stocks: 70, rom: { stocks: 5 }, cushion: { stocks: 0 }, dte: { stocks: 5 },
+      results: { stocks: false, indices: false } });
+    expect(RULES[SHARP]).toEqual({ ...RULES.stocks, bestPerCard: true });
     expect(FEEDS[SHARP].data).toBe("stocks");
   });
 
-  it("cushion 1.25 enters, 1.24 does not; the forecast cushion is the one gated", () => {
-    expect(go(ok({ cushion: 1.25 }), SHARP_GATE)).toEqual(["NEW"]);
-    expect(go(ok({ cushion: 1.24 }), SHARP_GATE)).toEqual([]);
+  it("cushion 1.2 enters, 1.19 does not; the forecast cushion is the one gated", () => {
+    expect(go(ok({ cushion: 1.2 }), SHARP_GATE)).toEqual(["NEW"]);
+    expect(go(ok({ cushion: 1.19 }), SHARP_GATE)).toEqual([]);
     expect(go(ok({ cushion: null }), SHARP_GATE)).toEqual([]); // can't verify → no
   });
 
-  it("each of conviction, ROM and days still binds", () => {
-    expect(go(ok({ conviction: 69 }), SHARP_GATE)).toEqual([]);
-    expect(go(ok({ credit: 3680 }), SHARP_GATE)).toEqual([]); // ROM 4.9%
+  it("each of conviction, ROM, days (both ends) and traded binds", () => {
+    expect(go(ok({ conviction: 64 }), SHARP_GATE)).toEqual([]);
+    expect(go(ok({ conviction: 65 }), SHARP_GATE)).toEqual(["NEW"]);
+    expect(go(ok({ credit: 2170 }), SHARP_GATE)).toEqual([]); // ROM 2.9%
     expect(go(ok({ dte: 4 }), SHARP_GATE)).toEqual([]);
+    expect(go(ok({ dte: 20 }), SHARP_GATE)).toEqual(["NEW"]);
+    expect(go(ok({ dte: 21 }), SHARP_GATE)).toEqual([]);
+    expect(go(ok({ volume: 0 }), SHARP_GATE)).toEqual([]);
+    expect(go(ok({ volume: null }), SHARP_GATE)).toEqual([]); // can't verify → no
+  });
+
+  it("sends one card per stock + expiry: the best qualifying strike", () => {
+    const a = ok({ strike: 190, conviction: 70 }), b = ok({ strike: 195, conviction: 73 }), c = ok({ strike: 200, expiry: "2026-11-24", conviction: 66 });
+    const d = diff({}, cur(a, b, c), { today: TODAY, isFresh: always, ...SHARP_GATE, bestPerCard: RULES[SHARP].bestPerCard });
+    expect(d.events.map((e) => `${e.row.strike}`).sort()).toEqual(["195", "200"]);
   });
 
   it("skips a contract with a Results date inside its life, today included", () => {
@@ -648,6 +661,51 @@ describe("premium feed (stocks-sharp, 2026-11-01)", () => {
   });
 });
 
+describe("Dec 2026 rework: index gate, puts highlighted, stock feed retired", () => {
+  const IX_GATE = { threshold: DEFAULT_GATES.indices, minRom: DEFAULT_GATES.rom.indices, minCushion: DEFAULT_GATES.cushion.indices,
+    minDte: DEFAULT_GATES.dte.indices, maxDte: DEFAULT_GATES.maxDte.indices, requireTraded: DEFAULT_GATES.traded.indices };
+  // NIFTY lot 65 at 23,100: 8% margin = 120,120; 3,166 credit = 2.64% ROM; 1.6σ; 10 days; traded.
+  const ix = (over = {}) => row({ source: "indices", symbol: "NIFTY", expiry: "2026-09-26", strike: 21600, type: "PE", kind: "Weekly",
+    conviction: 45, spot: 23100, lot: 65, ltp: 48.7, credit: 3166, cushion: 1.6, dte: 10, volume: 5000, pop: 0.96, ...over });
+  const go = (r) => diff({}, cur(r), { today: TODAY, isFresh: always, ...IX_GATE }).events.map((e) => e.kind);
+
+  it("the index gate binds on conviction, cushion, ROM, both day limits and traded; both sides enter", () => {
+    expect(go(ix())).toEqual(["NEW"]);
+    expect(go(ix({ type: "CE", strike: 24600 }))).toEqual(["NEW"]); // calls still alert
+    expect(go(ix({ conviction: 39 }))).toEqual([]);
+    expect(go(ix({ cushion: 1.49 }))).toEqual([]);
+    expect(go(ix({ credit: 2300 }))).toEqual([]); // ROM 1.9%
+    expect(go(ix({ dte: 6 }))).toEqual([]);
+    expect(go(ix({ dte: 17 }))).toEqual([]);
+    expect(go(ix({ volume: 0 }))).toEqual([]);
+  });
+
+  it("highlights puts: their own section, a 🟢 on the card, and put cards first", () => {
+    const put = ix(), call = ix({ symbol: "BANKNIFTY", strike: 58000, type: "CE", conviction: 60, lot: 30, spot: 55000, credit: 4000 });
+    const [m] = formatMessages([{ kind: "NEW", row: call }, { kind: "NEW", row: put }], { source: "indices", ...IX_GATE, when: "10:40", today: TODAY });
+    expect(m).toContain("<b>NIFTY · 26 Sep</b> · 🟢 put");
+    expect(m).not.toContain("<b>BANKNIFTY · 26 Sep</b> · 🟢");
+    expect(m.indexOf("NIFTY · 26 Sep")).toBeLessThan(m.indexOf("BANKNIFTY · 26 Sep")); // put card leads despite lower conviction
+    expect(m).toMatch(/NEW PE +CONV/);
+    expect(m).toMatch(/NEW CE +CONV/);
+    for (const block of m.match(/<pre>([\s\S]*?)<\/pre>/g)) for (const l of block.replace(/<\/?pre>/g, "").split("\n")) expect(l.length).toBeLessThanOrEqual(32);
+  });
+
+  it("the end-of-day report runs without the retired Stocks feed", () => {
+    const D = "2026-09-28";
+    const d = (runs) => ({ day: { date: D, runs, NEW: 0, MOVED: 0, DROPPED: 0, LEFT: 0 }, lastRunAt: "2026-09-28T10:05:00Z", tracked: {} });
+    const hb = formatHeartbeat(null, d(70), D, d(30));
+    expect(hb).toMatch(/^✓/);
+    expect(hb).not.toContain("Stocks");
+    expect(hb).toContain("Last run: indices 15:35 · premium 15:35 IST");
+    expect(formatHeartbeat(null, d(70), D, d(0))).toContain("zero times");
+    const [eod] = formatEod(null, d(70), D, DEFAULT_GATES, { sharpState: d(30) });
+    expect(eod).not.toContain("📈 <b>Stocks");
+    expect(eod).toContain("💎 <b>Premium");
+    expect(HEARTBEAT_FEED).toBe(SHARP);
+  });
+});
+
 describe("premium feed in the end-of-day report", () => {
   const D = "2026-09-28";
   const day = (runs, extra = {}) => ({ day: { date: D, runs, NEW: 0, MOVED: 0, DROPPED: 0, LEFT: 0 }, ...extra });
@@ -658,7 +716,7 @@ describe("premium feed in the end-of-day report", () => {
 
   it("leads with the premium list, then stocks, then indices", () => {
     const [m] = formatEod(st, ix, D, DEFAULT_GATES, { sharpState: sharp });
-    const iP = m.indexOf("💎 <b>Premium · conviction 70+ · cushion 1.25σ+ · ROM 5%+ · 5+ days · no results before expiry · at the close (1)</b>");
+    const iP = m.indexOf("💎 <b>Premium · conviction 65+ · cushion 1.2σ+ · ROM 3%+ · 5–20 days · no results before expiry · traded today · at the close (1)</b>");
     const iS = m.indexOf("📈 <b>Stocks · conviction 70+");
     const iI = m.indexOf("🏛 <b>Indices ·");
     expect(iP).toBeGreaterThan(0);
@@ -687,7 +745,7 @@ describe("premium feed in the end-of-day report", () => {
     // whole entry gate) leaves it out once results fall inside its life.
     const late = day(30, { tracked: { p: { ...prem, earnings: [{ kind: "Results", date: "2026-10-05" }] } } });
     const [snap] = formatEod(st, ix, D, DEFAULT_GATES, { snapshotAt: "13:15", sharpState: late });
-    expect(snap).toContain("Premium · conviction 70+ · cushion 1.25σ+ · ROM 5%+ · 5+ days · no results before expiry · now (0)");
+    expect(snap).toContain("Premium · conviction 65+ · cushion 1.2σ+ · ROM 3%+ · 5–20 days · no results before expiry · traded today · now (0)");
     const [eod] = formatEod(st, ix, D, DEFAULT_GATES, { sharpState: late });
     expect(eod).toMatch(/195CE +74/); // the close lists everything still tracked at 70+
   });
