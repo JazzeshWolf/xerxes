@@ -1012,6 +1012,8 @@ function drawJourney(){
 })();
 
 var PSORT={k:'sent',dir:-1};
+/* return on real margin: the build's own figure (credit and margin on the contract's lot) when it has one */
+function realRom(p){return p.romReal!=null?p.romReal:p.margin?p.ltp*p.lot/p.margin*100:null}
 /* A card's result: archived closes first; where they run out (the archive's last close, or
    lost days), the bot's own 15-minute snapshots decide whether the 50% GTT would have filled,
    and the latest live price marks what is still open. */
@@ -1097,8 +1099,8 @@ function premSection(){
     {k:'rom',t:'ROM est.',get:function(z){return z.r[CO.rom]},fmt:function(z){return z.r[CO.rom].toFixed(1)+'%'}},
     {k:'margin',t:'Real margin',get:function(z){return z.r.prem.margin},
       fmt:function(z){var m=z.r.prem.margin;return m?'<span title="'+({card:'at the card',later:'first seen after the card',now:'from the current screener list'}[z.r.prem.marginSrc]||'')+'">'+inr(m)+(z.r.prem.marginSrc==='card'?'':' †')+'</span>':'–'}},
-    {k:'romr',t:'Real ROM',get:function(z){var m=z.r.prem.margin;return m?z.r.prem.ltp*z.r.prem.lot/m*100:null},
-      fmt:function(z){var m=z.r.prem.margin;return m?(z.r.prem.ltp*z.r.prem.lot/m*100).toFixed(1)+'%':'–'}},
+    {k:'romr',t:'Real ROM',get:function(z){return realRom(z.r.prem)},
+      fmt:function(z){var v=realRom(z.r.prem);return v!=null?v.toFixed(1)+'%':'–'}},
     {k:'credit',t:'Credit/lot',get:function(z){return z.r.prem.ltp*z.r.prem.lot},fmt:function(z){return inr(z.r.prem.ltp*z.r.prem.lot)}},
     {k:'exit',t:'Exit',al:'l',get:function(z){return !z.x?'0':z.x.how==='take'?'4':z.x.how==='stop'?'3':z.x.how==='expiry'?'2':'1'},
       fmt:function(z){var x=z.x;return !x?'<span class="pill neu">no close yet</span>':x.how==='take'?'<span class="pill ok" title="'+(x.when?'by '+x.when+' IST':'')+'">took '+F.take+'%'+(x.src?' *':'')+'</span>':

@@ -212,7 +212,7 @@ function build(kind) {
         out: exitV == null ? null : r21((p.ltp - exitV) / (MP * p.spot) * 100),
         // after the archive's last close: the bot's own snapshots and the live chain (cards.mjs)
         takeAt: p.takeAt ?? null, seen: p.seen ?? null, live: p.live ?? null,
-        margin: p.margin ?? null, marginSrc: p.marginSrc ?? null });
+        margin: p.margin ?? null, romReal: p.romReal ?? null, marginSrc: p.marginSrc ?? null });
     }
   }
   const J = { meta: { ...meta(MP), pool: poolN }, dict: { day: DAY, sym: SYM, exp: EXP, sector: SEC }, hol: [...HOL], cols, contracts, scored, paths, events: {} };
