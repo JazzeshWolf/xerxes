@@ -55,9 +55,12 @@ if (wantLive) {
     const ex = f.expiries?.[c.e] || Object.values(f.expiries || {}).find((x) => x.date === c.e);
     const leg = ex?.chain?.find((x) => x.strike === c.k && x.type === c.t);
     const spot = typeof f.spot === 'object' ? f.spot?.price : f.spot;
+    // The contract's own lot (lots are revised per series; the bot's snapshots before
+    // 18 Dec carried one lot per stock, wrong on the other month for PFC, RVNL, IRFC, WAAREEENER).
+    if (ex?.lotSize > 0 && ex.lotSize !== c.lot) { c.lotWas = c.lot; c.lot = ex.lotSize; }
     if (leg && leg.ltp != null && f.asOf) { c.live = { at: ist(f.quotedAt || f.asOf), ltp: leg.ltp, bid: leg.bid ?? null, spot: spot ?? null }; n++; }
   }
-  console.log('live marks', n, 'of', cards.length);
+  console.log('live marks', n, 'of', cards.length, '· lot corrected on', cards.filter((c) => c.lotWas).map((c) => `${c.s} ${c.e} ${c.k}${c.t} ${c.lotWas}→${c.lot}`).join(', ') || 'none');
   // Real margin for cards still on the displayed list, when no snapshot carried one.
   try {
     const cj = await (await fetch(BASE + 'candidates.json')).json();
