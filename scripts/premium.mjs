@@ -286,7 +286,7 @@ async function main() {
   }
   const when = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 16).replace("T", " ") + " IST";
   const msg = await sendPremium(premiumFromCandidate(c, {
-    spot: file?.spot?.price ?? null, lot: file?.lotSize ?? null, quotedAt: file?.quotedAt ?? file?.asOf ?? null,
+    spot: file?.spot?.price ?? null, lot: c.lot ?? file?.expiries?.[c.expiry]?.lotSize ?? file?.lotSize ?? null, quotedAt: file?.quotedAt ?? file?.asOf ?? null,
   }), { test: true, when });
   console.log(`premium test sent: ${c.symbol} ${c.strike} ${c.type} ${c.expiry} (message ${msg.message_id})`);
 }

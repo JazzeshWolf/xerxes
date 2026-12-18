@@ -375,6 +375,7 @@ async function fetchStock(token, symbol, instruments, equityKey) {
     chainsByExpiry,
     orderedExpiries: gotExpiries,
     lotSize: picked.lotSize,
+    lotByExpiry: picked.lotByExpiry ?? {},
     future: futQ?.lastPrice != null && picked.future ? { price: futQ.lastPrice, expiry: picked.future.expiry, oi: futQ.oi } : null,
     volume: uq?.volume ?? null,
     prevClose: (closesC.history ?? []).map((p) => p).filter((p) => p.t < today).pop()?.v ?? uq?.prevClose ?? null,
@@ -417,12 +418,15 @@ function buildOutlook(raw, spot, changePct, bench) {
 
 function buildStock(name, raw, vix, prevIvHistory = [], newsBundle = null, bench = null) {
   const spot = raw.spot;
+  // This expiry's own lot (lots are revised per series), else the stock's.
+  const lotOf = (e) => raw.lotByExpiry?.[e] ?? raw.lotSize ?? 1;
   const expiries = {};
   const ordered = raw.orderedExpiries.filter((e) => raw.chainsByExpiry[e]);
   const gap = A.gapProfile(raw.ohlc ?? [], 60);
   for (const e of ordered) {
     const trimmed = trimToWindow(raw.chainsByExpiry[e], spot);
-    expiries[e] = computeExpiry(trimmed, spot, e, "monthly", { ohlc: raw.ohlc, lotSize: raw.lotSize ?? 1 });
+    expiries[e] = computeExpiry(trimmed, spot, e, "monthly", { ohlc: raw.ohlc, lotSize: lotOf(e) });
+    expiries[e].lotSize = raw.lotByExpiry?.[e] ?? raw.lotSize ?? null;
   }
   const defaultExpiry = ordered[0];
   const dflt = expiries[defaultExpiry];
@@ -489,7 +493,7 @@ function buildStock(name, raw, vix, prevIvHistory = [], newsBundle = null, bench
   for (const e of ordered) {
     scoreCandidates(expiries[e], {
       spot,
-      lotSize: raw.lotSize ?? 1,
+      lotSize: lotOf(e),
       verdict: expiries[e].verdict,
       gap,
       term,
@@ -498,7 +502,7 @@ function buildStock(name, raw, vix, prevIvHistory = [], newsBundle = null, bench
     });
   }
 
-  const liquidity = A.liquidityScore(nearChain, raw.lotSize ?? 1, 0);
+  const liquidity = A.liquidityScore(nearChain, lotOf(defaultExpiry), 0);
   // Per-expiry raw liquidity, so the far month is later ranked against far
   // months rather than inheriting the near month's (much better) numbers.
   const liquidityByExpiry = {};
@@ -506,7 +510,7 @@ function buildStock(name, raw, vix, prevIvHistory = [], newsBundle = null, bench
     liquidityByExpiry[EXPIRY_SLOTS[i] ?? `x${i}`] = {
       date: e,
       dte: expiries[e].dte,
-      raw: A.liquidityScore(raw.chainsByExpiry[e], raw.lotSize ?? 1, 0),
+      raw: A.liquidityScore(raw.chainsByExpiry[e], lotOf(e), 0),
     };
   });
 
@@ -527,7 +531,8 @@ function buildStock(name, raw, vix, prevIvHistory = [], newsBundle = null, bench
     index: raw.symbol,
     name,
     expiryKind: "monthly (F&O)",
-    lotSize: raw.lotSize ?? null,
+    // The DEFAULT (nearest) expiry's lot; each expiry block carries its own `lotSize`.
+    lotSize: raw.lotByExpiry?.[defaultExpiry] ?? raw.lotSize ?? null,
     spot: { price: A.round(spot, 2), prevClose: A.round(prevClose, 2), changePct, history: [] },
     vix: { value: vix.value, history: [] },
     future: raw.future ? { price: A.round(raw.future.price, 2), expiry: raw.future.expiry, oi: raw.future.oi, basisPts: A.round(basisPts, 1) } : null,
@@ -1049,8 +1054,8 @@ async function main() {
           // The mark, not the last print. With markAt:"ltp" (today) these are
           // identical; when the bid becomes the mark this is what stops the
           // screen quoting a credit nobody could collect.
-          creditPerLot: A.round((c.mark ?? c.ltp) * (b.snap.lotSize ?? 1), 0),
-          lot: b.snap.lotSize ?? null,
+          creditPerLot: A.round((c.mark ?? c.ltp) * (exp.lotSize ?? b.snap.lotSize ?? 1), 0),
+          lot: exp.lotSize ?? b.snap.lotSize ?? null,
           liquidity: bucket,
           vrp: exp.metrics.vrp ?? null,
           ivRank: exp.metrics.ivRank ?? null,

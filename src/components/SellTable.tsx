@@ -44,7 +44,7 @@ export function SellTable({ snap, exp }: { snap: Snapshot; exp: ExpiryBlock }) {
     v.verdict === "BULLISH" ? "PE" : v.verdict === "BEARISH" ? "CE" : null;
   const [side, setSide] = useState<"PE" | "CE">(favored ?? "PE");
   const rows = exp.candidates.filter((c) => c.type === side).slice(0, 8);
-  const lot = snap.lotSize;
+  const lot = exp.lotSize ?? snap.lotSize;
   // Both stocks and indices now carry a sell-conviction per strike, but a
   // snapshot published before that shipped won't — the extra columns are
   // rendered only when the data actually has them.

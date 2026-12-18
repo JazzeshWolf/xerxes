@@ -135,7 +135,7 @@ export function PositionTab({ snap, exp }: { snap: Snapshot; exp: ExpiryBlock })
         )}
         <div className="flex items-center justify-between mt-2">
           <button onClick={addLeg} className="text-[11px] px-2.5 py-1 rounded-full border border-white/15 text-white/70 active:bg-white/[0.08]">+ add leg</button>
-          <span className="text-[10px] text-white/40">lot size {snap.lotSize ?? "—"} · lots × premium = credit/leg</span>
+          <span className="text-[10px] text-white/40">lot size {exp.lotSize ?? snap.lotSize ?? "—"} · lots × premium = credit/leg</span>
         </div>
       </Card>
 

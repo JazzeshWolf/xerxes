@@ -180,6 +180,7 @@ async function fetchViaUpstox(cfg, instruments) {
       orderedExpiries: gotExpiries,
       labels,
       lotSize: picked.lotSize,
+      lotByExpiry: picked.lotByExpiry ?? {},
     };
   } catch (e) {
     console.warn(`upstox ${cfg.assetSymbol} failed: ${e.message}`);
@@ -354,6 +355,8 @@ function buildIndex(cfg, raw, prev) {
   const expiries = {};
   for (const e of ordered) {
     expiries[e] = computeExpiry(raw.chainsByExpiry[e], spot, e, raw.labels[e] ?? "weekly", { ohlc: raw.spotOhlc });
+    // This expiry's own lot: index lots are revised per series too.
+    expiries[e].lotSize = raw.lotByExpiry?.[e] ?? raw.lotSize ?? null;
   }
   // Default to the nearest expiry — on expiry day that's today's contract
   // (dte 0), which is what a seller is watching; the dropdown still offers the
@@ -439,7 +442,7 @@ function buildIndex(cfg, raw, prev) {
         const conv = A.sellConviction({
           ...A.INDEX_SELL_OPTS,
           type: c.type, strike: c.strike, ltp: c.mark ?? c.ltp, iv: c.iv,
-          oi: row?.oi ?? c.oi, volume: c.volume ?? row?.volume ?? 0, lotSize: raw.lotSize ?? 1,
+          oi: row?.oi ?? c.oi, volume: c.volume ?? row?.volume ?? 0, lotSize: b.lotSize ?? raw.lotSize ?? 1,
           quote: c.quoteQuality != null
             ? { quality: c.quoteQuality, spreadPct: c.spreadPct, oiLots: c.oiLots, volume: c.volume ?? 0 }
             : null,

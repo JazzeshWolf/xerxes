@@ -126,7 +126,8 @@ function payoffAt(S: number, legs: LegResolved[], lotSize: number): number {
 }
 
 export function analyzePosition(legs: Leg[], snap: Snapshot, exp: ExpiryBlock): PositionResult {
-  const lotSize = snap.lotSize ?? 0;
+  // This expiry's lot (revised per series), else the snapshot's.
+  const lotSize = exp.lotSize ?? snap.lotSize ?? 0;
   const resolved = resolveLegs(legs, exp.chain);
   const spot = snap.spot.price;
   const em = exp.metrics.expectedMove ?? spot * 0.02;

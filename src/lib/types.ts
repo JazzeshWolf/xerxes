@@ -244,6 +244,9 @@ export interface ExpiryBlock {
   candidates: SellCandidate[];
   chain: ChainRow[];
   verdict?: Verdict; // direction read on THIS expiry (older files may lack it)
+  /** THIS expiry's lot. NSE revises lots per series, so near and far months can
+   *  differ; `Snapshot.lotSize` is the default expiry's. Absent on older files. */
+  lotSize?: number | null;
 }
 
 /** 1W / 1M / 2M → the expiry whose DTE best matches, `fallback` = poor match. */

@@ -303,7 +303,7 @@ export function collectStocks(candidates, stockFiles, sinceAsOf = null) {
         rows.set(key(sym, e.date, c.strike, c.type), {
           source: "stocks", symbol: sym, name: f.name, expiry: e.date, dte: e.dte,
           strike: c.strike, type: c.type, conviction: c.conviction, ltp: c.ltp,
-          lot: f.lotSize, credit: Math.round(c.ltp * f.lotSize), kind: "Monthly", displayed: false, volume: c.volume ?? null,
+          lot: e.lotSize ?? f.lotSize, credit: Math.round(c.ltp * (e.lotSize ?? f.lotSize)), kind: "Monthly", displayed: false, volume: c.volume ?? null,
           spot: spotOf[sym], pop: c.pProfit ?? null, cushion: cushionOf(c),
           earnings: earnOf[sym], quotedAt: f.quotedAt ?? f.asOf ?? null,
         });
@@ -313,7 +313,7 @@ export function collectStocks(candidates, stockFiles, sinceAsOf = null) {
   for (const block of candidates?.expiries ?? []) {
     for (const c of block.candidates ?? []) {
       const k = key(c.symbol, c.expiry, c.strike, c.type);
-      const lot = c.creditPerLot && c.ltp ? Math.round(c.creditPerLot / c.ltp) : rows.get(k)?.lot;
+      const lot = c.lot ?? (c.creditPerLot && c.ltp ? Math.round(c.creditPerLot / c.ltp) : rows.get(k)?.lot);
       rows.set(k, {
         ...(rows.get(k) ?? {}),
         source: "stocks", symbol: c.symbol, name: c.name, expiry: c.expiry, dte: c.dte,
@@ -359,7 +359,7 @@ export function collectIndices(indexFiles, lastAsOf = {}) {
         rows.set(key(sym, e.date, c.strike, c.type), {
           source: "indices", symbol: sym, name: f.name, expiry: e.date, dte: e.dte,
           strike: c.strike, type: c.type, conviction: c.conviction, ltp: c.ltp,
-          lot: f.lotSize, credit: Math.round(c.ltp * f.lotSize),
+          lot: e.lotSize ?? f.lotSize, credit: Math.round(c.ltp * (e.lotSize ?? f.lotSize)),
           spot: f.spot?.price ?? null, pop: c.pProfit ?? null, cushion: cushionOf(c),
           kind: isMonthly(e.date, listed) ? "Monthly" : "Weekly", displayed: true, volume: c.volume ?? null,
         });

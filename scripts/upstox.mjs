@@ -205,8 +205,15 @@ export function pickIndex(instruments, assetSymbol, foSegment, todayIso) {
     .filter((e) => e >= todayIso);
   const futs = rows.filter((r) => r.isFuture && r.expiry && r.expiry >= todayIso);
   const future = futs.sort((a, b) => (a.expiry < b.expiry ? -1 : 1))[0] ?? null;
-  const lotSize = optRows.find((r) => r.lotSize > 0)?.lotSize ?? future?.lotSize ?? null;
-  return { optionExpiries, future, lotSize };
+  // Lot PER EXPIRY. NSE revises lots and the change applies from a given
+  // series on, so the near and far months can differ (Dec 2026: PFC 1300 Dec /
+  // 1525 Jan, RVNL 1925 / 2525, IRFC 5425 / 6450, WAAREEENER 175 / 225). One lot
+  // per underlying mis-stated credit per lot by up to ~30% on the other month.
+  const lotByExpiry = {};
+  for (const r of optRows) if (r.lotSize > 0 && lotByExpiry[r.expiry] == null) lotByExpiry[r.expiry] = r.lotSize;
+  // `lotSize` = the NEAREST expiry's lot (was: whichever row the master listed first).
+  const lotSize = lotByExpiry[optionExpiries[0]] ?? optRows.find((r) => r.lotSize > 0)?.lotSize ?? future?.lotSize ?? null;
+  return { optionExpiries, future, lotSize, lotByExpiry };
 }
 
 /**

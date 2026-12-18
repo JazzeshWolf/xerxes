@@ -13,6 +13,8 @@ export function SpotStrip({
   onExpiryChange: (e: string) => void;
 }) {
   const chg = snap.spot.changePct;
+  // The selected expiry's lot: lots are revised per series.
+  const lot = snap.expiries[selectedExpiry]?.lotSize ?? snap.lotSize;
   return (
     <Card>
       <div className="flex items-start justify-between">
@@ -25,7 +27,7 @@ export function SpotStrip({
           </div>
           <div className="text-[11px] text-white/40 mt-0.5">
             {snap.name} · {snap.expiryKind}
-            {snap.lotSize != null && ` · lot ${snap.lotSize}`}
+            {lot != null && ` · lot ${lot}`}
           </div>
         </div>
         <div className="text-right space-y-1">

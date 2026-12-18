@@ -63,3 +63,35 @@ describe("premium card with real margin", () => {
     expect(premiumCaption(p)).toContain("ROM 3.6% (est.)");
   });
 });
+
+import { pickIndex } from "./upstox.mjs";
+import { collectStocks } from "./alerts.mjs";
+
+describe("lot per expiry (NSE revises lots per series)", () => {
+  const D = (m, d) => Date.UTC(2026 + (m > 11 ? 1 : 0), m % 12, d);
+  // Listed far month FIRST, as the master may order it: the old code took that lot for every expiry.
+  const inst = [
+    { segment: "NSE_FO", instrument_type: "CE", asset_symbol: "PFC", expiry: D(12, 25), strike_price: 350, lot_size: 1525, instrument_key: "k1" },
+    { segment: "NSE_FO", instrument_type: "CE", asset_symbol: "PFC", expiry: D(11, 29), strike_price: 330, lot_size: 1300, instrument_key: "k2" },
+    { segment: "NSE_FO", instrument_type: "FUT", asset_symbol: "PFC", expiry: D(11, 29), lot_size: 1300, instrument_key: "k3" },
+  ];
+  it("pickIndex returns each expiry's lot and the NEAREST expiry's as lotSize", () => {
+    const p = pickIndex(inst, "PFC", "NSE_FO", "2026-12-18");
+    expect(p.lotByExpiry).toEqual({ "2027-01-25": 1525, "2026-12-29": 1300 });
+    expect(p.lotSize).toBe(1300);
+  });
+  it("alerts price a contract on its own expiry's lot", () => {
+    const file = { index: "PFC", name: "PFC", lotSize: 1300, asOf: "2026-12-18T09:00:00Z", spot: { price: 311 },
+      expiries: {
+        "2026-12-29": { date: "2026-12-29", dte: 11, lotSize: 1300, candidates: [{ strike: 330, type: "CE", conviction: 60, ltp: 1.25 }] },
+        "2027-01-25": { date: "2027-01-25", dte: 38, lotSize: 1525, candidates: [{ strike: 350, type: "CE", conviction: 80, ltp: 3 }] },
+      } };
+    const cands = { expiries: [{ slot: "next", candidates: [
+      { symbol: "PFC", name: "PFC", expiry: "2027-01-25", dte: 38, strike: 350, type: "CE", conviction: 80, ltp: 3, lot: 1525, creditPerLot: 4575 },
+    ] }] };
+    const { rows } = collectStocks(cands, { PFC: file });
+    const get = (e, k) => [...rows.values()].find((r) => r.expiry === e && r.strike === k);
+    expect(get("2026-12-29", 330)).toMatchObject({ lot: 1300, credit: 1625 });
+    expect(get("2027-01-25", 350)).toMatchObject({ lot: 1525, credit: 4575 });
+  });
+});

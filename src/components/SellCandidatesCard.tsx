@@ -23,7 +23,7 @@ export function SellCandidatesCard({ snap, exp }: { snap: Snapshot; exp: ExpiryB
   const nCall = all.length - nPut;
   const rows = side === "ALL" ? all : all.filter((c) => c.type === side);
   const shown = rows.slice(0, MAX_ROWS);
-  const lot = snap.lotSize;
+  const lot = exp.lotSize ?? snap.lotSize;
 
   // The per-expiry verdict, not `snap.verdict` — the top-level one is the
   // NEAREST expiry's (build-data.mjs writes it that way for back-compat), so on
