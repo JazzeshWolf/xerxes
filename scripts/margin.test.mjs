@@ -17,13 +17,13 @@ describe("parseMargin", () => {
 describe("optionKeyIndex", () => {
   it("indexes NSE_FO option contracts by symbol|expiry|strike|type", () => {
     const inst = [
-      { segment: "NSE_FO", instrument_type: "CE", asset_symbol: "WAAREEENER", expiry: Date.UTC(2026, 11, 29), strike_price: 2240, instrument_key: "NSE_FO|1" },
+      { segment: "NSE_FO", instrument_type: "CE", asset_symbol: "WAAREEENER", expiry: Date.UTC(2026, 11, 29), strike_price: 2240, lot_size: 175, instrument_key: "NSE_FO|1" },
       { segment: "NSE_FO", instrument_type: "FUT", asset_symbol: "WAAREEENER", expiry: Date.UTC(2026, 11, 29), instrument_key: "NSE_FO|2" },
       { segment: "NSE_EQ", instrument_type: "EQ", trading_symbol: "WAAREEENER", instrument_key: "NSE_EQ|3" },
     ];
     const m = optionKeyIndex(inst);
     expect(m.size).toBe(1);
-    expect(m.get(optionKeyOf("WAAREEENER", "2026-12-29", 2240, "CE"))).toBe("NSE_FO|1");
+    expect(m.get(optionKeyOf("WAAREEENER", "2026-12-29", 2240, "CE"))).toEqual({ key: "NSE_FO|1", lot: 175 });
   });
 });
 

@@ -759,7 +759,11 @@ async function stampMargins(token, instruments, blocks) {
   const rows = blocks.flatMap((b) => b.candidates);
   if (!rows.length) return;
   const keys = upstox.optionKeyIndex(instruments);
-  const items = rows.map((r) => ({ key: keys.get(upstox.optionKeyOf(r.symbol, r.expiry, r.strike, r.type)) ?? null, qty: r.lot }));
+  const found = rows.map((r) => keys.get(upstox.optionKeyOf(r.symbol, r.expiry, r.strike, r.type)) ?? null);
+  // The CONTRACT's lot, not the stock file's: lots are revised per expiry.
+  const items = rows.map((r, i) => ({ key: found[i]?.key ?? null, qty: found[i]?.lot || r.lot }));
+  const lotDiff = rows.filter((r, i) => found[i]?.lot && r.lot && found[i].lot !== r.lot).map((r) => `${r.symbol} ${r.expiry}`);
+  if (lotDiff.length) console.log(`margins: contract lot differs from the stock file's on ${[...new Set(lotDiff)].join(", ")}`);
   const missing = items.filter((i) => !i.key).length;
   if (missing) console.warn(`margins: ${missing}/${rows.length} displayed contracts not found in the instrument master`);
   const got = await upstox.shortMargins(token, items);
@@ -768,7 +772,10 @@ async function stampMargins(token, instruments, blocks) {
     r.margin = m?.total ?? null;
     r.marginSpan = m?.span ?? null;
     r.marginExposure = m?.exposure ?? null;
-    r.romReal = m?.total && r.creditPerLot != null ? A.round((r.creditPerLot / m.total) * 100, 2) : null;
+    r.marginLot = items[i].qty ?? null;
+    // Credit on the same quantity the margin was quoted for.
+    const credit = items[i].qty && r.creditPerLot != null && r.lot ? r.creditPerLot * (items[i].qty / r.lot) : r.creditPerLot;
+    r.romReal = m?.total && credit != null ? A.round((credit / m.total) * 100, 2) : null;
   });
 }
 

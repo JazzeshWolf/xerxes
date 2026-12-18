@@ -114,16 +114,19 @@ export function pickEquityKeys(instruments, symbols) {
 }
 
 /**
- * { "SYMBOL|YYYY-MM-DD|strike|CE": instrument_key } for every option contract in
+ * { "SYMBOL|YYYY-MM-DD|strike|CE": { key, lot } } for every option contract in
  * `segment`, from the instrument master. Used to look up the contracts the
- * screener displays so their exchange margin can be fetched.
+ * screener displays so their exchange margin can be fetched. `lot` is THAT
+ * contract's lot: NSE revises lots per expiry, so the far month can differ from
+ * the near month (and from the stock file's `lotSize`), and the margin endpoint
+ * rejects a quantity that isn't a multiple of it (UDAPI1104).
  */
 export function optionKeyIndex(instruments, segment = "NSE_FO") {
   const out = new Map();
   for (const raw of instruments ?? []) {
     const r = norm(raw);
     if (!r.key || !r.isOption || r.segment !== segment || !r.expiry || !(r.strike > 0)) continue;
-    out.set(optionKeyOf(r.assetSymbol, r.expiry, r.strike, r.type), r.key);
+    out.set(optionKeyOf(r.assetSymbol, r.expiry, r.strike, r.type), { key: r.key, lot: r.lotSize || null });
   }
   return out;
 }
@@ -171,7 +174,7 @@ export async function shortMargins(token, items, { concurrency = 4 } = {}) {
           denied = `${res.status} ${(await res.text()).slice(0, 200)}`;
           break;
         }
-        if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 120)}`);
+        if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 160)} [${key} qty ${qty}]`);
         out[i] = parseMargin(await res.json());
         if (!out[i]) { failed++; lastErr = "no margin in answer"; }
       } catch (e) {
