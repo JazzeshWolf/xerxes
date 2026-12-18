@@ -880,6 +880,19 @@ untested. The run log prints `upstox margins: N/M`; a `DENIED 401/403` there
 means the Analytics token can't call the endpoint, and everything falls back to
 "real margin not fetched".
 
+**Lots are per expiry (2026-12-18).** NSE revises lot sizes from a given series
+on, so the near and far month can differ (Dec/Jan 2026: PFC 1300/1525, RVNL
+1925/2525, IRFC 5425/6450, WAAREEENER 175/225). `pickIndex` returns
+`lotByExpiry`; every expiry block carries its own `lotSize`, and `snap.lotSize`
+is the **nearest** expiry's (it used to be whichever row the instrument master
+listed first). Anything that turns a premium into rupees must use the expiry's
+lot: credit per lot, candidates.json `lot`, alert rows, Premium cards,
+`SellTable`, the position analyzer. ROM is lot-free (credit and capital scale
+together), so no gate decision changed; the OI floor and liquidity score now
+count in the right lots, a small scoring change. The margin step logs
+`contract lot differs from the stock file's` — after this fix that line should
+stop appearing; if it comes back, a lot is being read from the wrong place.
+
 ## Retired: the cross-sectional ranker (removed 2026-09-25)
 
 There used to be a fourth moving part — a Python decile ranker (`nse-ranker/`,
