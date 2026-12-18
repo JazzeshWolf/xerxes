@@ -34,7 +34,7 @@ const FIRE_EFFECT = "5104841245755180586";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const inr = (n) => Math.round(n).toLocaleString("en-IN");
-const k = (n) => (Math.abs(n) >= 1000 ? `${(n / 1000).toFixed(1)}k` : inr(n));
+const k = (n) => (Math.abs(n) >= 1e5 ? `${(n / 1e5).toFixed(2)}L` : Math.abs(n) >= 1000 ? `${(n / 1000).toFixed(1)}k` : inr(n));
 const strikeTxt = (s) => Number(s).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 const dm = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 /** Prices to 2 dp, Indian grouping: 1.8 → "1.80", 1234.5 → "1,234.50". */
@@ -59,6 +59,10 @@ export function premiumFromCandidate(c, { source = "stocks", spot = null, lot = 
     // The price the alert was decided on, and when it was fetched.
     bid: c.bid ?? null, ask: c.ask ?? null, quotedAt: quotedAt ?? c.quotedAt ?? null,
     rom: credit != null && capital ? (credit / capital) * 100 : null,
+    // Real exchange margin per lot (SPAN + exposure) and the return on it, when
+    // the build fetched it. `rom` above stays the proxy the gate was tested on.
+    margin: c.margin ?? null,
+    romReal: c.romReal ?? (c.margin && credit != null ? (credit / c.margin) * 100 : null),
     conviction: c.conviction, pop: c.pProfit ?? null, touch: c.probTouchF ?? null,
     cushion: c.cushionSigmaF ?? c.cushionSigma ?? null, distancePct: c.distancePct ?? null,
     iv: c.iv ?? null, forecastIv: c.iv && c.vrp ? c.iv / c.vrp : null, vrp: c.vrp ?? null,
@@ -83,7 +87,9 @@ export function premiumCardSvg(p, { label = "", when = "" } = {}) {
   })();
   const tiles = [
     ["CREDIT / LOT", p.credit != null ? `₹${inr(p.credit)}` : "–", p.lot ? `₹${p.ltp} × ${inr(p.lot)}` : ""],
-    ["RETURN ON MARGIN", p.rom != null ? `${p.rom.toFixed(1)}%` : "–", p.capital ? `on ₹${k(p.capital)} capital` : ""],
+    p.romReal != null
+      ? ["RETURN ON MARGIN", `${p.romReal.toFixed(1)}%`, `on ₹${k(p.margin)} real margin`]
+      : ["RETURN ON MARGIN", p.rom != null ? `${p.rom.toFixed(1)}%` : "–", p.capital ? `est. on ₹${k(p.capital)}` : ""],
     ["CHANCE OF PROFIT", p.pop != null ? `${Math.round(p.pop * 100)}%` : "–", "expires worthless"],
     ["CUSHION", p.cushion != null ? `${p.cushion.toFixed(2)}σ` : "–", p.distancePct != null ? `${p.distancePct.toFixed(1)}% away` : ""],
   ].map(([lbl, val, sub], i) => {
@@ -176,7 +182,7 @@ export function premiumCaption(p, { test = false, gate = "" } = {}) {
       })() + `</blockquote>`,
     "",
     "<b>Why it stands out</b>",
-    `<blockquote expandable>Conviction ${p.conviction ?? "–"} · ROM ${p.rom != null ? p.rom.toFixed(1) + "%" : "–"} · POP ${p.pop != null ? Math.round(p.pop * 100) + "%" : "–"}\n` +
+    `<blockquote expandable>Conviction ${p.conviction ?? "–"} · ROM ${p.romReal != null ? `${p.romReal.toFixed(1)}% on ₹${k(p.margin)} margin (est. ${p.rom != null ? p.rom.toFixed(1) + "%" : "–"})` : p.rom != null ? p.rom.toFixed(1) + "% (est.)" : "–"} · POP ${p.pop != null ? Math.round(p.pop * 100) + "%" : "–"}\n` +
       (p.iv != null && p.forecastIv != null
         ? `IV ${(p.iv * 100).toFixed(0)}% vs forecast ${(p.forecastIv * 100).toFixed(0)}% (${p.vrp.toFixed(2)}×)\n` : "") +
       (p.cushion != null

@@ -327,6 +327,8 @@ export function collectStocks(candidates, stockFiles, sinceAsOf = null) {
         // the stamp, which resultsInLife() then covers from `earnings`.
         nextResults: c.nextResults,
         quotedAt: c.quotedAt ?? rows.get(k)?.quotedAt ?? null,
+        // Real exchange margin per lot + return on it (display only, never gated).
+        margin: c.margin ?? null, romReal: c.romReal ?? null,
         // The full scored candidate, for the premium card. Not kept in state.
         cand: c,
         displayed: true, slot: block.slot,
@@ -376,6 +378,8 @@ const snapshotOf = (r) => ({
   credit: r.credit, spot: r.spot ?? null, pop: r.pop ?? null, cushion: r.cushion ?? null, dte: r.dte ?? null,
   // Results dates ride along so end-of-day and snapshot cards can warn too.
   ...(r.earnings?.length ? { earnings: r.earnings } : {}),
+  // Real exchange margin, when the build could fetch it (display only).
+  ...(r.margin ? { margin: r.margin, romReal: r.romReal ?? null } : {}),
 });
 
 /** Cushion in FORECAST sigmas. `cushionSigma` (IV-based) is a different measure and

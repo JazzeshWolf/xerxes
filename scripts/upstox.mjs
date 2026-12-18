@@ -114,6 +114,78 @@ export function pickEquityKeys(instruments, symbols) {
 }
 
 /**
+ * { "SYMBOL|YYYY-MM-DD|strike|CE": instrument_key } for every option contract in
+ * `segment`, from the instrument master. Used to look up the contracts the
+ * screener displays so their exchange margin can be fetched.
+ */
+export function optionKeyIndex(instruments, segment = "NSE_FO") {
+  const out = new Map();
+  for (const raw of instruments ?? []) {
+    const r = norm(raw);
+    if (!r.key || !r.isOption || r.segment !== segment || !r.expiry || !(r.strike > 0)) continue;
+    out.set(optionKeyOf(r.assetSymbol, r.expiry, r.strike, r.type), r.key);
+  }
+  return out;
+}
+export const optionKeyOf = (symbol, expiry, strike, type) =>
+  `${String(symbol).toUpperCase()}|${expiry}|${Number(strike)}|${type}`;
+
+/**
+ * Normalise one Upstox /charges/margin answer to { total, span, exposure } (₹),
+ * or null when it carries no usable total. Pure. The endpoint answers
+ * `data.margins[]` per instrument plus `data.required_margin` (portfolio,
+ * after hedge benefit) — for a single naked leg the two agree.
+ */
+export function parseMargin(j) {
+  const d = j?.data ?? {};
+  const m = Array.isArray(d.margins) ? d.margins[0] ?? {} : {};
+  const num = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : null);
+  const total = num(m.total_margin) ?? num(d.required_margin) ?? num(d.final_margin);
+  if (total == null) return null;
+  return { total: Math.round(total), span: num(m.span_margin), exposure: num(m.exposure_margin) };
+}
+
+/**
+ * Exchange margin to SELL one lot of each contract (product D = carry-forward),
+ * one request per contract so a naked short is never netted against another.
+ * `items`: [{ key, qty }]. Returns an array aligned with `items`: the parsed
+ * margin or null. Stops early on 401/403 (the token can't call this endpoint),
+ * so a permissions problem costs one request, not fifty. Never throws.
+ */
+export async function shortMargins(token, items, { concurrency = 4 } = {}) {
+  const out = new Array(items.length).fill(null);
+  let denied = null, failed = 0, lastErr = null;
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length && !denied) {
+      const i = next++;
+      const { key, qty } = items[i];
+      if (!key || !(qty > 0)) continue;
+      try {
+        const res = await fetch(`${BASE}/charges/margin`, {
+          method: "POST",
+          headers: { ...authHeaders(token), "Content-Type": "application/json" },
+          body: JSON.stringify({ instruments: [{ instrument_key: key, quantity: qty, transaction_type: "SELL", product: "D" }] }),
+        });
+        if (res.status === 401 || res.status === 403) {
+          denied = `${res.status} ${(await res.text()).slice(0, 200)}`;
+          break;
+        }
+        if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 120)}`);
+        out[i] = parseMargin(await res.json());
+        if (!out[i]) { failed++; lastErr = "no margin in answer"; }
+      } catch (e) {
+        failed++; lastErr = e.message;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
+  const got = out.filter(Boolean).length;
+  console.log(`upstox margins: ${got}/${items.length}${denied ? ` — DENIED ${denied}` : ""}${failed ? ` — ${failed} failed (last: ${lastErr})` : ""}`);
+  return out;
+}
+
+/**
  * Contract discovery for an index (e.g. NIFTY): upcoming option expiries,
  * front-month future, lot size. `foSegment` is "NSE_FO" (or "BSE_FO" for
  * SENSEX later).

@@ -752,6 +752,26 @@ async function fetchNewsBundle(symbol, name) {
  * benchmark returns and the history beta is measured on. Fails soft to null —
  * the Outlook then shows the stock's own numbers without the comparison.
  */
+/** Stamp `margin` (₹ per lot, exchange SPAN + exposure for a naked short),
+ *  `marginSpan`, `marginExposure` and `romReal` (credit ÷ margin, %) onto each
+ *  displayed candidate row. Mutates the blocks; nulls when a margin is missing. */
+async function stampMargins(token, instruments, blocks) {
+  const rows = blocks.flatMap((b) => b.candidates);
+  if (!rows.length) return;
+  const keys = upstox.optionKeyIndex(instruments);
+  const items = rows.map((r) => ({ key: keys.get(upstox.optionKeyOf(r.symbol, r.expiry, r.strike, r.type)) ?? null, qty: r.lot }));
+  const missing = items.filter((i) => !i.key).length;
+  if (missing) console.warn(`margins: ${missing}/${rows.length} displayed contracts not found in the instrument master`);
+  const got = await upstox.shortMargins(token, items);
+  rows.forEach((r, i) => {
+    const m = got[i];
+    r.margin = m?.total ?? null;
+    r.marginSpan = m?.span ?? null;
+    r.marginExposure = m?.exposure ?? null;
+    r.romReal = m?.total && r.creditPerLot != null ? A.round((r.creditPerLot / m.total) * 100, 2) : null;
+  });
+}
+
 async function fetchBenchmark(token) {
   const today = todayIso();
   const from = new Date(Date.now() - CANDLE_LOOKBACK_DAYS * 86400000).toISOString().slice(0, 10);
@@ -1023,6 +1043,7 @@ async function main() {
           // identical; when the bid becomes the mark this is what stops the
           // screen quoting a credit nobody could collect.
           creditPerLot: A.round((c.mark ?? c.ltp) * (b.snap.lotSize ?? 1), 0),
+          lot: b.snap.lotSize ?? null,
           liquidity: bucket,
           vrp: exp.metrics.vrp ?? null,
           ivRank: exp.metrics.ivRank ?? null,
@@ -1058,6 +1079,13 @@ async function main() {
       candidates: top,
     });
   }
+
+  // Real exchange margin for every displayed contract (one lot, short, carry-
+  // forward), and the return on it. ROM elsewhere is credit ÷ (15% × spot ×
+  // lot) — a proxy that ran ~1.8× too low on WAAREEENER on 18 Dec (₹55k vs a
+  // broker's ₹1.01L). Display only: no gate reads `margin` or `romReal`; the
+  // gates stay on the proxy they were tested on. Fails soft to null.
+  await stampMargins(token, instruments, expiryBlocks);
 
   const asOf = new Date().toISOString();
   await writeFile(

@@ -156,6 +156,8 @@ export function CandidateRow({
             )}
           </div>
 
+          {!isIndex && <MarginLine c={c} creditPerLot={creditPerLot} />}
+
           {upcoming.length > 0 && (
             <div className="text-[9px] leading-relaxed">
               {upcoming.map((e) => {
@@ -281,5 +283,41 @@ function EventBadge({ e, today, more }: { e: RowEvent; today: string; more: numb
       <span className="hidden @min-[52px]:inline">{EVENT_ABBR[e.kind] ?? e.kind} </span>
       {d === 0 ? "today" : `${d}d`}
     </span>
+  );
+}
+
+/** ₹ in lakh above 1L, thousands above 1k: "₹1.01L", "₹54.9k". */
+const inrShort = (n: number) =>
+  n >= 1e5 ? `₹${(n / 1e5).toFixed(2)}L` : n >= 1e3 ? `₹${(n / 1e3).toFixed(1)}k` : `₹${Math.round(n)}`;
+
+/**
+ * Real exchange margin for one short lot and the return on it, next to the
+ * screener's 15%-of-notional estimate. The estimate is what the gates were
+ * tested on; the real figure is what a broker will block (it can run ~2× the
+ * estimate on a volatile name — WAAREEENER, 18 Dec: ₹1.01L vs ₹55k).
+ */
+function MarginLine({ c, creditPerLot }: { c: CandidateRowData; creditPerLot: number | null }) {
+  const lot = c.lot ?? (creditPerLot && c.ltp ? Math.round(creditPerLot / c.ltp) : null);
+  const d = (c.distancePct ?? 0) / 100;
+  const spot = c.distancePct != null ? (c.type === "CE" ? c.strike / (1 + d) : c.strike / (1 - d)) : null;
+  const est = spot && lot ? 0.15 * spot * lot : null;
+  const estRom = est && creditPerLot != null ? (creditPerLot / est) * 100 : null;
+  if (c.margin == null && estRom == null) return null;
+  return (
+    <div className="text-[9px] leading-relaxed text-white/60">
+      {c.margin != null ? (
+        <>
+          Margin <span className="text-white/85">{inrShort(c.margin)}</span>/lot · return{" "}
+          <span className="text-white/85">{c.romReal != null ? `${c.romReal.toFixed(1)}%` : "—"}</span>
+          <span className="text-white/40">
+            {estRom != null ? ` · estimate ${estRom.toFixed(1)}% on ${inrShort(est!)}` : ""}
+          </span>
+        </>
+      ) : (
+        <span className="text-white/40">
+          Return {estRom!.toFixed(1)}% on an estimated {inrShort(est!)} margin (15% of value) · real margin not fetched
+        </span>
+      )}
+    </div>
   );
 }

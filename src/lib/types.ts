@@ -122,6 +122,14 @@ export interface CandidateRowData {
   distancePct?: number | null;
   cushionSigma?: number | null;
   probTouch?: number | null;
+  // Real exchange margin to sell one lot (SPAN + exposure, ₹) and the credit's
+  // return on it, %. Stock candidates.json only; null when the build couldn't
+  // fetch it. Display only — the gates use the 15%-of-notional proxy.
+  margin?: number | null;
+  marginSpan?: number | null;
+  marginExposure?: number | null;
+  romReal?: number | null;
+  lot?: number | null;
   // Identity — stocks only; an index card already knows its instrument.
   symbol?: string;
   name?: string;

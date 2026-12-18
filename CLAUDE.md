@@ -865,6 +865,21 @@ code. `FEEDS` maps the feed key to its data (`stocks`), title and icon; rows kee
   neither feed fired. Of 14 at 60+, cushion ≥ 1.25σ left 4 and the results rule 2
   — expect premium cards to be rare.
 
+### Real margin (2026-12-18, display only)
+
+ROM everywhere is a **proxy**: credit ÷ (15% × spot × lot) for stocks. On
+WAAREEENER 2240 CE (18 Dec, after a −9% day) a broker blocked **₹1.01L** against
+the proxy's ₹55k, so the proxy read 3.6% where the real return was 2.0%.
+`build-stocks.mjs → stampMargins` now asks Upstox `/v2/charges/margin` for every
+displayed candidate (one request per contract, SELL one lot, product D) and stamps
+`margin` / `marginSpan` / `marginExposure` / `romReal` onto candidates.json rows.
+Shown on the screener's expanded row, on Premium cards (tile + caption) and in
+the gate lab's Premium table. **No gate reads it** — the gates were tested on the
+proxy, the archive has no historical margins, so a real-margin rule would be
+untested. The run log prints `upstox margins: N/M`; a `DENIED 401/403` there
+means the Analytics token can't call the endpoint, and everything falls back to
+"real margin not fetched".
+
 ## Retired: the cross-sectional ranker (removed 2026-09-25)
 
 There used to be a fourth moving part — a Python decile ranker (`nse-ranker/`,
