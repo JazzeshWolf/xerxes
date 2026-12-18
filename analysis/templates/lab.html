@@ -1094,7 +1094,11 @@ function premSection(){
     {k:'sent',t:'Sent (IST)',get:function(z){return z.r.prem.at},fmt:function(z){return esc(z.r.prem.at.slice(5))}},
     {k:'conv',t:'Conv',get:function(z){return z.r.prem.conv}},
     {k:'cush',t:'Cush',get:function(z){return z.r.prem.cush},fmt:function(z){return z.r.prem.cush!=null?z.r.prem.cush.toFixed(2):'–'}},
-    {k:'rom',t:'ROM',get:function(z){return z.r[CO.rom]},fmt:function(z){return z.r[CO.rom].toFixed(1)+'%'}},
+    {k:'rom',t:'ROM est.',get:function(z){return z.r[CO.rom]},fmt:function(z){return z.r[CO.rom].toFixed(1)+'%'}},
+    {k:'margin',t:'Real margin',get:function(z){return z.r.prem.margin},
+      fmt:function(z){var m=z.r.prem.margin;return m?'<span title="'+({card:'at the card',later:'first seen after the card',now:'from the current screener list'}[z.r.prem.marginSrc]||'')+'">'+inr(m)+(z.r.prem.marginSrc==='card'?'':' †')+'</span>':'–'}},
+    {k:'romr',t:'Real ROM',get:function(z){var m=z.r.prem.margin;return m?z.r.prem.ltp*z.r.prem.lot/m*100:null},
+      fmt:function(z){var m=z.r.prem.margin;return m?(z.r.prem.ltp*z.r.prem.lot/m*100).toFixed(1)+'%':'–'}},
     {k:'credit',t:'Credit/lot',get:function(z){return z.r.prem.ltp*z.r.prem.lot},fmt:function(z){return inr(z.r.prem.ltp*z.r.prem.lot)}},
     {k:'exit',t:'Exit',al:'l',get:function(z){return !z.x?'0':z.x.how==='take'?'4':z.x.how==='stop'?'3':z.x.how==='expiry'?'2':'1'},
       fmt:function(z){var x=z.x;return !x?'<span class="pill neu">no close yet</span>':x.how==='take'?'<span class="pill ok" title="'+(x.when?'by '+x.when+' IST':'')+'">took '+F.take+'%'+(x.src?' *':'')+'</span>':
@@ -1142,7 +1146,8 @@ function premSection(){
     'which show whether a 50% GTT would have filled, and the live chain'+(lm?' at '+lm+' IST':'')+' for what is still open. '+
     'Marks before that are closing prices from the archive, through '+M.lastDay+
     '. A card sent intraday counts that day’s close toward the take; a card sent after the last archived close has no result yet. '+
-    'Rupees are one lot at the card price, before brokerage and slippage. Several strikes on one name are one bet: they move together.';
+    'Rupees are one lot at the card price, before brokerage and slippage. Several strikes on one name are one bet: they move together. '+
+    'ROM est. is credit ÷ (15% × spot × lot), the figure every gate was tested on. Real margin is the exchange margin (SPAN + exposure) to sell one lot, fetched from Upstox from 18 Dec; † means it was read after the card was sent (later snapshot or today\'s list), not at the card. Older cards have none.';
 }
 
 var CURSEL=[];

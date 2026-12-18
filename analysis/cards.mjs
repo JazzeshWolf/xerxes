@@ -27,6 +27,7 @@ for (const [h, t] of commits) {
   for (const [k, tr] of Object.entries(j.tracked || {})) {
     if (!first[k] || !(tr?.ltp > 0)) continue;
     (obs[k] ??= []).push([ist(t), tr.ltp, tr.spot ?? null]);
+    if (tr.margin > 0 && !first[k].margin) first[k].margin = tr.margin; // real exchange margin, first seen (tracked rows carry it from 18 Dec)
   }
 }
 let cards = Object.entries(first).map(([k, v]) => {
@@ -35,7 +36,8 @@ let cards = Object.entries(first).map(([k, v]) => {
   const hit = o.find((x) => x[1] <= ltp / 2);
   const last = o[o.length - 1];
   return { s, e, k: +K, t: T, day: at.slice(0, 10), at, ltp, spot: tr.spot, lot: tr.lot, conv: tr.conviction, cush: tr.cushion, pop: tr.pop, dte: tr.dte,
-    takeAt: hit ? hit[0] : null, seen: last ? { at: last[0], ltp: last[1], spot: last[2] } : null };
+    takeAt: hit ? hit[0] : null, seen: last ? { at: last[0], ltp: last[1], spot: last[2] } : null,
+    margin: tr.margin ?? v.margin ?? null, marginSrc: tr.margin ? 'card' : v.margin ? 'later' : null };
 }).sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
 if (until) cards = cards.filter((c) => c.at <= until);
 
@@ -56,6 +58,15 @@ if (wantLive) {
     if (leg && leg.ltp != null && f.asOf) { c.live = { at: ist(f.quotedAt || f.asOf), ltp: leg.ltp, bid: leg.bid ?? null, spot: spot ?? null }; n++; }
   }
   console.log('live marks', n, 'of', cards.length);
+  // Real margin for cards still on the displayed list, when no snapshot carried one.
+  try {
+    const cj = await (await fetch(BASE + 'candidates.json')).json();
+    const m = new Map();
+    for (const b of cj.expiries || []) for (const r of b.candidates || []) if (r.margin > 0) m.set(`${r.symbol}|${r.expiry}|${r.strike}|${r.type}`, r.margin);
+    let got = 0;
+    for (const c of cards) if (c.margin == null) { const v = m.get(`${c.s}|${c.e}|${c.k}|${c.t}`); if (v) { c.margin = v; c.marginSrc = 'now'; got++; } }
+    console.log('margins: from snapshots', cards.filter((c) => c.marginSrc === 'card' || c.marginSrc === 'later').length, '· from today\'s list', got);
+  } catch (e) { console.log('margins: candidates.json unreadable', e.message); }
 }
 fs.writeFileSync(out, JSON.stringify(cards));
 console.log('cards', cards.length, cards.length ? cards[0].at + ' … ' + cards[cards.length - 1].at : '',
