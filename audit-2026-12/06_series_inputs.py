@@ -20,25 +20,26 @@ def ind(d):
     return o
 def series():
     with Pool(4) as p: fu=pd.concat(p.map(readfut,days,20)); inds=dict(zip(days,p.map(ind,days,50)))
-    S={};CA=[]
-    for sym,g in fu.groupby('sym'):
-        by={d:x.set_index('exp') for d,x in g.groupby('d')}; prev=None;adj=1.0;out=[]
+    S={};CA=[]; T0={d:pd.Timestamp(d) for d in days}; ex={e:pd.Timestamp(str(e)) for e in fu.exp.unique()}
+    for sym,g in fu.sort_values(['sym','d','exp']).groupby('sym'):
+        by={}
+        for d,e,o,h,l,c,s,u,lot in zip(g.d,g.exp,*(g[k].astype(float) for k in ['o','h','l','c','s','und','lot'])): by.setdefault(d,{})[int(e)]=(o,h,l,c,s,u,lot)
+        prev=None; f=1.0; out=[]
         for d in sorted(by):
-            x=by[d]; near=x.index.min()
-            if prev is not None:
-                px=by[prev]; com=[e for e in x.index if e in px.index]
+            x=by[d]; near=min(x); e=near
+            if prev is None: f=x[near][3]
+            else:
+                px=by[prev]; com=[k for k in x if k in px]
                 if com:
-                    e=com[0]; r=x.c[e]/px.c[e]; lr=(x.lot[e]/px.lot[e]) if px.lot[e]>0 and x.lot[e]>0 else 1
+                    e=com[0]; r=x[e][3]/px[e][3]; lr=x[e][6]/px[e][6] if px[e][6]>0 and x[e][6]>0 else 1
                     # corporate action: contract size re-based by the same factor as the price
-                    if (r<0.85 or r>1.15) and abs(lr-1)>.05 and abs(lr*r-1)<.12:
-                        CA.append([sym,d,round(1/lr,6)]); r=r*lr
-                    elif r<0.55 and abs(lr-1)<=.05 : CA.append([sym,d,0])  # unexplained: flagged, still counted as a real move
-                else: r=1.0
-                f=out[-1][4]*r
-            else: e=near; f=float(x.c[near])
-            c=x.c[e]; o,h,l=(x.o[e],x.h[e],x.l[e]) if x.o[e]>0 else (c,c,c)
-            T=max(0,(D(near)-D(d)).days)
-            und=x.und[near]; spot=float(und) if und>0 else (float(x.s[near]) if T==0 else float(x.c[near])*math.exp(-.065*T/365))
+                    if (r<0.85 or r>1.15) and abs(lr-1)>.05 and abs(lr*r-1)<.12: CA.append([sym,d,round(1/lr,6)]); r*=lr
+                    elif r<0.55: CA.append([sym,d,0])   # unexplained: flagged, still counted as a real move
+                    f*=r
+            o,h,l,c=x[e][:4]
+            if not o>0: o=h=l=c
+            T=max(0,(ex[near]-T0[d]).days); u=x[near][5]
+            spot=u if u>0 else (x[near][4] if T==0 else x[near][3]*math.exp(-.065*T/365))
             out.append([d,round(f*o/c,4),round(f*h/c,4),round(f*l/c,4),round(f,4),round(spot,3)]); prev=d
         S[sym]=out
     for k in IDX:
