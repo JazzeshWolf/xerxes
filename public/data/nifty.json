@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-23T11:00:45.112Z",
+  "asOf": "2026-12-23T11:05:31.704Z",
   "stale": false,
   "source": "upstox",
   "index": "NIFTY",
@@ -2447,7 +2447,7 @@
       "label": "monthly",
       "date": "2026-12-29",
       "dte": 6,
-      "tYears": 0.01632,
+      "tYears": 0.01631,
       "metrics": {
         "pcrOi": 0.83,
         "pcrVolume": 0.97,
@@ -3002,7 +3002,7 @@
           "delta": -0.104,
           "distancePct": 1.86,
           "cushionSigma": 1.83,
-          "probTouch": 0.197,
+          "probTouch": 0.196,
           "probProfit": 0.896,
           "conviction": 32,
           "band": "LOW",
@@ -3106,7 +3106,7 @@
           "fair": 53.65,
           "pProfit": 0.811,
           "cushionSigmaF": 0.75,
-          "probTouchF": 0.456,
+          "probTouchF": 0.455,
           "tailReliance": 0,
           "empirical": true,
           "cvar": -622.14,
@@ -3269,6 +3269,100 @@
           ]
         },
         {
+          "strike": 25800,
+          "type": "CE",
+          "ltp": 32.25,
+          "mark": 32.25,
+          "markSource": "ltp",
+          "iv": 0.0974,
+          "oi": 7682545,
+          "volume": 97020755,
+          "oiLots": 7682545,
+          "spreadPct": 0.014,
+          "ivZ": 0.99,
+          "quoteQuality": 0.98,
+          "bid": 32.25,
+          "ask": 32.7,
+          "delta": 0.186,
+          "distancePct": 1.07,
+          "cushionSigma": 1.05,
+          "probTouch": 0.391,
+          "probProfit": 0.814,
+          "conviction": 30,
+          "band": "LOW",
+          "edge": -31.58,
+          "edgePct": -0.0155,
+          "fair": 63.83,
+          "pProfit": 0.778,
+          "cushionSigmaF": 0.64,
+          "probTouchF": 0.527,
+          "tailReliance": 0,
+          "empirical": true,
+          "cvar": -664.54,
+          "worst": -1587.91,
+          "factors": [
+            {
+              "key": "edge",
+              "label": "Expected edge on margin",
+              "s": 0,
+              "weight": 0.267,
+              "reading": "-1.55% of margin (fair ₹63.83)",
+              "present": true
+            },
+            {
+              "key": "vrp",
+              "label": "IV vs forecast RV",
+              "s": 0,
+              "weight": 0.2,
+              "reading": "IV 9.7% vs forecast RV 13.2% (0.74×)",
+              "present": true
+            },
+            {
+              "key": "direction",
+              "label": "Direction alignment",
+              "s": 0.51,
+              "weight": 0.167,
+              "reading": "NEUTRAL -0.3 · sell CE",
+              "present": true
+            },
+            {
+              "key": "cushion",
+              "label": "Cushion (forecast σ)",
+              "s": 0.32,
+              "weight": 0.144,
+              "reading": "0.64σ away on forecast vol",
+              "present": true
+            },
+            {
+              "key": "survival",
+              "label": "Path safety to expiry",
+              "s": 0.43,
+              "weight": 0.111,
+              "reading": "P(touch) 53% · 63% stressed",
+              "present": true
+            },
+            {
+              "key": "ivRank",
+              "label": "IV rank",
+              "s": null,
+              "weight": 0,
+              "reading": null,
+              "present": false
+            },
+            {
+              "key": "liquidity",
+              "label": "Strike liquidity",
+              "s": 1,
+              "weight": 0.111,
+              "reading": "OI +76.8L (7682545 lots) · vol +9.7Cr · 1% wide",
+              "present": true
+            }
+          ],
+          "notes": [
+            "contango 1.29 vol pts (+1)"
+          ]
+        },
+        {
           "strike": 25150,
           "type": "PE",
           "ltp": 28.25,
@@ -3361,98 +3455,6 @@
           "notes": [
             "put smirk 19.61 vol pts (−3)"
           ]
-        },
-        {
-          "strike": 25800,
-          "type": "CE",
-          "ltp": 32.25,
-          "mark": 32.25,
-          "markSource": "ltp",
-          "iv": 0.0974,
-          "oi": 7682545,
-          "volume": 97020755,
-          "oiLots": 7682545,
-          "spreadPct": 0.014,
-          "ivZ": 0.99,
-          "quoteQuality": 0.98,
-          "bid": 32.25,
-          "ask": 32.7,
-          "delta": 0.186,
-          "distancePct": 1.07,
-          "cushionSigma": 1.05,
-          "probTouch": 0.391,
-          "probProfit": 0.814,
-          "conviction": 29,
-          "band": "LOW",
-          "edge": -31.58,
-          "edgePct": -0.0155,
-          "fair": 63.83,
-          "pProfit": 0.778,
-          "cushionSigmaF": 0.64,
-          "probTouchF": 0.528,
-          "tailReliance": 0,
-          "empirical": true,
-          "cvar": -664.54,
-          "worst": -1587.91,
-          "factors": [
-            {
-              "key": "edge",
-              "label": "Expected edge on margin",
-              "s": 0,
-              "weight": 0.267,
-              "reading": "-1.55% of margin (fair ₹63.83)",
-              "present": true
-            },
-            {
-              "key": "vrp",
-              "label": "IV vs forecast RV",
-              "s": 0,
-              "weight": 0.2,
-              "reading": "IV 9.7% vs forecast RV 13.2% (0.74×)",
-              "present": true
-            },
-            {
-              "key": "direction",
-              "label": "Direction alignment",
-              "s": 0.51,
-              "weight": 0.167,
-              "reading": "NEUTRAL -0.3 · sell CE",
-              "present": true
-            },
-            {
-              "key": "cushion",
-              "label": "Cushion (forecast σ)",
-              "s": 0.32,
-              "weight": 0.144,
-              "reading": "0.64σ away on forecast vol",
-              "present": true
-            },
-            {
-              "key": "survival",
-              "label": "Path safety to expiry",
-              "s": 0.43,
-              "weight": 0.111,
-              "reading": "P(touch) 53% · 63% stressed",
-              "present": true
-            },
-            {
-              "key": "ivRank",
-              "label": "IV rank",
-              "s": null,
-              "weight": 0,
-              "reading": null,
-              "present": false
-            },
-            {
-              "key": "liquidity",
-              "label": "Strike liquidity",
-              "s": 1,
-              "weight": 0.111,
-              "reading": "OI +76.8L (7682545 lots) · vol +9.7Cr · 1% wide",
-              "present": true
-            }
-          ],
-          "notes": []
         },
         {
           "strike": 25200,
@@ -3566,7 +3568,7 @@
           "delta": 0.231,
           "distancePct": 0.88,
           "cushionSigma": 0.86,
-          "probTouch": 0.484,
+          "probTouch": 0.483,
           "probProfit": 0.769,
           "conviction": 28,
           "band": "LOW",
@@ -8087,7 +8089,7 @@
       "label": "weekly",
       "date": "2027-01-05",
       "dte": 13,
-      "tYears": 0.0355,
+      "tYears": 0.03549,
       "metrics": {
         "pcrOi": 0.85,
         "pcrVolume": 0.95,
@@ -8371,7 +8373,7 @@
           "probTouchF": 0.135,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -308.09,
+          "cvar": -308.08,
           "worst": -1135,
           "factors": [
             {
@@ -8466,7 +8468,7 @@
           "probTouchF": 0.115,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -259.99,
+          "cvar": -259.98,
           "worst": -1086.9,
           "factors": [
             {
@@ -8557,7 +8559,7 @@
           "edgePct": -0.0078,
           "fair": 32.94,
           "pProfit": 0.909,
-          "cushionSigmaF": 1.3,
+          "cushionSigmaF": 1.31,
           "probTouchF": 0.199,
           "tailReliance": 0,
           "empirical": true,
@@ -8593,7 +8595,7 @@
               "label": "Cushion (forecast σ)",
               "s": 0.65,
               "weight": 0.144,
-              "reading": "1.3σ away on forecast vol",
+              "reading": "1.31σ away on forecast vol",
               "present": true
             },
             {
@@ -8655,7 +8657,7 @@
           "probTouchF": 0.184,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -402.79,
+          "cvar": -402.78,
           "worst": -1229.7,
           "factors": [
             {
@@ -8938,7 +8940,7 @@
           "probTouchF": 0.243,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -495.54,
+          "cvar": -495.53,
           "worst": -1322.45,
           "factors": [
             {
@@ -9033,7 +9035,7 @@
           "probTouchF": 0.158,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -355.69,
+          "cvar": -355.68,
           "worst": -1182.6,
           "factors": [
             {
@@ -9128,7 +9130,7 @@
           "probTouchF": 0.212,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -450.19,
+          "cvar": -450.18,
           "worst": -1277.1,
           "factors": [
             {
@@ -9408,10 +9410,10 @@
           "fair": 44.63,
           "pProfit": 0.859,
           "cushionSigmaF": 0.99,
-          "probTouchF": 0.316,
+          "probTouchF": 0.315,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -586.34,
+          "cvar": -586.33,
           "worst": -1413.25,
           "factors": [
             {
@@ -9506,7 +9508,7 @@
           "probTouchF": 0.278,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -541.29,
+          "cvar": -541.28,
           "worst": -1368.2,
           "factors": [
             {
@@ -9789,7 +9791,7 @@
           "probTouchF": 0.4,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -674.34,
+          "cvar": -674.33,
           "worst": -1501.25,
           "factors": [
             {
@@ -9884,7 +9886,7 @@
           "probTouchF": 0.356,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -630.84,
+          "cvar": -630.83,
           "worst": -1457.75,
           "factors": [
             {
@@ -9971,9 +9973,9 @@
           "probProfit": 0.767,
           "conviction": 29,
           "band": "LOW",
-          "edge": -27.75,
+          "edge": -27.76,
           "edgePct": -0.0136,
-          "fair": 93.45,
+          "fair": 93.46,
           "pProfit": 0.775,
           "cushionSigmaF": 0.67,
           "probTouchF": 0.505,
@@ -9987,7 +9989,7 @@
               "label": "Expected edge on margin",
               "s": 0,
               "weight": 0.267,
-              "reading": "-1.36% of margin (fair ₹93.45)",
+              "reading": "-1.36% of margin (fair ₹93.46)",
               "present": true
             },
             {
@@ -10071,7 +10073,7 @@
           "probTouchF": 0.496,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -759.44,
+          "cvar": -759.43,
           "worst": -1586.35,
           "factors": [
             {
@@ -10165,7 +10167,7 @@
           "probTouchF": 0.447,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -717.79,
+          "cvar": -717.78,
           "worst": -1544.7,
           "factors": [
             {
@@ -10259,7 +10261,7 @@
           "probTouchF": 0.603,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -838.14,
+          "cvar": -838.13,
           "worst": -1665.05,
           "factors": [
             {
@@ -10353,7 +10355,7 @@
           "probTouchF": 0.549,
           "tailReliance": 0,
           "empirical": true,
-          "cvar": -798.89,
+          "cvar": -798.88,
           "worst": -1625.8,
           "factors": [
             {
@@ -12418,7 +12420,7 @@
       "label": "weekly",
       "date": "2027-01-12",
       "dte": 20,
-      "tYears": 0.05468,
+      "tYears": 0.05467,
       "metrics": {
         "pcrOi": 0.72,
         "pcrVolume": 0.7,
@@ -12514,7 +12516,7 @@
           "tailReliance": 0.76,
           "empirical": true,
           "cvar": -41.37,
-          "worst": -738.23,
+          "worst": -738.22,
           "factors": [
             {
               "key": "edge",
@@ -12610,7 +12612,7 @@
           "tailReliance": 0.68,
           "empirical": true,
           "cvar": -71.26,
-          "worst": -835.93,
+          "worst": -835.92,
           "factors": [
             {
               "key": "edge",
@@ -12700,12 +12702,12 @@
           "edgePct": 0.0042,
           "fair": 6.79,
           "pProfit": 0.97,
-          "cushionSigmaF": 1.7,
+          "cushionSigmaF": 1.71,
           "probTouchF": 0.08,
           "tailReliance": 0.56,
           "empirical": true,
-          "cvar": -120.52,
-          "worst": -933.93,
+          "cvar": -120.51,
+          "worst": -933.92,
           "factors": [
             {
               "key": "edge",
@@ -12736,7 +12738,7 @@
               "label": "Cushion (forecast σ)",
               "s": 0.85,
               "weight": 0.144,
-              "reading": "1.7σ away on forecast vol",
+              "reading": "1.71σ away on forecast vol",
               "present": true
             },
             {
@@ -12800,7 +12802,7 @@
           "tailReliance": 0.35,
           "empirical": true,
           "cvar": -276.84,
-          "worst": -1125.88,
+          "worst": -1125.87,
           "factors": [
             {
               "key": "edge",
@@ -12895,7 +12897,7 @@
           "tailReliance": 0.45,
           "empirical": true,
           "cvar": -186.62,
-          "worst": -1030.43,
+          "worst": -1030.42,
           "factors": [
             {
               "key": "edge",
@@ -12990,7 +12992,7 @@
           "tailReliance": 0.22,
           "empirical": true,
           "cvar": -372.19,
-          "worst": -1221.23,
+          "worst": -1221.22,
           "factors": [
             {
               "key": "edge",
@@ -13080,12 +13082,12 @@
           "edgePct": 0.0031,
           "fair": 25.91,
           "pProfit": 0.913,
-          "cushionSigmaF": 1.25,
+          "cushionSigmaF": 1.26,
           "probTouchF": 0.201,
           "tailReliance": 0.2,
           "empirical": true,
           "cvar": -417.94,
-          "worst": -1266.98,
+          "worst": -1266.97,
           "factors": [
             {
               "key": "edge",
@@ -13116,7 +13118,7 @@
               "label": "Cushion (forecast σ)",
               "s": 0.63,
               "weight": 0.144,
-              "reading": "1.25σ away on forecast vol",
+              "reading": "1.26σ away on forecast vol",
               "present": true
             },
             {
@@ -13180,7 +13182,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -942.4,
-          "worst": -2924.95,
+          "worst": -2924.96,
           "factors": [
             {
               "key": "edge",
@@ -13274,7 +13276,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -898.6,
-          "worst": -2881.15,
+          "worst": -2881.16,
           "factors": [
             {
               "key": "edge",
@@ -13368,7 +13370,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1108.7,
-          "worst": -3091.25,
+          "worst": -3091.26,
           "factors": [
             {
               "key": "edge",
@@ -13462,7 +13464,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1028.55,
-          "worst": -3011.1,
+          "worst": -3011.11,
           "factors": [
             {
               "key": "edge",
@@ -13556,7 +13558,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1069,
-          "worst": -3051.55,
+          "worst": -3051.56,
           "factors": [
             {
               "key": "edge",
@@ -13650,7 +13652,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -985,
-          "worst": -2967.55,
+          "worst": -2967.56,
           "factors": [
             {
               "key": "edge",
@@ -13735,23 +13737,23 @@
           "probProfit": 0.894,
           "conviction": 31,
           "band": "LOW",
-          "edge": -2.82,
+          "edge": -2.81,
           "edgePct": -0.0014,
-          "fair": 41.82,
+          "fair": 41.81,
           "pProfit": 0.873,
           "cushionSigmaF": 1.06,
           "probTouchF": 0.28,
           "tailReliance": 0,
           "empirical": true,
           "cvar": -561.19,
-          "worst": -1410.23,
+          "worst": -1410.22,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
               "s": 0,
               "weight": 0.267,
-              "reading": "-0.14% of margin (fair ₹41.82)",
+              "reading": "-0.14% of margin (fair ₹41.81)",
               "present": true
             },
             {
@@ -13830,23 +13832,23 @@
           "probProfit": 0.754,
           "conviction": 31,
           "band": "LOW",
-          "edge": -14.99,
+          "edge": -15,
           "edgePct": -0.0073,
-          "fair": 112.74,
+          "fair": 112.75,
           "pProfit": 0.805,
           "cushionSigmaF": 0.74,
           "probTouchF": 0.465,
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1187.3,
-          "worst": -3169.85,
+          "worst": -3169.86,
           "factors": [
             {
               "key": "edge",
               "label": "Expected edge on margin",
               "s": 0,
               "weight": 0.267,
-              "reading": "-0.73% of margin (fair ₹112.74)",
+              "reading": "-0.73% of margin (fair ₹112.75)",
               "present": true
             },
             {
@@ -13933,7 +13935,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -644.09,
-          "worst": -1493.13,
+          "worst": -1493.12,
           "factors": [
             {
               "key": "edge",
@@ -14028,7 +14030,7 @@
           "tailReliance": 0.03,
           "empirical": true,
           "cvar": -599.79,
-          "worst": -1448.83,
+          "worst": -1448.82,
           "factors": [
             {
               "key": "edge",
@@ -14123,7 +14125,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1149.4,
-          "worst": -3131.95,
+          "worst": -3131.96,
           "factors": [
             {
               "key": "edge",
@@ -14217,7 +14219,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -815.44,
-          "worst": -1664.48,
+          "worst": -1664.47,
           "factors": [
             {
               "key": "edge",
@@ -14311,7 +14313,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -730.69,
-          "worst": -1579.73,
+          "worst": -1579.72,
           "factors": [
             {
               "key": "edge",
@@ -14405,7 +14407,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -686.19,
-          "worst": -1535.23,
+          "worst": -1535.22,
           "factors": [
             {
               "key": "edge",
@@ -14499,7 +14501,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -771.14,
-          "worst": -1620.18,
+          "worst": -1620.17,
           "factors": [
             {
               "key": "edge",
@@ -14593,7 +14595,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -894.54,
-          "worst": -1743.58,
+          "worst": -1743.57,
           "factors": [
             {
               "key": "edge",
@@ -14687,7 +14689,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -852.19,
-          "worst": -1701.23,
+          "worst": -1701.22,
           "factors": [
             {
               "key": "edge",
@@ -16667,7 +16669,7 @@
       "label": "weekly",
       "date": "2027-01-19",
       "dte": 27,
-      "tYears": 0.07386,
+      "tYears": 0.07385,
       "metrics": {
         "pcrOi": 0.69,
         "pcrVolume": 0.62,
@@ -16953,7 +16955,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1164.77,
-          "worst": -3977.05,
+          "worst": -3977.06,
           "factors": [
             {
               "key": "edge",
@@ -17047,7 +17049,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1077.47,
-          "worst": -3889.75,
+          "worst": -3889.76,
           "factors": [
             {
               "key": "edge",
@@ -17132,9 +17134,9 @@
           "probProfit": 0.873,
           "conviction": 33,
           "band": "LOW",
-          "edge": 11.11,
+          "edge": 11.12,
           "edgePct": 0.0054,
-          "fair": 50.59,
+          "fair": 50.58,
           "pProfit": 0.868,
           "cushionSigmaF": 1.03,
           "probTouchF": 0.293,
@@ -17148,7 +17150,7 @@
               "label": "Expected edge on margin",
               "s": 0.14,
               "weight": 0.267,
-              "reading": "0.54% of margin (fair ₹50.59)",
+              "reading": "0.54% of margin (fair ₹50.58)",
               "present": true
             },
             {
@@ -17237,7 +17239,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1244.87,
-          "worst": -4057.15,
+          "worst": -4057.16,
           "factors": [
             {
               "key": "edge",
@@ -17426,7 +17428,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1205.57,
-          "worst": -4017.85,
+          "worst": -4017.86,
           "factors": [
             {
               "key": "edge",
@@ -17507,7 +17509,7 @@
           "delta": -0.172,
           "distancePct": 2.84,
           "cushionSigma": 1.06,
-          "probTouch": 0.429,
+          "probTouch": 0.428,
           "probProfit": 0.828,
           "conviction": 29,
           "band": "LOW",
@@ -17614,7 +17616,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1284.57,
-          "worst": -4096.85,
+          "worst": -4096.86,
           "factors": [
             {
               "key": "edge",
@@ -17896,7 +17898,7 @@
           "tailReliance": 0,
           "empirical": true,
           "cvar": -1368.32,
-          "worst": -4180.6,
+          "worst": -4180.61,
           "factors": [
             {
               "key": "edge",
@@ -18999,7 +19001,7 @@
       "label": "monthly",
       "date": "2027-01-25",
       "dte": 33,
-      "tYears": 0.0903,
+      "tYears": 0.09029,
       "metrics": {
         "pcrOi": 1.11,
         "pcrVolume": 0.89,
@@ -20361,7 +20363,7 @@
             {
               "key": "cushion",
               "label": "Cushion (forecast σ)",
-              "s": 0.54,
+              "s": 0.55,
               "weight": 0.144,
               "reading": "1.09σ away on forecast vol",
               "present": true
@@ -20751,7 +20753,7 @@
               "label": "Path safety to expiry",
               "s": 0.56,
               "weight": 0.111,
-              "reading": "P(touch) 40% · 51% stressed",
+              "reading": "P(touch) 39% · 51% stressed",
               "present": true
             },
             {
@@ -25120,7 +25122,7 @@
       "label": "monthly",
       "date": "2027-02-23",
       "dte": 62,
-      "tYears": 0.16975,
+      "tYears": 0.16974,
       "metrics": {
         "pcrOi": 1.12,
         "pcrVolume": 1.03,
@@ -25678,7 +25680,7 @@
           "delta": -0.135,
           "distancePct": 5.19,
           "cushionSigma": 1.15,
-          "probTouch": 0.386,
+          "probTouch": 0.385,
           "probProfit": 0.865,
           "conviction": 39,
           "band": "LOW",
@@ -26536,9 +26538,9 @@
           "probProfit": 0.83,
           "conviction": 34,
           "band": "LOW",
-          "edge": -19.95,
+          "edge": -19.96,
           "edgePct": -0.0098,
-          "fair": 165.7,
+          "fair": 165.71,
           "pProfit": 0.78,
           "cushionSigmaF": 0.82,
           "probTouchF": 0.405,
@@ -26552,7 +26554,7 @@
               "label": "Expected edge on margin",
               "s": 0,
               "weight": 0.267,
-              "reading": "-0.98% of margin (fair ₹165.7)",
+              "reading": "-0.98% of margin (fair ₹165.71)",
               "present": true
             },
             {
