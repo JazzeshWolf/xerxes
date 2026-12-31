@@ -38,6 +38,13 @@ const ckey = (s, e, k, t) => `${s}|${e}|${k}|${t}`;
 const rows = db.prepare(`SELECT trade_date d, symbol s, expiry e, strike k, type t, dte, spot, lot_size lot, ltp, iv, delta,
   oi, volume, conviction conv, p_profit pop, edge_pct edge, cushion_sigma cush, tail_reliance tail, vrp, sector
   FROM snapshots ORDER BY trade_date, symbol, expiry, strike, type`).all();
+// Lots are revised per series, and until 18 Dec 2026 the archive stored one lot per stock
+// for every expiry (wrong on the other month for PFC, RVNL, IRFC, WAAREEENER, SENSEX).
+// The lot stored since then is the expiry's own, so it wins for the whole series; unlike
+// the live file it is still there after the expiry settles.
+const LOT_FIX = '2026-12-18', expLot = new Map();
+for (const r of rows) if (r.d >= LOT_FIX && r.lot > 0) expLot.set(r.s + '|' + r.e, r.lot);
+for (const r of rows) r.lot = expLot.get(r.s + '|' + r.e) ?? r.lot;
 const scoredContracts = new Set(rows.filter((r) => r.conv != null).map((r) => ckey(r.s, r.e, r.k, r.t)));
 const DAY = [], SYM = [], EXP = [], SEC = [];
 const dI = new Map(), sI = new Map(), eI = new Map(), secI = new Map();
@@ -202,13 +209,13 @@ function build(kind) {
       let ci = cIx.get(k);
       // a contract first listed after the archive's last close has no archived path; the
       // page marks it from the bot's snapshots and the live chain instead
-      if (ci == null) { const c = newContract(p.s, p.e, p.k, p.t, p.lot), pth = bySeries.has(k) ? mkPath(k) : []; openItm(c, pth); ci = contracts.length; cIx.set(k, ci); contracts.push(c); paths.push(pth); }
+      if (ci == null) { const c = newContract(p.s, p.e, p.k, p.t, expLot.get(p.s + '|' + p.e) ?? p.lot), pth = bySeries.has(k) ? mkPath(k) : []; openItm(c, pth); ci = contracts.length; cIx.set(k, ci); contracts.push(c); paths.push(pth); }
       const di = DAY.indexOf(p.day);
       let day, incl;
       if (di >= 0 && !HOL.has(di)) { day = di; incl = 1; } else { day = REAL.filter((i) => DAY[i] < p.day).pop(); incl = 0; }
       const c = contracts[ci], after = paths[ci].filter((q) => incl ? q[0] >= day : q[0] > day);
       const exitV = c.st ? c.set[1] : (after.length ? after[after.length - 1][1] : null);
-      premium.push({ ci, day, incl, at: p.at, ltp: p.ltp, spot: p.spot, lot: p.lot, conv: p.conv, cush: p.cush, pop: p.pop, dte: p.dte,
+      premium.push({ ci, day, incl, at: p.at, ltp: p.ltp, spot: p.spot, lot: expLot.get(p.s + '|' + p.e) ?? p.lot, conv: p.conv, cush: p.cush, pop: p.pop, dte: p.dte,
         out: exitV == null ? null : r21((p.ltp - exitV) / (MP * p.spot) * 100),
         // after the archive's last close: the bot's own snapshots and the live chain (cards.mjs)
         takeAt: p.takeAt ?? null, seen: p.seen ?? null, live: p.live ?? null,
