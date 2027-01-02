@@ -9,11 +9,14 @@ ARCH="${ARCH:-../xerxes-eod-archive}"
 OUT=analysis/out
 [ -d "$ARCH/.git" ] || git clone -q --depth 60 https://github.com/JazzeshWolf/xerxes-eod-archive "$ARCH"
 git -C "$ARCH" pull -q --ff-only origin main
-(cd "$ARCH" && node scripts/rebuild.mjs >/dev/null 2>&1)
+# the database rebuild and the card history don't depend on each other
+(cd "$ARCH" && node scripts/rebuild.mjs >/dev/null 2>&1) & REBUILD=$!
 git fetch -q --depth=20000 origin alerts-state
 mkdir -p "$OUT"
 node analysis/cards.mjs "$OUT/cards.json" . --live
+wait "$REBUILD"
 node analysis/build.mjs "$ARCH" "$OUT" "$OUT/cards.json" 2>&1 | grep -v -i experimental || true
-node analysis/assemble.mjs lab "$OUT/lab.json" "$OUT/lab.html"
+node analysis/assemble.mjs lab "$OUT/lab.json" "$OUT/lab.html" & LAB=$!
 node analysis/assemble.mjs ilab "$OUT/ilab.json" "$OUT/ilab.html"
+wait "$LAB"
 echo "archive: $(git -C "$ARCH" log --oneline -1)"
